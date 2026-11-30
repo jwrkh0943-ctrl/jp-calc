@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>フリマ手取り・フリーランス税金 計算ツール（2026年最新）｜手取り計算ラボ</title>
+<meta name="description" content="メルカリの販売手数料10%・送料・原価から手取りと利益率を計算。フリーランス報酬の源泉徴収10.21%（100万円超は20.42%）と消費税、インボイス後の納税額まで、登録不要・ブラウザだけで計算できます。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/jp-calc/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="手取り計算ラボ">
+<meta property="og:title" content="フリマ手取り・フリーランス税金 計算ツール（2026年最新）">
+<meta property="og:description" content="メルカリの手数料10%・送料・原価から手取りを計算。源泉徴収10.21%と消費税、インボイス後の納税額もまとめて確認できます。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/jp-calc/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "手取り計算ラボ",
+  "url": "https://jwrkh0943-ctrl.github.io/jp-calc/",
+  "inLanguage": "ja-JP",
+  "description": "メルカリの利益とフリーランスの税金を計算する無料ツール集。計算はすべてブラウザ内で行われ、入力内容は送信されません。"
+}
+</script>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15181f;--sub:#5a6270;--line:#e4e7ec;
+  --brand:#123a6b;--brand-soft:#eaf0f9;--accent:#f2613f;--accent-soft:#fdeee9;
+  --good:#0e7c66;--warn:#b4400f;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.site-inner{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15px;letter-spacing:.01em}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+nav.top{margin-left:auto;display:flex;gap:18px;font-size:13.5px}
+nav.top a{color:var(--sub)}
+nav.top a[aria-current="page"]{color:var(--brand);font-weight:700}
+@media(max-width:640px){nav.top{gap:12px;font-size:12.5px}.brand span.long{display:none}}
+main{padding:36px 0 8px}
+h1{font-size:clamp(24px,4.6vw,34px);line-height:1.35;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--sub);font-size:15.5px;margin:0 0 22px;max-width:44em}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);
+  font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.tool-card:hover{border-color:#c9d5e8}
+.tool-card .ico{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);display:grid;place-items:center;font-size:20px}
+.tool-card h2{font-size:18.5px;margin:4px 0 2px;line-height:1.45}
+.tool-card p{margin:0;color:var(--sub);font-size:14px;flex:1}
+.tool-card ul{margin:6px 0 10px;padding-left:18px;color:var(--sub);font-size:13.5px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;
+  font-weight:700;font-size:15px;padding:12px 16px;border-radius:12px;border:0;cursor:pointer}
+.cta:hover{text-decoration:none;background:#0e2f57}
+.cta.accent{background:var(--accent)}
+.cta.accent:hover{background:#d94f2f}
+section.block{margin:44px 0}
+section.block h2{font-size:20px;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.step b{display:block;font-size:13px;color:var(--accent);margin-bottom:4px}
+.step p{margin:0;font-size:14px;color:var(--sub)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋";color:var(--brand);margin-right:8px;font-weight:700}
+details[open] summary::before{content:"−"}
+details p{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;
+  padding:14px 16px;font-size:13.5px;color:var(--sub)}
+footer.site{margin-top:48px;background:#fff;border-top:1px solid var(--line);padding:26px 0 40px}
+footer.site .wrap{font-size:13px;color:var(--sub)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">¥</span><span class="long">手取り計算ラボ</span></a>
+    <nav class="top" aria-label="メインメニュー">
+      <a href="index.html" aria-current="page">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益</a>
+      <a href="freelance-tax-invoice-calculator.html">報酬・消費税</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="pill">2026年11月 最新料金・税率に対応</span>
+  <h1>手元に残るお金を、先に知っておく。</h1>
+  <p class="lede">
+    フリマアプリの販売手数料・送料からフリーランス報酬の源泉徴収・消費税まで、
+    実際に振り込まれる金額をその場で計算します。登録もログインも不要、計算はブラウザの中だけで完結します。
+  </p>
+
+  <div class="grid">
+    <article class="tool-card">
+      <span class="ico" aria-hidden="true">📦</span>
+      <h2>メルカリ利益・手数料 計算機</h2>
+      <p>売値から販売手数料（10%）・送料・原価・梱包材・振込手数料を引いて、手取り金額と利益率を出します。</p>
+      <ul>
+        <li>配送方法14種の送料をワンタップ入力</li>
+        <li>赤字アラートと損益分岐価格を表示</li>
+      </ul>
+      <a class="cta" href="mercari-profit-calculator.html">計算してみる →</a>
+    </article>
+
+    <article class="tool-card">
+      <span class="ico" aria-hidden="true">🧾</span>
+      <h2>フリーランス報酬・消費税 計算機</h2>
+      <p>報酬額から源泉徴収（10.21%／100万円超は20.42%）と消費税を引いた入金額、インボイス後の納税額を計算します。</p>
+      <ul>
+        <li>2割特例・3割特例・簡易課税・本則に対応</li>
+        <li>請求書の「消費税を区分」も再現</li>
+      </ul>
+      <a class="cta" href="freelance-tax-invoice-calculator.html">計算してみる →</a>
+    </article>
+  </div>
+
+  <section class="block">
+    <h2>使い方は3ステップ</h2>
+    <div class="steps">
+      <div class="step"><b>STEP 1</b><p>計算したいツールを選ぶ。メルカリの出品でも、仕事の見積もりでも構いません。</p></div>
+      <div class="step"><b>STEP 2</b><p>販売価格や報酬額を入力。プリセットのボタンを使えば、送料や税率は入力不要です。</p></div>
+      <div class="step"><b>STEP 3</b><p>手取り・利益率・納税額がその場で表示されます。入力内容は保存も送信もされません。</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>メルカリの販売手数料は何%ですか？</summary>
+      <p>販売手数料は販売価格の10%です（出品は無料）。売上金を銀行口座へ移すときは、振込申請1回につき200円の振込手数料がかかります。</p>
+    </details>
+    <details>
+      <summary>源泉徴収は必ず引かれますか？</summary>
+      <p>原稿料・デザイン料・講演料・翻訳料など、所得税法で定められた報酬が対象です。相手が個人事業主や給与を支払っていない個人の場合は、原則として源泉徴収されません。</p>
+    </details>
+    <details>
+      <summary>入力した数字はどこかに送られますか？</summary>
+      <p>送られません。計算はすべてお使いのブラウザ内で行われ、サーバーへの送信も保存もありません。</p>
+    </details>
+  </section>
+
+  <p class="note">
+    本サイトはメルカリ、ヤマト運輸、日本郵便、国税庁とは関係のない独立した計算ツールです。
+    料金・税率は2026年11月時点で公開されている情報にもとづく目安で、実際の請求額を保証するものではありません。
+    税務の最終判断は税理士またはお近くの税務署にご確認ください。
+  </p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益・手数料 計算機</a>
+      <a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機</a>
+    </nav>
+    <p>© 2026 手取り計算ラボ ／ 掲載の料金・税率は2026年11月時点の公開情報にもとづきます。税務・法務の助言ではありません。</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>メルカリ 利益・手数料 計算機（2026年最新）｜販売手数料10%・送料・振込200円を引いた手取り | 手取り計算ラボ</title>
+<meta name="description" content="メルカリで売ったときの手取りを無料で計算。販売手数料10%、らくらくメルカリ便・ゆうゆうメルカリ便の送料（ネコポス210円〜）、梱包材、振込手数料200円を引いた利益と利益率、赤字かどうか、損益分岐価格までその場で表示します。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/jp-calc/mercari-profit-calculator.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="手取り計算ラボ">
+<meta property="og:title" content="メルカリ 利益・手数料 計算機（2026年最新）">
+<meta property="og:description" content="販売手数料10%・送料・原価・振込手数料200円を引いた手取りと利益率をその場で計算。赤字アラートと損益分岐価格つき。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/jp-calc/mercari-profit-calculator.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "メルカリ 利益・手数料 計算機",
+  "url": "https://jwrkh0943-ctrl.github.io/jp-calc/mercari-profit-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "ウェブブラウザ",
+  "inLanguage": "ja-JP",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+  "description": "販売価格・送料・原価・梱包材・振込手数料から、メルカリの販売手数料10%を引いた手取り金額と利益率を計算します。"
+}
+</script>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15181f;--sub:#5a6270;--line:#e4e7ec;
+  --brand:#123a6b;--brand-soft:#eaf0f9;--accent:#f2613f;--accent-soft:#fdeee9;
+  --good:#0e7c66;--warn:#b4400f;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.site-inner{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15px}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+nav.top{margin-left:auto;display:flex;gap:18px;font-size:13.5px}
+nav.top a{color:var(--sub)}
+nav.top a[aria-current="page"]{color:var(--brand);font-weight:700}
+@media(max-width:640px){nav.top{gap:12px;font-size:12.5px}.brand span.long{display:none}}
+main{padding:28px 0 8px}
+.crumb{font-size:12.5px;color:var(--sub);margin-bottom:14px}
+h1{font-size:clamp(23px,4.4vw,32px);line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+.lede{color:var(--sub);font-size:15px;margin:0 0 20px;max-width:46em}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.calc-body{display:grid;grid-template-columns:1.05fr .95fr;gap:0}
+@media(max-width:820px){.calc-body{grid-template-columns:1fr}}
+.inputs{padding:22px}
+.result-col{background:linear-gradient(180deg,#f8fafd,#eef3fa);border-left:1px solid var(--line);padding:22px}
+@media(max-width:820px){.result-col{border-left:0;border-top:1px solid var(--line)}}
+.field{margin-bottom:16px}
+.field > label,.label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.hint{font-size:12px;color:var(--sub);margin:-2px 0 6px}
+.money{position:relative}
+.money input{width:100%;font-size:20px;font-weight:700;padding:11px 44px 11px 14px;border:1.5px solid #cfd6e2;
+  border-radius:12px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.money input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(18,58,107,.12)}
+.money .unit{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:13px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12px;padding:5px 10px;border:1px solid #d5dbe5;background:#fff;border-radius:999px;cursor:pointer;color:var(--sub)}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+.row2 input{width:100%;font-size:15px;padding:9px 12px;border:1px solid #cfd6e2;border-radius:10px;font-variant-numeric:tabular-nums}
+.row2 input:focus{outline:none;border-color:var(--brand)}
+.switch{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub);margin-top:2px}
+.switch input{width:18px;height:18px;accent-color:var(--brand)}
+.ship-label{font-size:12.5px;color:var(--sub);margin:2px 0 0}
+.big{font-size:13px;font-weight:700;color:var(--sub)}
+.amount-out{font-size:clamp(32px,7vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15;
+  font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.amount-out.minus{color:#c02b0a}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#e6f4ef;color:var(--good)}
+.badge.bad{background:#fde9e3;color:#b4310f}
+.rows{margin:16px 0 0;border-top:1px solid #dbe2ee;padding-top:8px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13.5px;color:var(--sub)}
+.rowline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.rowline.total{border-top:1px dashed #dbe2ee;margin-top:6px;padding-top:10px;font-weight:700;color:var(--ink);font-size:14.5px}
+.meter{height:8px;background:#dfe6f1;border-radius:999px;overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#2f6fb3,#0e7c66);width:0}
+.meter-note{font-size:12px;color:var(--sub)}
+.alert{margin:12px 0 0;background:#fde9e3;border:1px solid #f6cbbd;color:#8d2b0e;font-size:13px;
+  padding:10px 12px;border-radius:10px;display:none}
+.alert.show{display:block}
+.reverse{margin-top:18px;background:#fff;border:1px dashed #cbd5e6;border-radius:12px;padding:14px}
+.reverse .label{margin-bottom:8px}
+.reverse input{width:110px;padding:7px 10px;border:1px solid #cfd6e2;border-radius:8px;font-size:14px}
+.reverse p{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.reverse strong{color:var(--ink);font-size:15px}
+section.block{margin:40px 0}
+section.block h2{font-size:19px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--brand-soft)}
+section.block h3{font-size:16px;margin:22px 0 8px}
+p,li{font-size:14.5px;color:#2b3038}
+.formula{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+  font-size:14px;color:var(--sub);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f0f4fa;font-size:12.5px;color:var(--sub);font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋";color:var(--brand);margin-right:8px;font-weight:700}
+details[open] summary::before{content:"−"}
+details p{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;
+  padding:14px 16px;font-size:13.5px;color:var(--sub)}
+.src{font-size:12px;color:var(--sub)}
+footer.site{margin-top:44px;background:#fff;border-top:1px solid var(--line);padding:26px 0 40px}
+footer.site .wrap{font-size:13px;color:var(--sub)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+.related{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:640px){.related{grid-template-columns:1fr}}
+.related a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:700;font-size:14px;color:var(--ink)}
+.related a span{display:block;font-weight:400;font-size:12.5px;color:var(--sub);margin-top:4px}
+.mobile-bar{display:none}
+@media(max-width:820px){
+  body{padding-bottom:78px}
+  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;
+    border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+    align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 20px -14px rgba(0,0,0,.45)}
+  .mobile-bar .k{font-size:11.5px;color:var(--sub);display:block;line-height:1.3}
+  .mobile-bar b{font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums}
+  .mobile-bar .rate{font-size:12.5px;color:var(--sub);text-align:right}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">¥</span><span class="long">手取り計算ラボ</span></a>
+    <nav class="top" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html" aria-current="page">メルカリ利益</a>
+      <a href="freelance-tax-invoice-calculator.html">報酬・消費税</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">ホーム</a> ／ メルカリ 利益・手数料 計算機</p>
+  <h1>メルカリ 利益・手数料 計算機</h1>
+  <p class="lede">
+    売値と送り方を入れるだけで、販売手数料10%・送料・原価・梱包材・振込手数料200円を引いた
+    <strong>手取り金額と利益率</strong>が出ます。赤字になる価格も、その場で分かります。
+  </p>
+
+  <div class="calc">
+    <div class="calc-body">
+      <div class="inputs">
+        <div class="field">
+          <label for="price">販売価格（売値）</label>
+          <div class="money">
+            <input id="price" type="number" inputmode="numeric" min="0" step="10" value="3000" aria-describedby="price-hint">
+            <span class="unit">円</span>
+          </div>
+          <p class="hint" id="price-hint">購入者が支払う商品代金です（送料込みで出品する場合は送料を含めて入力）。</p>
+          <div class="chips" id="pricePresets" role="group" aria-label="販売価格のプリセット">
+            <button class="chip" type="button" data-price="500">500円</button>
+            <button class="chip on" type="button" data-price="3000">3,000円</button>
+            <button class="chip" type="button" data-price="5000">5,000円</button>
+            <button class="chip" type="button" data-price="10000">10,000円</button>
+            <button class="chip" type="button" data-price="30000">30,000円</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="shipLabel">送料（出品者負担の場合）</span>
+          <p class="ship-label" id="shipDesc">らくらくメルカリ便・ゆうゆうメルカリ便の全国一律料金（税込）です。</p>
+          <div class="money" style="margin-top:6px">
+            <input id="shipping" type="number" inputmode="numeric" min="0" step="10" value="210" aria-labelledby="shipLabel">
+            <span class="unit">円</span>
+          </div>
+          <div class="chips" id="shipPresets" role="group" aria-label="配送方法のプリセット">
+            <button class="chip on" type="button" data-ship="210">ネコポス 210円</button>
+            <button class="chip" type="button" data-ship="160" data-mat="20">ゆうパケットポストmini 160円＋封筒20円</button>
+            <button class="chip" type="button" data-ship="215" data-mat="65">ゆうパケットポスト 215円＋箱65円</button>
+            <button class="chip" type="button" data-ship="230">ゆうパケット 230円</button>
+            <button class="chip" type="button" data-ship="520">宅急便コンパクト 520円（箱70円込）</button>
+            <button class="chip" type="button" data-ship="520">ゆうパケットプラス 520円（箱65円込）</button>
+            <button class="chip" type="button" data-ship="750">宅急便 60サイズ 750円</button>
+            <button class="chip" type="button" data-ship="850">宅急便 80サイズ 850円</button>
+            <button class="chip" type="button" data-ship="1050">宅急便 100サイズ 1,050円</button>
+            <button class="chip" type="button" data-ship="1200">宅急便 120サイズ 1,200円</button>
+            <button class="chip" type="button" data-ship="0">着払い・送料なし</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">原価・梱包材</span>
+          <div class="row2">
+            <div>
+              <label class="hint" for="cost">仕入れ値・原価（円）</label>
+              <input id="cost" type="number" inputmode="numeric" min="0" step="10" value="0">
+            </div>
+            <div>
+              <label class="hint" for="packing">梱包材（円）</label>
+              <input id="packing" type="number" inputmode="numeric" min="0" step="10" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <span class="label">振込手数料</span>
+          <label class="switch" for="transfer">
+            <input id="transfer" type="checkbox" checked>
+            <span>売上金を銀行へ振り込む（1回200円を差し引く）</span>
+          </label>
+          <p class="hint" style="margin-top:6px">メルペイ残高のまま使う場合や、まとめて振り込む場合はオフにしてください。</p>
+        </div>
+      </div>
+
+      <div class="result-col" aria-live="polite">
+        <p class="big">手取り利益</p>
+        <p class="amount-out" id="profit">¥2,490</p>
+        <span class="badge" id="status">利益率 83.0%</span>
+        <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+        <p class="meter-note" id="meterNote">売値のうち 83.0% が手元に残ります。</p>
+
+        <div class="rows">
+          <div class="rowline"><span>販売手数料（10%）</span><b id="feeOut">−¥300</b></div>
+          <div class="rowline"><span>送料</span><b id="shipOut">−¥210</b></div>
+          <div class="rowline"><span>原価・梱包材</span><b id="costOut">−¥0</b></div>
+          <div class="rowline" id="transferRow"><span>振込手数料</span><b id="transferOut">−¥200</b></div>
+          <div class="rowline total"><span>経費の合計</span><b id="expenseOut">−¥710</b></div>
+        </div>
+
+        <div class="alert" id="alert">この価格だと赤字です。送料か原価を見直してください。</div>
+
+        <div class="reverse">
+          <label class="label" for="target">目標の利益から売値を逆算</label>
+          <input id="target" type="number" inputmode="numeric" min="0" step="100" value="1000" aria-describedby="targetOut">
+          <p id="targetOut">利益 ¥1,000 を残すには、販売価格 <strong>¥3,345</strong> 以上が必要です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>計算のしくみ</h2>
+    <p>メルカリの販売手数料は、売れたときに販売価格の10%が差し引かれます（出品・月額は無料）。売上金を銀行口座へ移すときは、振込申請1回につき200円です。手取りは次の式で求めています。</p>
+    <div class="formula">手取り利益 ＝ 販売価格 − 販売手数料（販売価格 × 10%）− 送料 − 原価 − 梱包材 − 振込手数料200円</div>
+    <p class="src">販売手数料の1円未満は切り捨て、送料は全国一律の税込料金として計算しています。実際に差し引かれる額は出品時の商品画面でも確認できます。</p>
+
+    <h3>販売価格べつの手取り早見表（ネコポス210円・振込手数料込み）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>販売価格</th><th>販売手数料</th><th>送料</th><th>振込</th><th>手取り</th></tr></thead>
+        <tbody>
+          <tr><td>500円</td><td>50円</td><td>210円</td><td>200円</td><td>40円</td></tr>
+          <tr><td>1,000円</td><td>100円</td><td>210円</td><td>200円</td><td>490円</td></tr>
+          <tr><td>3,000円</td><td>300円</td><td>210円</td><td>200円</td><td>2,290円</td></tr>
+          <tr><td>5,000円</td><td>500円</td><td>210円</td><td>200円</td><td>4,090円</td></tr>
+          <tr><td>10,000円</td><td>1,000円</td><td>210円</td><td>200円</td><td>8,590円</td></tr>
+          <tr><td>30,000円</td><td>3,000円</td><td>210円</td><td>200円</td><td>26,590円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">振込手数料は1回の申請で1件分です。複数商品をまとめて申請すると、1個あたりの負担は小さくなります。</p>
+
+    <h3>主な配送方法と送料（2026年11月時点・全国一律／税込）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>配送方法</th><th>送料</th><th>別途必要な資材</th><th>サイズの目安</th></tr></thead>
+        <tbody>
+          <tr><td>ゆうパケットポストmini</td><td>160円</td><td>専用封筒 20円</td><td>21×17cm・2kg以内</td></tr>
+          <tr><td>ネコポス</td><td>210円</td><td>なし</td><td>3辺60cm・厚さ3cm・1kg以内</td></tr>
+          <tr><td>ゆうパケットポスト</td><td>215円</td><td>専用箱 65円／シール5円</td><td>32.7×22.8×3cm・2kg以内</td></tr>
+          <tr><td>ゆうパケット</td><td>230円</td><td>なし</td><td>34×23cm・厚さ3cm・1kg以内</td></tr>
+          <tr><td>宅急便コンパクト</td><td>450円</td><td>専用BOX 70円</td><td>専用BOXに収まるもの</td></tr>
+          <tr><td>ゆうパケットプラス</td><td>455円</td><td>専用BOX 65円</td><td>24×17cm・厚さ7cm・2kg以内</td></tr>
+          <tr><td>宅急便 60サイズ</td><td>750円</td><td>なし</td><td>3辺60cm・2kg以内</td></tr>
+          <tr><td>宅急便 80サイズ</td><td>850円</td><td>なし</td><td>3辺80cm・5kg以内</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">出典：メルカリ ガイド「メルカリの手数料」「ネコポス」「宅急便」「ゆうパケットポスト／プラス」（2026年11月確認）。集荷を利用する場合、宅急便コンパクトと宅急便は集荷料100円が別途かかります。</p>
+
+    <h3>損をしないための3つのポイント</h3>
+    <ul>
+      <li><strong>300円以下の出品は、送料で利益が消えます。</strong>ネコポス210円＋振込200円を引くと、300円の商品は手取り60円です。まとめ売りか、送料を購入者負担にするほうが安全です。</li>
+      <li><strong>送料込みの価格設定では、送料を売値から逆算してください。</strong>「利益1,000円」を残したいときは、経費 ÷ 0.9 を上回る価格が必要です（このページ下部の逆算が使えます）。</li>
+      <li><strong>振込はまとめて。</strong>200円は申請1回ごとです。売上金をメルペイ残高のまま使えば、振込手数料はかかりません。</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>販売手数料はいつ引かれますか？</summary>
+      <p>出品時は無料で、商品が売れて取引が完了した時点で販売価格の10%が差し引かれます。差し引かれる額は出品時の商品画面で確認できます。</p>
+    </details>
+    <details>
+      <summary>送料はどちらが負担しますか？</summary>
+      <p>出品時に「送料込み（出品者負担）」か「着払い（購入者負担）」を選べます。送料込みの場合、送料は売上金から自動で差し引かれます。この計算機では「着払い」を選ぶと送料0円で計算できます。</p>
+    </details>
+    <details>
+      <summary>ゆうパケットポストminiは本当に160円ですか？</summary>
+      <p>送料は160円ですが、専用封筒（20円）を別途購入する必要があります。このページのプリセットでは資材代を含めた180円として入力されます。</p>
+    </details>
+    <details>
+      <summary>手取り利益に税金は含まれていますか？</summary>
+      <p>含まれていません。フリマの売上が給与以外の所得として年間20万円を超えると、原則として確定申告が必要です。税金まで考えたい場合は<a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機</a>もあわせてご覧ください。</p>
+    </details>
+    <details>
+      <summary>せどり・副業の仕入れ値も原価に入れますか？</summary>
+      <p>はい。仕入れ値、送料、梱包材、手数料はすべて経費です。この計算機の「仕入れ値・原価」に入れると、実際に残る利益に近づきます。</p>
+    </details>
+  </section>
+
+  <p class="note">
+    この計算機は目安です。メルカリの手数料・送料は改定されることがあるため、最新の料金は
+    <a href="https://help.jp.mercari.com/guide/articles/65/" rel="nofollow noopener" target="_blank">メルカリ ガイド「メルカリの手数料」</a>でご確認ください。
+    本サイトはメルカリおよび各配送会社とは関係のない独立したツールです。税務の判断は税理士または税務署にご相談ください。
+  </p>
+
+  <section class="block">
+    <h2>あわせて使う</h2>
+    <div class="related">
+      <a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機<span>源泉徴収10.21%と消費税、インボイス後の納税額を計算</span></a>
+      <a href="index.html">手取り計算ラボ ホーム<span>2つの計算ツールの一覧と使い方</span></a>
+    </div>
+  </section>
+  <div class="mobile-bar" aria-hidden="true">
+    <div><span class="k">手取り利益</span><b id="barProfit">¥2,290</b></div>
+    <div class="rate" id="barRate">利益率 76.3%</div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益・手数料 計算機</a>
+      <a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機</a>
+    </nav>
+    <p>© 2026 手取り計算ラボ ／ 料金・税率は2026年11月時点の公開情報にもとづく目安です。税務・法務の助言ではありません。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var FEE_RATE = 0.10;
+  var TRANSFER_FEE = 200;
+  var el = function(id){ return document.getElementById(id); };
+  var price = el('price'), shipping = el('shipping'), cost = el('cost'),
+      packing = el('packing'), transfer = el('transfer'), target = el('target');
+
+  function num(input){
+    var v = parseFloat(input.value);
+    return isFinite(v) && v >= 0 ? v : 0;
+  }
+  function yen(n){
+    var r = Math.round(n);
+    return (r < 0 ? '−¥' : '¥') + Math.abs(r).toLocaleString('ja-JP');
+  }
+
+  /* Pure calculation, also used by the automated test harness. */
+  function mercari(p, ship, c, pack, withTransfer){
+    var fee = Math.floor(p * FEE_RATE);
+    var tr = withTransfer ? TRANSFER_FEE : 0;
+    var expenses = fee + ship + c + pack + tr;
+    var profit = p - expenses;
+    var margin = p > 0 ? (profit / p) * 100 : 0;
+    var breakEven = Math.ceil((ship + c + pack + tr) / (1 - FEE_RATE));
+    return {fee:fee, transfer:tr, expenses:expenses, profit:profit, margin:margin, breakEven:breakEven};
+  }
+  window.__jpcalc = { mercari: mercari };
+
+  function render(){
+    var p = num(price), ship = num(shipping), c = num(cost), pack = num(packing);
+    var r = mercari(p, ship, c, pack, transfer.checked);
+    el('profit').textContent = yen(r.profit);
+    el('profit').className = 'amount-out' + (r.profit < 0 ? ' minus' : '');
+    var st = el('status');
+    if (p <= 0) {
+      st.textContent = '販売価格を入力してください';
+      st.className = 'badge';
+    } else if (r.profit < 0) {
+      st.textContent = '赤字 ' + yen(Math.abs(r.profit));
+      st.className = 'badge bad';
+    } else {
+      st.textContent = '利益率 ' + r.margin.toFixed(1) + '%';
+      st.className = 'badge';
+    }
+    el('feeOut').textContent = yen(-r.fee);
+    el('shipOut').textContent = yen(-ship);
+    el('costOut').textContent = yen(-(c + pack));
+    el('transferRow').style.display = r.transfer ? 'flex' : 'none';
+    el('transferOut').textContent = yen(-r.transfer);
+    el('expenseOut').textContent = yen(-r.expenses);
+    var bar = el('meterBar');
+    bar.style.width = Math.max(0, Math.min(100, r.margin)) + '%';
+    el('meterNote').textContent = p > 0
+      ? '売値のうち ' + r.margin.toFixed(1) + '% が手元に残ります。'
+      : '売値を入れると手取り率が出ます。';
+    el('alert').className = 'alert' + (r.profit < 0 ? ' show' : '');
+    if (el('barProfit')) {
+      el('barProfit').textContent = yen(r.profit);
+      el('barProfit').style.color = r.profit < 0 ? '#c02b0a' : '';
+      el('barRate').textContent = p > 0 ? (r.profit < 0 ? '赤字' : '利益率 ' + r.margin.toFixed(1) + '%') : '価格を入力';
+    }
+
+    var t = num(target);
+    var need = Math.ceil((t + ship + c + pack + r.transfer) / (1 - FEE_RATE));
+    el('targetOut').innerHTML = '利益 ' + yen(t) + ' を残すには、販売価格 <strong>' + yen(need) + '</strong> 以上が必要です。';
+  }
+
+  function syncChips(group, attr, value){
+    var chips = group.querySelectorAll('.chip');
+    var first = null;
+    for (var i = 0; i < chips.length; i++) {
+      var v = chips[i].getAttribute(attr);
+      var match = v !== null && Number(v) === Number(value);
+      chips[i].classList.toggle('on', match && !first);
+      if (match && !first) first = chips[i];
+    }
+  }
+  function markChip(group, chip){
+    var chips = group.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i] === chip);
+  }
+
+  document.getElementById('pricePresets').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    price.value = b.getAttribute('data-price');
+    syncChips(this, 'data-price', price.value); render();
+  });
+  document.getElementById('shipPresets').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    shipping.value = b.getAttribute('data-ship');
+    var mat = b.getAttribute('data-mat');
+    if (mat !== null) { packing.value = mat; }
+    markChip(this, b); render();
+  });
+
+  [price, shipping, cost, packing, target].forEach(function(i){ i.addEventListener('input', render); });
+  transfer.addEventListener('change', render);
+
+  price.addEventListener('input', function(){ syncChips(document.getElementById('pricePresets'), 'data-price', price.value); });
+  shipping.addEventListener('input', function(){ syncChips(document.getElementById('shipPresets'), 'data-ship', shipping.value); });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>インボイス2割特例は2026年分まで｜2027年からの3割特例・簡易課税・本則課税 4方式比較</title>
+<meta name="description" content="インボイスの2割特例は令和8年分（2026年）で終了し、個人事業者は令和9年分（2027年）から3割特例になります。売上・仕入・事業区分を入れるだけで、2割特例・3割特例・簡易課税・本則課税の納付税額を4方式で比較。免税事業者からの仕入れの70%控除と1億円上限にも対応。登録不要、ブラウザだけで計算します。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/jp-calc/invoice-3wari-tokurei.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="手取り計算ラボ">
+<meta property="og:title" content="インボイス 2割特例は2026年分まで｜2027年からの3割特例・簡易課税・本則課税を比較">
+<meta property="og:description" content="2027年分から個人事業者は3割特例。売上と仕入から4方式の消費税を並べて、いちばん安い申告方法を1分で判定します。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/jp-calc/invoice-3wari-tokurei.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"インボイス 2割特例・3割特例・簡易課税・本則課税 4方式比較",
+      "url":"https://jwrkh0943-ctrl.github.io/jp-calc/invoice-3wari-tokurei.html",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"ウェブブラウザ",
+      "inLanguage":"ja-JP",
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},
+      "description":"売上高・課税仕入れ・事業区分から、2割特例（2026年分まで）・3割特例（2027・2028年分）・簡易課税・本則課税の納付税額を4方式で比較します。",
+      "featureList":["2割特例（令和8年分まで）","3割特例（令和9・10年分・個人のみ）","簡易課税6区分のみなし仕入率","本則課税と免税事業者仕入れの70%控除","1億円上限","2027年の増税額シミュレーション"]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"手取り計算ラボ","item":"https://jwrkh0943-ctrl.github.io/jp-calc/"},
+        {"@type":"ListItem","position":2,"name":"インボイス 4方式比較","item":"https://jwrkh0943-ctrl.github.io/jp-calc/invoice-3wari-tokurei.html"}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"2割特例はいつまで使えますか？",
+          "acceptedAnswer":{"@type":"Answer","text":"令和5年10月1日から令和8年9月30日までの日を含む課税期間です。個人事業者は暦年で申告するので、令和8年分（2026年1月〜12月）が最後になります。令和8年度税制改正でも延長はされませんでした。"}
+        },
+        {
+          "@type":"Question",
+          "name":"3割特例とは何ですか？",
+          "acceptedAnswer":{"@type":"Answer","text":"令和8年度税制改正でできた、2割特例の後継です。仕入れにかかる消費税を売上税額の70%とみなして控除するので、納付税額は売上税額の30%になります。使えるのは個人事業者の令和9年分（2027年）と令和10年分（2028年）だけで、法人にはありません。届出は不要で、申告書に付記するだけです。"}
+        },
+        {
+          "@type":"Question",
+          "name":"3割特例と簡易課税はどちらが得ですか？",
+          "acceptedAnswer":{"@type":"Answer","text":"3割特例の納付額は売上税額の30%、つまりみなし仕入率70%の簡易課税と同じです。事業区分が第1種（90%）・第2種（80%）・第3種（70%）なら簡易課税が同額かそれ以下、第4種（60%）・第5種（50%）・第6種（40%）なら3割特例のほうが安くなります。ただし簡易課税は基準期間の課税売上高5,000万円以下などの要件と、2年間の継続義務があります。"}
+        },
+        {
+          "@type":"Question",
+          "name":"免税事業者からの仕入れは何%控除できますか？",
+          "acceptedAnswer":{"@type":"Answer","text":"インボイス登録のない相手からの課税仕入れは、2026年9月30日までが80%、2026年10月1日から2028年9月30日までが70%、2028年10月1日から2030年9月30日までが50%、2030年10月1日から2031年9月30日までが30%です。2031年10月1日以降は控除できません。2026年10月1日以後に始まる課税期間からは、一の相手からの対象仕入れが年1億円（税込）を超えると、超えた部分は控除できません。"}
+        },
+        {
+          "@type":"Question",
+          "name":"令和8年度改正で何が変わりましたか？",
+          "acceptedAnswer":{"@type":"Answer","text":"3つです。2割特例の後継として個人事業者向けの3割特例ができたこと、免税事業者等からの仕入れの経過措置が80%→50%→なしから80%→70%→50%→30%へゆるやかになり終了が2年延びたこと、2割（3割）特例を使った翌年に簡易課税へ移る場合の届出期限が、翌年の確定申告期限まで延びたことです。"}
+        },
+        {
+          "@type":"Question",
+          "name":"2027年に納税額はどれくらい増えますか？",
+          "acceptedAnswer":{"@type":"Answer","text":"個人事業者が2割特例から3割特例に移ると、納付税額は売上税額の20%から30%へ増えます。売上税額が60万円（税抜売上600万円・10%）なら、12万円から18万円へ6万円の増税です。簡易課税の第5種（サービス業）に移ると30万円なので、3割特例のほうが12万円安くなります。"}
+        },
+        {
+          "@type":"Question",
+          "name":"請求書の消費税はどうすればいいですか？",
+          "acceptedAnswer":{"@type":"Answer","text":"インボイス発行事業者として登録していれば、取引先に適格請求書を交付し、売上税額をそのまま計上します。2割特例・3割特例・簡易課税はあくまで自分の納付額の計算方法で、請求書の書き方や税率は変わりません。値引きの交渉材料にする場合は、相手の仕入税額控除がどう変わるかを説明する必要があります。"}
+        },
+        {
+          "@type":"Question",
+          "name":"中間申告や軽減税率も計算に入っていますか？",
+          "acceptedAnswer":{"@type":"Answer","text":"軽減税率8%の売上・仕入れは別欄で入力でき、売上税額に合算します。中間申告（年1回・8%課税期間など）と、申告時の国税・地方消費税それぞれの100円未満切捨ては計算に入れていません。金額は年額の目安として見てください。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15181f;--sub:#5a6270;--line:#e4e7ec;
+  --brand:#123a6b;--brand-soft:#eaf0f9;--accent:#f2613f;--accent-soft:#fdeee9;
+  --good:#0e7c66;--good-soft:#e6f4ef;--warn:#b4400f;--warn-soft:#fde9e3;
+  --amber:#a86a00;--amber-soft:#fdf3e0;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.site-inner{max-width:1000px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+nav.top{margin-left:auto;display:flex;gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+nav.top a.opt{display:inline}
+nav.top a{color:var(--sub);white-space:nowrap}
+nav.top a[aria-current="page"]{color:var(--brand);font-weight:700}
+@media(max-width:860px){nav.top a.opt{display:none}}
+@media(max-width:760px){nav.top{gap:10px;font-size:12px}.brand span.long{display:none}.site-inner{padding:9px 14px}}
+@media(max-width:520px){nav.top{gap:8px;font-size:11.5px}nav.top a.hide-sm{display:none}}
+main{padding:26px 0 10px}
+.crumb{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);
+  font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:12px;white-space:nowrap}
+h1{font-size:clamp(23px,4.4vw,33px);line-height:1.4;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--sub);font-size:15.5px;margin:0 0 20px;max-width:46em}
+.alertbar{display:flex;gap:11px;align-items:flex-start;background:#fff7f3;border:1px solid #f6d6c6;
+  border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#7a3418;margin:0 0 24px}
+.alertbar b{color:#8d2b0e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:0 0 26px}
+.card-head{padding:16px 22px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfe,#f6f8fc)}
+.card-head .step{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0}
+.card-head h2{font-size:19px;margin:2px 0 4px;line-height:1.45}
+.card-head p{margin:0;font-size:13.5px;color:var(--sub)}
+.card-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:900px){.card-body{grid-template-columns:1fr}}
+.inputs{padding:20px 22px}
+.result-col{background:linear-gradient(180deg,#f8fafd,#eef3fa);border-left:1px solid var(--line);padding:20px 22px;min-width:0}
+@media(max-width:900px){.result-col{border-left:0;border-top:1px solid var(--line)}}
+.field{margin-bottom:15px}
+.field > label,.label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.hint{font-size:11.5px;color:var(--sub);margin:-1px 0 6px;line-height:1.55}
+input[type=number],select{width:100%;font-size:15px;padding:9px 11px;border:1.5px solid #cfd6e2;
+  border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;min-width:0}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(18,58,107,.12)}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radio{position:relative;display:inline-block}
+.radio input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.radio input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.radio span{display:inline-block;font-size:13px;padding:7px 12px;border:1.5px solid #d5dbe5;border-radius:999px;background:#fff;cursor:pointer;color:var(--sub)}
+.radio input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.unit{position:relative}
+.unit input{padding-right:34px}
+.unit em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--sub)}
+.rs-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rs-big{font-size:clamp(30px,7vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rs-unit{font-size:15px;font-weight:700;color:var(--sub)}
+.rs-sub{font-size:13px;color:var(--sub);margin:2px 0 12px}
+.rows{border-top:1px solid #dbe2ee;padding-top:8px;margin:0 0 14px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;color:var(--sub)}
+.rowline span:first-child{min-width:0}
+.rowline b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.rowline.total{border-top:1px dashed #cfd8e8;margin-top:5px;padding-top:8px;font-size:13.5px}
+.rowline.total b{font-size:16px;color:var(--brand)}
+.rows .neg b{color:var(--warn)}
+.rows .pos b{color:var(--good)}
+.rs-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e8edf5;color:var(--sub)}
+.rs-badge.ok{background:var(--good-soft);color:var(--good)}
+.rs-badge.near{background:var(--amber-soft);color:var(--amber)}
+.rs-badge.over{background:var(--warn-soft);color:var(--warn)}
+.dangerbox{background:#fff5f1;border:1px solid #f5cdbb;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.dangerbox h4{margin:0 0 4px;font-size:13.5px;color:#8d2b0e}
+.dangerbox p{margin:0;font-size:12.5px;color:#7a3418;line-height:1.6}
+.okbox{background:var(--good-soft);border:1px solid #bfe3d6;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#0b5e4d;margin:0 0 12px;line-height:1.6}
+.mini-note{font-size:11.5px;color:var(--sub);margin:0;line-height:1.6}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 26px}
+@media(max-width:760px){.mcards{grid-template-columns:1fr}}
+.mc{background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04);min-width:0;position:relative}
+.mc.best{border-color:var(--good);box-shadow:0 0 0 3px rgba(14,124,102,.12)}
+.mc.off{background:#fafbfd;color:var(--sub)}
+.mc header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.mc h3{font-size:14.5px;margin:0;line-height:1.4}
+.mc .amt{font-size:20px;font-weight:820;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc .amt small{font-size:12px;font-weight:700;color:var(--sub);margin-left:2px}
+.mc p{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.55}
+.mc .tag{position:absolute;top:-9px;right:12px;background:var(--good);color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}
+.tbl thead th{font-size:11px;color:var(--sub);font-weight:750;letter-spacing:.03em}
+.tbl tr.is-on td{background:var(--brand-soft);font-weight:700}
+.tbl tr.is-on td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+section.block{margin:44px 0}
+section.block h2{font-size:20px;margin:0 0 10px}
+section.block h3{font-size:16px;margin:26px 0 8px}
+section.block p{font-size:14.5px;color:#39435a}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--sub);font-weight:700}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;font-size:13.5px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.7}
+.note b{color:var(--ink)}
+ul.plain{padding-left:20px;font-size:14px;color:#39435a}
+ul.plain li{margin:5px 0}
+footer.site{margin-top:44px;background:#fff;border-top:1px solid var(--line);padding:26px 0 40px}
+@media(max-width:820px){body{padding-bottom:62px}}
+footer.site .wrap{font-size:13px;color:var(--sub)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+#result,#mcFour,#rates,#keika{scroll-margin-top:76px}
+</style>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">¥</span><span class="long">手取り計算ラボ</span></a>
+    <nav class="top" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益</a>
+      <a href="freelance-tax-invoice-calculator.html">報酬・消費税</a>
+      <a href="invoice-3wari-tokurei.html" aria-current="page">インボイス4方式</a>
+      <a href="souzoku-touki-checker.html" class="hide-sm">相続登記</a>
+      <a href="nenshu-no-kabe-calculator.html" class="hide-sm">年収の壁</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">手取り計算ラボ</a> ／ インボイス 4方式比較</p>
+  <span class="pill">2026年12月時点の令和8年度税制改正に対応</span>
+  <h1>2割特例は2026年分で終わり。<br>2027年の消費税を、4つの方式で先に比べる。</h1>
+  <p class="lede">
+    個人事業者の2割特例は令和8年分（2026年）が最後です。令和9年分（2027年）からは、個人事業者だけが使える
+    <b>3割特例</b>に替わり、簡易課税か本則課税を選ぶこともできます。売上と仕入を入れると、4方式の納付税額と
+    「どれがいちばん安いか」がその場で出ます。
+  </p>
+
+  <div class="alertbar">
+    <span aria-hidden="true">⚠️</span>
+    <div>
+      <b>2026年10月1日から、免税事業者からの仕入れの控除は80%→70%に変わりました。</b>
+      2割特例は令和8年9月30日を含む課税期間まで。個人事業者は2026年分が最後で、令和8年度改正でも延長されていません。
+      3割特例は2027年・2028年分の個人事業者だけ、法人にはありません。
+    </div>
+  </div>
+
+  <div class="card" id="calc">
+    <div class="card-head">
+      <p class="step">STEP 1</p>
+      <h2>売上と仕入を入れる</h2>
+      <p>税抜きで入力してください。軽減税率8%の売上・仕入は別欄です。金額は年額の概算でかまいません。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="field">
+          <label for="s10">課税売上高（10%対象・税抜）</label>
+          <div class="unit"><input id="s10" type="number" inputmode="numeric" value="6600000" min="0" step="10000"><em>円</em></div>
+          <p class="hint">売上税額の計算にもとになります。年収ではなく、消費税の課税売上です。</p>
+        </div>
+        <div class="field">
+          <label for="s8">課税売上高（8%対象・税抜） <span style="font-weight:500;color:var(--sub);font-size:11.5px">任意</span></label>
+          <div class="unit"><input id="s8" type="number" inputmode="numeric" value="0" min="0" step="10000"><em>円</em></div>
+          <p class="hint">飲食料品の小売など。なければ0のままにしてください。</p>
+        </div>
+        <div class="field">
+          <label for="base">前々年の課税売上高（基準期間）</label>
+          <div class="unit"><input id="base" type="number" inputmode="numeric" value="8000000" min="0" step="10000"><em>円</em></div>
+          <p class="hint">2割特例・3割特例は1,000万円以下、簡易課税は5,000万円以下が要件です。</p>
+        </div>
+
+        <div class="field">
+          <label for="p10">課税仕入れ（10%対象・税抜・インボイスあり）</label>
+          <div class="unit"><input id="p10" type="number" inputmode="numeric" value="1100000" min="0" step="10000"><em>円</em></div>
+        </div>
+        <div class="field">
+          <label for="p8">課税仕入れ（8%対象・税抜・インボイスあり）</label>
+          <div class="unit"><input id="p8" type="number" inputmode="numeric" value="0" min="0" step="10000"><em>円</em></div>
+        </div>
+        <div class="field">
+          <label for="noninv">うち、インボイスなしの相手からの仕入れ（税抜）</label>
+          <div class="unit"><input id="noninv" type="number" inputmode="numeric" value="0" min="0" step="10000"><em>円</em></div>
+          <p class="hint">免税事業者・登録のない相手からの仕入れ。10%対象として計算します。上の仕入れに含めて入力してください。</p>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="year">いつの申告を比べるか</label>
+            <select id="year">
+              <option value="2026" selected>2026年分（令和8年分）</option>
+              <option value="2027">2027年分（令和9年分）</option>
+              <option value="2028">2028年分（令和10年分）</option>
+              <option value="2029">2029年分以降</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="period">仕入れの時期（控除割合）</label>
+            <select id="period">
+              <option value="p2" selected>2026/10〜2028/9 → 70%</option>
+              <option value="p1">〜2026/9 → 80%</option>
+              <option value="p3">2028/10〜2030/9 → 50%</option>
+              <option value="p4">2030/10〜2031/9 → 30%</option>
+              <option value="p5">2031/10以降 → 0%</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="biz">簡易課税の事業区分</label>
+            <select id="biz">
+              <option value="1">第1種 · 卸売業（90%）</option>
+              <option value="2">第2種 · 小売業など（80%）</option>
+              <option value="3">第3種 · 製造業・建設業など（70%）</option>
+              <option value="4">第4種 · 飲食店業など（60%）</option>
+              <option value="5" selected>第5種 · サービス業など（50%）</option>
+              <option value="6">第6種 · 不動産業（40%）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>申告する人</label>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="who" value="kojin" checked><span>個人事業者</span></label>
+              <label class="radio"><input type="radio" name="who" value="hojin"><span>法人</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-col" id="result">
+        <div class="rs-top">
+          <div class="rs-big num" id="bestAmt">13.2万円</div>
+          <div class="rs-unit" id="bestUnit">納付</div>
+        </div>
+        <p class="rs-sub" id="bestSub">いちばん安いのは 2割特例（132,000円）</p>
+        <div class="rs-badge ok" id="bestBadge">2割特例が有利</div>
+        <div class="rows" style="margin-top:12px">
+          <div class="rowline"><span>売上税額</span><b id="rSalesTax">66万円</b></div>
+          <div class="rowline"><span>仕入税額（本則・控除できる分）</span><b id="rPurTax">11万円</b></div>
+          <div class="rowline"><span>免税事業者ぶんの控除</span><b id="rNonInv">0円（70%）</b></div>
+          <div class="rowline total"><span>2割 → 3割で増える額</span><b id="rUp">+66,000円</b></div>
+        </div>
+        <div class="okbox" id="okBox">2026年分は2割特例が使えます。2027年分の納付額も下の4方式で確認してください。</div>
+        <div class="dangerbox" id="warnBox" hidden>
+          <h4>要件を確認してください</h4>
+          <p id="warnText"></p>
+        </div>
+        <p class="mini-note">国税＋地方消費税の合計、年額の目安です。中間申告と100円未満の切捨ては含みません。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mcards" id="mcFour"></div>
+
+  <section class="block" id="rates">
+    <h2>4方式の計算式と、どれが有利か</h2>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>方式</th><th>納付税額</th><th>使える人・期間</th></tr></thead>
+        <tbody>
+          <tr><td>2割特例</td><td>売上税額 × 20%</td><td>免税事業者から登録した課税事業者。令和8年9月30日を含む課税期間まで（個人は2026年分）</td></tr>
+          <tr><td>3割特例</td><td>売上税額 × 30%</td><td>個人事業者の令和9年分・令和10年分のみ。基準期間の売上1,000万円以下など</td></tr>
+          <tr><td>簡易課税</td><td>売上税額 ×（1 − みなし仕入率）</td><td>基準期間の課税売上高5,000万円以下＋届出。選ぶと原則2年継続</td></tr>
+          <tr><td>本則課税</td><td>売上税額 − 仕入税額控除</td><td>全員。インボイスの保存が必要。仕入れが多ければ還付も</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>みなし仕入率（簡易課税）</h3>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>事業区分</th><th>みなし仕入率</th><th>納付の目安（売上税額=100）</th><th>3割特例との比較</th></tr></thead>
+        <tbody>
+          <tr><td>第1種（卸売業）</td><td>90%</td><td>10</td><td>簡易課税が安い</td></tr>
+          <tr><td>第2種（小売業など）</td><td>80%</td><td>20</td><td>簡易課税が安い</td></tr>
+          <tr><td>第3種（製造業・建設業など）</td><td>70%</td><td>30</td><td>同額</td></tr>
+          <tr><td>第4種（飲食店業など）</td><td>60%</td><td>40</td><td>3割特例が安い</td></tr>
+          <tr><td>第5種（サービス業など）</td><td>50%</td><td>50</td><td>3割特例が安い</td></tr>
+          <tr><td>第6種（不動産業）</td><td>40%</td><td>60</td><td>3割特例が安い</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--sub);margin-top:8px">
+      3割特例は「みなし仕入率70%の簡易課税」と同じ計算です。だから第3種なら同額、第1・2種なら簡易課税、第4〜6種なら3割特例が有利になります。
+      本則課税は、実際の仕入税額が売上税額の70%を超えるかどうかが分かれ目です。
+    </p>
+  </section>
+
+  <section class="block" id="keika">
+    <h2>免税事業者からの仕入れの経過措置</h2>
+    <p>インボイス登録のない相手からの課税仕入れは、次の割合だけ仕入税額控除できます。令和8年度改正で、下がり方がゆるやかになり、終了も2年延びました。</p>
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead><tr><th>課税仕入れの日</th><th>控除できる割合</th><th>控除できない割合</th></tr></thead>
+        <tbody>
+          <tr><td>2023/10/1 〜 2026/9/30</td><td>80%</td><td>20%</td></tr>
+          <tr><td>2026/10/1 〜 2028/9/30</td><td>70%</td><td>30%</td></tr>
+          <tr><td>2028/10/1 〜 2030/9/30</td><td>50%</td><td>50%</td></tr>
+          <tr><td>2030/10/1 〜 2031/9/30</td><td>30%</td><td>70%</td></tr>
+          <tr><td>2031/10/1 以降</td><td>0%</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--sub);margin-top:8px">
+      2026年10月1日以後に始まる課税期間からは、一の相手からの対象仕入れが年1億円（税込）を超えると、超えた部分にこの措置は使えません。
+      判定は請求書の日付ではなく、仕入れの日（納品日・役務の提供完了日）です。帳簿に「70%控除対象」などの記載と、請求書等の保存も必要です。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>2027年に何が変わって、いくら増えるか</h2>
+    <p>
+      2026年分と2027年分でいちばん大きな違いは、個人事業者の特例が2割から3割になることです。売上税額が60万円
+      （税抜売上600万円・10%）なら、納付額は12万円から18万円へ、年6万円増えます。同じ売上・仕入で簡易課税の第5種を
+      選ぶと30万円なので、3割特例のほうが12万円安い計算です。
+    </p>
+    <p>
+      2割特例を使った年の翌年に簡易課税へ移る場合は、本来の届出期限（前年12月31日）を過ぎていても、翌年分の確定申告期限までに
+      「消費税簡易課税制度選択届出書」を出せば、その年から簡易課税にできます。令和8年度改正でこの期限が延び、3割特例にも
+      広がりました。1年分の実績を見てから、本則課税と簡易課税を比べて選べます。
+    </p>
+    <p>
+      注意したいのは、簡易課税を選ぶと原則2年間はやめられないことです。翌年に大きな設備投資があり、還付を受けたいなら、
+      本則課税のままにする判断もあります。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>2割特例はいつまで使えますか？</summary>
+      <p>令和5年10月1日から令和8年9月30日までの日を含む課税期間です。個人事業者は暦年で申告するので、令和8年分（2026年1月〜12月）が最後になります。</p>
+    </details>
+    <details>
+      <summary>3割特例とは何ですか？</summary>
+      <p>令和8年度税制改正でできた2割特例の後継です。仕入れにかかる消費税を売上税額の70%とみなすので、納付税額は売上税額の30%。個人事業者の令和9年分・令和10年分だけで、法人にはありません。届出は不要で、申告書に付記します。</p>
+    </details>
+    <details>
+      <summary>3割特例と簡易課税はどちらが得ですか？</summary>
+      <p>事業区分が第1種（90%）・第2種（80%）・第3種（70%）なら簡易課税が同額かそれ以下、第4種（60%）・第5種（50%）・第6種（40%）なら3割特例が安くなります。簡易課税は基準期間5,000万円以下と届出、2年間の継続が条件です。</p>
+    </details>
+    <details>
+      <summary>免税事業者からの仕入れは何%控除できますか？</summary>
+      <p>2026年9月30日までが80%、2026年10月1日から2028年9月30日までが70%、2028年10月1日から2030年9月30日までが50%、2030年10月1日から2031年9月30日までが30%です。2031年10月1日以降は控除できません。</p>
+    </details>
+    <details>
+      <summary>令和8年度改正で何が変わりましたか？</summary>
+      <p>個人事業者向けの3割特例ができたこと、経過措置が80%→70%→50%→30%へゆるやかになり終了が2年延びたこと、2割（3割）特例の翌年に簡易課税へ移る届出期限が翌年の確定申告期限まで延びたことの3つです。</p>
+    </details>
+    <details>
+      <summary>2027年に納税額はどれくらい増えますか？</summary>
+      <p>2割特例から3割特例に移ると、納付税額は売上税額の20%から30%へ増えます。税抜売上600万円なら12万円から18万円へ、年6万円の増税です。</p>
+    </details>
+    <details>
+      <summary>請求書の消費税はどうすればいいですか？</summary>
+      <p>インボイス発行事業者として登録していれば、適格請求書を交付し、売上税額をそのまま計上します。2割・3割・簡易課税は自分の納付額の計算方法で、請求書の税率や書き方は変わりません。</p>
+    </details>
+    <details>
+      <summary>中間申告や軽減税率も計算に入っていますか？</summary>
+      <p>軽減税率8%の売上・仕入れは別欄で入力でき、売上税額に合算します。中間申告と、申告時の国税・地方消費税それぞれの100円未満切捨ては含めていません。</p>
+    </details>
+  </section>
+
+  <section class="block">
+    <h2>出典と基準日</h2>
+    <div class="note">
+      <b>基準日：2026年12月3日。</b> 国税庁「インボイス制度 令和8年度税制改正特集」（2割特例は令和8年分まで、令和9・10年分は3割特例／経過措置は80%→70%→50%→30%）、
+      国税庁「2割特例の概要」（適用期間：令和5年10月1日〜令和8年9月30日までの日の属する課税期間）、
+      国税庁インボイスQ&A 問113（令和8年4月改訂、免税事業者等からの仕入れの控除割合と1億円上限）、
+      消費税法第37条（簡易課税）、平成28年改正法附則51条の2・51条の3をもとにしています。
+      <br><br>
+      リンク：<a href="https://www.nta.go.jp/publication/pamph/shohi/kaisei/202304/01.htm" target="_blank" rel="noopener">国税庁・2割特例の概要</a> ／
+      <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/113.pdf" target="_blank" rel="noopener">国税庁・インボイスQ&A 問113</a> ／
+      <a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026004-066_01.pdf" target="_blank" rel="noopener">国税庁・令和8年度税制改正特集（PDF）</a>
+      <br><br>
+      このページは税務署・国税庁とは関係のない独立した計算ツールです。金額は年額の目安で、実際の申告額は個別の事情で変わります。税務判断は税理士・税務署にご確認ください。
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッター">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益計算</a>
+      <a href="freelance-tax-invoice-calculator.html">報酬・消費税計算</a>
+      <a href="invoice-3wari-tokurei.html">インボイス4方式比較</a>
+      <a href="souzoku-touki-checker.html">相続登記チェッカー</a>
+      <a href="nenshu-no-kabe-calculator.html">年収の壁シミュレーター</a>
+      <a href="https://jwrkh0943-ctrl.github.io/">ツール一覧</a>
+    </nav>
+    <p>© 2026 手取り計算ラボ · 計算はすべてブラウザ内で完結し、入力内容は送信されません。最終確認 2026年12月3日。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat('ja-JP');
+
+  /* ==== ENGINE (pure) ==== */
+  var MINASHI = { '1': 0.90, '2': 0.80, '3': 0.70, '4': 0.60, '5': 0.50, '6': 0.40 };
+  var RATIO = { p1: 0.80, p2: 0.70, p3: 0.50, p4: 0.30, p5: 0.00 };
+  var NONINV_CAP_TAXABLE = 100000000 / 1.1; /* 年1億円（税込）→ 税抜換算 */
+
+  function floorYen(x) { return Math.floor(x + 1e-6); }
+  function nonInvEligible(nonInv) {
+    var v = Math.max(0, nonInv);
+    return Math.min(v, NONINV_CAP_TAXABLE);
+  }
+  function computeAll(o) {
+    var s10 = Math.max(0, o.s10), s8 = Math.max(0, o.s8);
+    var p10 = Math.max(0, o.p10), p8 = Math.max(0, o.p8);
+    var nonInv = Math.min(Math.max(0, o.nonInv), p10);
+    var invP10 = Math.max(0, p10 - nonInv);
+
+    var salesTax = floorYen(s10 * 0.10 + s8 * 0.08);
+    var invTax = floorYen(invP10 * 0.10 + p8 * 0.08);
+    var ratio = RATIO[o.period];
+    var nonInvDeduct = floorYen(nonInvEligible(nonInv) * 0.10 * ratio);
+    var dedTotal = invTax + nonInvDeduct;
+
+    var hon = salesTax - dedTotal;
+    var refund = hon < 0 ? -hon : 0;
+    if (hon < 0) { hon = 0; }
+
+    var minashi = MINASHI[String(o.biz)];
+    var kani = floorYen(salesTax * (1 - minashi));
+    var niwari = floorYen(salesTax * 0.20);
+    var sanwari = floorYen(salesTax * 0.30);
+
+    var baseOk = o.base <= 10000000;
+    var kaniBaseOk = o.base <= 50000000;
+    var isKo = o.who === 'kojin';
+    var y = Number(o.year);
+
+    var avail = {
+      niwari: (y === 2026) && baseOk,
+      sanwari: (y === 2027 || y === 2028) && baseOk && isKo,
+      kani: kaniBaseOk,
+      hon: true
+    };
+    return {
+      salesTax: salesTax, invTax: invTax, nonInvDeduct: nonInvDeduct, dedTotal: dedTotal,
+      ratio: ratio, nonInv: nonInv, nonInvUsed: nonInvEligible(nonInv),
+      niwari: niwari, sanwari: sanwari, kani: kani, hon: hon, refund: refund,
+      kaniRate: 1 - minashi, avail: avail,
+      salesNet: s10 + s8, buyNet: p10 + p8,
+      up2027: sanwari - niwari
+    };
+  }
+  /* ==== END ENGINE ==== */
+
+  function yen(n) { return nf.format(Math.round(n)) + '円'; }
+  function man(n) {
+    var v = Math.round(n);
+    if (Math.abs(v) >= 10000) {
+      var m = v / 10000;
+      return (m % 1 === 0 ? m : m.toFixed(1)) + '万円';
+    }
+    return nf.format(v) + '円';
+  }
+
+  var METHODS = [
+    { key: 'niwari', name: '2割特例', note: '2026年分まで', tag: '2割' },
+    { key: 'sanwari', name: '3割特例', note: '2027・2028年分 / 個人のみ', tag: '3割' },
+    { key: 'kani', name: '簡易課税', note: 'みなし仕入率で計算', tag: '簡易' },
+    { key: 'hon', name: '本則課税', note: '仕入税額を実額で控除', tag: '本則' }
+  ];
+
+  function readInputs() {
+    var who = document.querySelector('input[name="who"]:checked');
+    return {
+      s10: Number($('s10').value) || 0,
+      s8: Number($('s8').value) || 0,
+      p10: Number($('p10').value) || 0,
+      p8: Number($('p8').value) || 0,
+      nonInv: Number($('noninv').value) || 0,
+      base: Number($('base').value) || 0,
+      year: $('year').value,
+      period: $('period').value,
+      biz: $('biz').value,
+      who: who ? who.value : 'kojin'
+    };
+  }
+
+  function amountOf(r, key) { return key === 'hon' ? r.hon : r[key]; }
+
+  function render() {
+    var o = readInputs();
+    var r = computeAll(o);
+
+    var cand = [];
+    METHODS.forEach(function (m) {
+      if (r.avail[m.key]) { cand.push({ key: m.key, val: amountOf(r, m.key), name: m.name }); }
+    });
+    cand.sort(function (a, b) { return a.val - b.val; });
+    var best = cand.length ? cand[0] : null;
+
+    $('bestAmt').textContent = best ? man(best.val) : '—';
+    $('bestUnit').textContent = best ? '納付' : '';
+    $('bestSub').textContent = best
+      ? 'いちばん安いのは ' + best.name + '（' + yen(best.val) + '）'
+      : '要件を満たす方式がありません。入力を確認してください。';
+    var badge = $('bestBadge');
+    badge.textContent = best ? best.name + 'が有利' : '判定できません';
+    badge.className = 'rs-badge ' + (best ? 'ok' : 'over');
+
+    $('rSalesTax').textContent = yen(r.salesTax);
+    $('rPurTax').textContent = yen(r.invTax);
+    $('rNonInv').textContent = yen(r.nonInvDeduct) + '（' + Math.round(r.ratio * 100) + '%）';
+    $('rUp').textContent = (o.year === '2026' && r.avail.niwari) ? '+' + yen(r.up2027) : '—';
+    $('rUp').className = (o.year === '2026' && r.avail.niwari) ? '' : '';
+
+    var ok = $('okBox');
+    if (o.year === '2026') {
+      ok.textContent = '2026年分は2割特例が使えます。同じ売上で2027年分にすると3割特例になり、納付額は ' + yen(r.sanwari) + '（+' + yen(r.up2027) + '）です。';
+    } else if (o.year === '2027' || o.year === '2028') {
+      ok.textContent = o.who === 'kojin'
+        ? '2027・2028年分は個人事業者なら3割特例（' + yen(r.sanwari) + '）が使えます。届出は不要で、申告書に付記します。'
+        : '法人は3割特例を使えません。簡易課税か本則課税を選びます。';
+    } else {
+      ok.textContent = '2029年分以降は2割・3割特例ともありません。簡易課税か本則課税で申告します。';
+    }
+
+    var warns = [];
+    if (o.base > 10000000) { warns.push('前々年の課税売上高が1,000万円を超えているため、2割特例・3割特例は使えません。'); }
+    if (o.base > 50000000) { warns.push('前々年の課税売上高が5,000万円を超えているため、簡易課税も選べません。'); }
+    if (o.nonInv > o.p10) { warns.push('インボイスなしの仕入れが、10%対象の課税仕入れを超えています。仕入れ額を見直してください。'); }
+    if (r.nonInv > NONINV_CAP_TAXABLE) { warns.push('一の相手からの対象仕入れが年1億円（税込）を超えるため、超えた部分は控除できません（上限を適用）。'); }
+    if (o.year === '2027' && o.who === 'kojin' && o.base <= 10000000) { warns.push('2027年分からは2割特例が使えません。3割特例でも納付額は売上税額の30%になります。'); }
+    var wb = $('warnBox');
+    if (warns.length) { wb.hidden = false; $('warnText').innerHTML = warns.join('<br>'); }
+    else { wb.hidden = true; }
+
+    renderCards(r, best, o);
+  }
+
+  function renderCards(r, best, o) {
+    var html = '';
+    METHODS.forEach(function (m) {
+      var on = r.avail[m.key];
+      var val = amountOf(r, m.key);
+      var isBest = on && best && best.key === m.key;
+      var note = '';
+      if (m.key === 'niwari') { note = '売上税額の20%。2026年分まで。'; }
+      if (m.key === 'sanwari') { note = '売上税額の30%。2027・2028年分の個人のみ。'; }
+      if (m.key === 'kani') { note = 'みなし仕入率' + Math.round((1 - r.kaniRate) * 100) + '% → 売上税額の' + Math.round(r.kaniRate * 100) + '%。'; }
+      if (m.key === 'hon') { note = r.refund > 0 ? '仕入が多く、' + yen(r.refund) + 'の還付見込み。' : '仕入税額控除 ' + yen(r.dedTotal) + ' を差し引きます。'; }
+      if (!on) {
+        note = m.key === 'niwari' ? 'この年分では使えません（2026年分まで）。'
+          : m.key === 'sanwari' ? (o.who === 'hojin' ? '法人は使えません。' : 'この年分・要件では使えません。')
+            : '基準期間の売上5,000万円超のため使えません。';
+      }
+      html += '<article class="mc' + (isBest ? ' best' : '') + (on ? '' : ' off') + '">'
+        + (isBest ? '<span class="tag">いちばん安い</span>' : '')
+        + '<header><h3>' + m.name + '</h3>'
+        + '<div class="amt num">' + (on ? man(val) : '—') + (on ? '<small>納付</small>' : '') + '</div></header>'
+        + '<p>' + note + '</p>'
+        + '</article>';
+    });
+    $('mcFour').innerHTML = html;
+  }
+
+  ['s10', 's8', 'base', 'p10', 'p8', 'noninv'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  ['year', 'period', 'biz'].forEach(function (id) { $(id).addEventListener('change', render); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="who"]'), function (el) { el.addEventListener('change', render); });
+
+  (function readParams() {
+    var q = new URLSearchParams(location.search);
+    function set(id, key) { if (q.get(key) !== null && q.get(key) !== '') { $(id).value = q.get(key); } }
+    set('s10', 's10'); set('s8', 's8'); set('p10', 'p10'); set('p8', 'p8');
+    set('noninv', 'noninv'); set('base', 'base'); set('year', 'year'); set('period', 'period'); set('biz', 'biz');
+    if (q.get('who') === 'hojin') { document.querySelector('input[name="who"][value="hojin"]').checked = true; }
+  })();
+
+  window.__inv = { computeAll: computeAll, RATIO: RATIO, MINASHI: MINASHI };
+  render();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ja"
+        data-report-target="#result"
+        data-report-title="インボイス 2割・3割特例／簡易課税・本則課税 比較"
+        data-cta-href="https://jwrkh0943-ctrl.github.io/jp-calc/freelance-tax-invoice-calculator.html"
+        data-cta-label="報酬の源泉徴収も計算する"
+        data-cta-note="無料・登録不要"></script>
+</body>
+</html>

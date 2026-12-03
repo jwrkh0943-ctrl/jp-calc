@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>相続登記 期限チェッカー｜2027年3月31日まであと何日？登録免許税0.4%も自動計算</title>
+<meta name="description" content="亡くなった方の名義のままの不動産、申請期限は2027年3月31日です。相続開始日と話し合いの状況を入れるだけで、正確な期限・過料10万円以下のリスク・相続人申告登記が使えるかを1分で判定。固定資産税評価額から登録免許税（0.4%）も自動計算します。登録不要・ブラウザ内で完結。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/jp-calc/souzoku-touki-checker.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="手取り計算ラボ">
+<meta property="og:title" content="相続登記 期限チェッカー｜2027年3月31日まであと何日？">
+<meta property="og:description" content="相続開始日を入れるだけで、申請期限・過料リスク・相続人申告登記の可否を判定。登録免許税0.4%も自動計算。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/jp-calc/souzoku-touki-checker.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "相続登記 期限・登録免許税チェッカー",
+      "url": "https://jwrkh0943-ctrl.github.io/jp-calc/souzoku-touki-checker.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "ウェブブラウザ",
+      "inLanguage": "ja-JP",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+      "description": "相続開始日と遺産分割の状況から、相続登記の申請期限・過料リスク・相続人申告登記の可否を判定し、固定資産税評価額から登録免許税（0.4%）を計算します。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "2024年4月1日より前の相続も対象ですか？", "acceptedAnswer": {"@type": "Answer", "text": "対象です。2024年4月1日より前に始まった相続で、まだ相続登記をしていない不動産は、原則として2027年3月31日までに申請する必要があります。不動産を取得したことを知ったのが2024年4月1日以降の場合は、その日から3年以内です。"}},
+        {"@type": "Question", "name": "期限を過ぎたらすぐに10万円の過料が来ますか？", "acceptedAnswer": {"@type": "Answer", "text": "すぐに来るわけではありません。登記官が違反を把握すると、相当の期間を定めて申請するよう催告し、それでも正当な理由なく申請しない場合に地方裁判所へ通知され、10万円以下の過料が判断されます。催告の期間内に申請すれば手続は終わります。"}},
+        {"@type": "Question", "name": "遺産分割がまとまらないときはどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "相続人申告登記を利用すると、期限までに申請義務を果たしたものとみなされます。登録免許税はかからず、相続人の一人だけで申し出られます。ただし名義は変わらず、売却や担保設定はできません。遺産分割が成立したら、成立日から3年以内にあらためて相続登記が必要です。"}},
+        {"@type": "Question", "name": "登録免許税はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "相続による所有権移転登記は不動産の価額の0.4%（1,000分の4）です。課税標準は1,000円未満を切り捨て、税額は100円未満を切り捨て、1,000円未満の場合は1,000円になります。土地で価額が100万円以下の場合は非課税です（2027年3月31日までの登記）。"}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15181f;--sub:#5a6270;--line:#e4e7ec;
+  --brand:#123a6b;--brand-soft:#eaf0f9;--accent:#f2613f;--accent-soft:#fdeee9;
+  --good:#0e7c66;--good-soft:#e6f4ef;--warn:#b4400f;--warn-soft:#fde9e3;
+  --amber:#a86a00;--amber-soft:#fdf3e0;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.site-inner{max-width:1000px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+nav.top{margin-left:auto;display:flex;gap:16px;font-size:13px;flex-wrap:wrap;justify-content:flex-end}
+nav.top a{color:var(--sub)}
+nav.top a[aria-current="page"]{color:var(--brand);font-weight:700}
+@media(max-width:700px){nav.top{gap:10px;font-size:12px}.brand span.long{display:none}.site-inner{padding:9px 14px}}
+main{padding:26px 0 10px}
+.crumb{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);
+  font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:12px}
+.pill b{font-size:14px}
+h1{font-size:clamp(24px,4.6vw,34px);line-height:1.35;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--sub);font-size:15.5px;margin:0 0 20px;max-width:46em}
+.alertbar{display:flex;gap:11px;align-items:flex-start;background:#fff7f3;border:1px solid #f6d6c6;
+  border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#7a3418;margin:0 0 24px}
+.alertbar b{color:#8d2b0e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:0 0 26px}
+.card-head{padding:16px 22px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfe,#f6f8fc)}
+.card-head .step{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent)}
+.card-head h2{font-size:19px;margin:2px 0 4px;line-height:1.45}
+.card-head p{margin:0;font-size:13.5px;color:var(--sub)}
+.card-body{display:grid;grid-template-columns:1.02fr .98fr;gap:0}
+@media(max-width:860px){.card-body{grid-template-columns:1fr}}
+.inputs{padding:20px 22px}
+.result-col{background:linear-gradient(180deg,#f8fafd,#eef3fa);border-left:1px solid var(--line);padding:20px 22px}
+@media(max-width:860px){.result-col{border-left:0;border-top:1px solid var(--line)}}
+.field{margin-bottom:15px}
+.field > label,.label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.hint{font-size:11.5px;color:var(--sub);margin:-1px 0 6px;line-height:1.55}
+input[type=date],input[type=number],select{width:100%;font-size:15px;padding:9px 11px;border:1.5px solid #cfd6e2;
+  border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=date]:focus,input[type=number]:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(18,58,107,.12)}
+.checkline{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--sub);margin:6px 0 0}
+.checkline input{width:17px;height:17px;accent-color:var(--brand);margin-top:3px;flex:0 0 auto}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radio{position:relative;display:inline-block}
+.radio input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.radio input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.radio span{display:inline-block;font-size:13px;padding:7px 12px;border:1.5px solid #d5dbe5;border-radius:999px;background:#fff;cursor:pointer;color:var(--sub)}
+.radio input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* result */
+.rs-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e8edf5;color:var(--sub)}
+.rs-badge.ok{background:var(--good-soft);color:var(--good)}
+.rs-badge.near{background:var(--amber-soft);color:var(--amber)}
+.rs-badge.over{background:var(--warn-soft);color:var(--warn)}
+.rs-date{font-size:clamp(28px,6.4vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.rs-era{font-size:13px;color:var(--sub);margin:0 0 8px}
+.rs-days{font-size:14px;font-weight:700;color:var(--brand);margin:0 0 10px}
+.rs-days.over{color:var(--warn)}
+.rs-lead{font-size:13px;color:#39435a;background:#fff;border:1px dashed #cbd5e6;border-radius:10px;padding:10px 12px;margin:0 0 12px;line-height:1.65}
+.mini{font-size:12.5px;color:var(--sub);margin:0}
+.mini b{color:var(--ink)}
+.rows{margin:10px 0 0;border-top:1px solid #dbe2ee;padding-top:8px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;color:var(--sub)}
+.rowline b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.box-mini{background:#fff;border:1px solid #dbe2ee;border-radius:11px;padding:11px 13px;margin:10px 0 0}
+.box-mini h4{margin:0 0 5px;font-size:13px;display:flex;align-items:center;gap:6px}
+.box-mini h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:0 0 auto}
+.box-mini.good h4 .dot{background:var(--good)}
+.box-mini.warn h4 .dot{background:var(--warn)}
+.box-mini p{margin:0;font-size:12.5px;color:#39435a;line-height:1.65}
+.box-mini ul{margin:5px 0 0;padding-left:17px;font-size:12.5px;color:#39435a}
+.box-mini li{margin:0 0 3px}
+.empty{font-size:13px;color:var(--sub);text-align:center;padding:26px 6px}
+.points{background:#f7f9fc;border:1px solid #dde5f0;border-radius:12px;padding:12px 14px;margin:16px 0 0}
+.points h4{margin:0 0 6px;font-size:12.5px;color:var(--brand);letter-spacing:.02em}
+.points ul{margin:0;padding-left:16px}
+.points li{font-size:12px;color:#4a5468;margin:0 0 4px;line-height:1.6}
+.points b{color:#1c2230}
+/* tax table */
+.assets{display:flex;flex-direction:column;gap:9px;margin:0 0 10px}
+.asset{display:grid;grid-template-columns:82px minmax(0,1fr) 96px 34px;gap:7px;align-items:center}
+@media(max-width:520px){.asset{grid-template-columns:70px minmax(0,1fr) 88px 30px}}
+.asset select,.asset input{font-size:14px;padding:8px 9px}
+.asset .del{border:1px solid #e2c7bd;background:#fff;color:#b4400f;border-radius:9px;height:38px;width:34px;cursor:pointer;font-size:15px;line-height:1;padding:0}
+.asset .del:hover{background:#fdeee9}
+.addbtn{margin-top:2px;font-size:13px;font-weight:700;color:var(--brand);background:#fff;border:1.5px dashed #c3cfe2;border-radius:10px;padding:8px 12px;cursor:pointer;width:100%}
+.addbtn:hover{border-color:var(--brand)}
+.big-amount{font-size:clamp(30px,6.6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;margin:2px 0 2px}
+.big-amount small{font-size:16px;font-weight:700;margin-left:2px}
+.brk{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 0;background:#fff;border-radius:9px;overflow:hidden}
+.brk th,.brk td{padding:5px 7px;border-bottom:1px solid #e6eaf1;text-align:right;font-variant-numeric:tabular-nums}
+.brk th:first-child,.brk td:first-child{text-align:left}
+.brk thead th{background:#f0f4fa;font-size:11px;color:var(--sub);font-weight:700}
+.brk tr:last-child td{border-bottom:0}
+.brk .ex{color:var(--good);font-weight:700}
+/* kit CTA */
+.kitcard{background:linear-gradient(160deg,#16305a,#0d1f3d);color:#fff;border-radius:var(--radius);padding:24px;margin:0 0 26px;box-shadow:var(--shadow)}
+.kitcard .tagline{font-size:12px;letter-spacing:.12em;color:#9fc0ea;font-weight:800;margin:0 0 6px}
+.kitcard h2{font-size:21px;line-height:1.45;margin:0 0 8px;color:#fff}
+.kitcard p{font-size:13.5px;color:#d3e0f2;margin:0 0 12px}
+.kitcard ul{margin:0 0 16px;padding-left:20px;font-size:13.5px;color:#e6eefa;line-height:1.7}
+.kitcard ul li{margin:0 0 4px}
+.kitcard .price{font-size:26px;font-weight:800;margin:0 0 2px}
+.kitcard .price span{font-size:12.5px;font-weight:500;color:#b6c8e2;margin-left:6px}
+.kitcard .cta{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;
+  font-weight:800;font-size:15.5px;padding:14px 16px;border-radius:12px;text-align:center}
+.kitcard .cta:hover{background:#d94f2f;text-decoration:none}
+.kitcard .fine{font-size:11.5px;color:#a9bdd9;margin:9px 0 0;text-align:center}
+/* article */
+section.block{margin:40px 0}
+section.block h2{font-size:20px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--brand-soft)}
+section.block h3{font-size:16.5px;margin:24px 0 8px}
+p,li{font-size:14.5px;color:#2b3038}
+.formula{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13.5px;color:var(--sub);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#f0f4fa;font-size:12.5px;color:var(--sub);font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋";color:var(--brand);margin-right:8px;font-weight:700}
+details[open] summary::before{content:"−"}
+details p{margin:9px 0 0;font-size:14px;color:var(--sub)}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:13px 15px;font-size:13px;color:var(--sub);margin:16px 0 0}
+.faq-item{margin:0 0 10px}
+footer.site{margin-top:44px;background:#fff;border-top:1px solid var(--line);padding:26px 0 40px}
+footer.site .wrap{font-size:13px;color:var(--sub)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+</style>
+  <script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">¥</span><span class="long">手取り計算ラボ</span></a>
+    <nav class="top" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益</a>
+      <a href="freelance-tax-invoice-calculator.html">報酬・消費税</a>
+      <a href="souzoku-touki-checker.html" aria-current="page">相続登記</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">ホーム</a> ／ 相続登記 期限チェッカー</p>
+
+  <span class="pill">2027年3月31日まで <b id="ddayPill">118</b> 日（2024年4月1日より前の相続）</span>
+  <h1>相続登記、期限はいつ？ いくらかかる？</h1>
+  <p class="lede">
+    亡くなった方の名義のままになっている不動産は、<b>2027年3月31日</b>が申請期限です。相続開始日と話し合いの状況を入れるだけで、あなたの期限・過料（10万円以下）のリスク・使える救済策「相続人申告登記」の可否を判定し、固定資産税評価額から登録免許税（0.4%）まで計算します。登録不要、入力はブラウザの中だけで完結します。
+  </p>
+
+  <div class="alertbar">
+    <span aria-hidden="true" style="font-size:18px;line-height:1.4">⚠️</span>
+    <div><b>2024年4月1日より前の相続も対象です。</b>「何十年も前の話だから」と放置している実家・土地も、名義が亡くなった方のままだと申請義務の対象になります。2024年4月1日以後の相続は、知った日から3年以内です。</div>
+  </div>
+
+  <!-- ============ 診断 ============ -->
+  <section class="card" id="check" aria-labelledby="checkTitle">
+    <div class="card-head">
+      <p class="step">STEP 1</p>
+      <h2 id="checkTitle">1分診断：あなたの申請期限とリスク</h2>
+      <p>日付と状況を選ぶだけ。結果はその場で出ます。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="field">
+          <label for="deathDate">① 亡くなった日（相続開始日）</label>
+          <p class="hint">戸籍に記載された死亡日を入れてください。</p>
+          <input type="date" id="deathDate" aria-describedby="deathHelp">
+        </div>
+
+        <div class="field">
+          <label for="knowDate">② その不動産を取得したことを知った日</label>
+          <p class="hint">通常は亡くなった日と同じです。遠方の土地など、存在を後から知った場合だけ変えてください。</p>
+          <input type="date" id="knowDate">
+          <label class="checkline"><input type="checkbox" id="knowSame" checked> 亡くなった日と同じ</label>
+        </div>
+
+        <div class="field">
+          <label>③ 不動産の名義</label>
+          <div class="radios" role="radiogroup" aria-label="不動産の名義">
+            <label class="radio"><input type="radio" name="reg" value="no" checked><span>まだ亡くなった方のまま</span></label>
+            <label class="radio"><input type="radio" name="reg" value="yes"><span>すでに相続登記が済んでいる</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="division">④ 遺産の話し合いの状況</label>
+          <select id="division">
+            <option value="none">まだまとまっていない（協議中・連絡が取れない）</option>
+            <option value="done">遺産分割協議がまとまった</option>
+            <option value="will">遺言書がある</option>
+            <option value="legal">法定相続分で登記する予定</option>
+          </select>
+        </div>
+
+        <div class="field" id="divDateWrap" hidden>
+          <label for="divDate">遺産分割が成立した日</label>
+          <p class="hint">協議書に書いた成立日（作成日）です。ここから3年以内に、分割内容の登記が必要になります。</p>
+          <input type="date" id="divDate">
+        </div>
+
+        <p class="hint" style="margin-top:2px">入力内容は送信されません。ページを閉じると消えます。</p>
+
+        <div class="points">
+          <h4>判定のポイント</h4>
+          <ul>
+            <li><b>2024年4月1日より前の相続</b>は、原則 <b>2027年3月31日</b> が期限（経過措置）。</li>
+            <li><b>以後の相続</b>は、開始と取得を知った日から <b>3年以内</b>。</li>
+            <li><b>遺産分割が成立</b>したら、成立日から <b>3年以内</b>にその内容の登記が必要。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="result-col" id="resultPanel" data-report aria-live="polite">
+        <div class="empty">① 亡くなった日を入れると、期限とリスクが表示されます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 登録免許税 ============ -->
+  <section class="card" id="tax" aria-labelledby="taxTitle">
+    <div class="card-head">
+      <p class="step">STEP 2</p>
+      <h2 id="taxTitle">登録免許税を計算する（相続登記 0.4%）</h2>
+      <p>固定資産税の「課税明細書」または「評価証明書」の<b>価格（評価額）</b>を入れてください。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="assets" id="assetRows"></div>
+        <button type="button" class="addbtn" id="addAsset">＋ 不動産を追加する</button>
+
+        <label class="checkline" style="margin-top:14px"><input type="checkbox" id="renzoku">
+          数次相続：相続登記をしないまま相続人が亡くなった（1次相続分の土地は非課税）</label>
+        <p class="hint" style="margin-top:6px">持分は「1/2」など、相続する割合を選びます。共有の土地を一部だけ相続する場合に使います。</p>
+      </div>
+
+      <div class="result-col">
+        <span class="rs-badge" id="taxBadge">課税</span>
+        <p class="label" style="margin:8px 0 0">登録免許税（収入印紙で納付）</p>
+        <div class="big-amount"><span id="taxAmount">38,000</span><small>円</small></div>
+        <p class="mini" id="taxNote">課税標準 9,500,000円 × 0.4%（1,000分の4）</p>
+
+        <div class="rows">
+          <div class="rowline"><span>課税標準（1,000円未満切捨て）</span><b id="taxBase">9,500,000円</b></div>
+          <div class="rowline"><span>非課税の土地</span><b id="taxExempt">0件</b></div>
+          <div class="rowline"><span>税率</span><b>0.4%（1,000分の4）</b></div>
+          <div class="rowline"><span>100円未満の端数</span><b id="taxRound">切り捨て</b></div>
+        </div>
+
+        <table class="brk" id="taxBreak">
+          <thead><tr><th>物件</th><th>評価額</th><th>取得価額</th><th>判定</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="box-mini" style="margin-top:12px">
+          <h4><span class="dot"></span>土地100万円以下は非課税</h4>
+          <p>相続した土地の価額が100万円以下なら登録免許税はかかりません（2027年3月31日までの登記）。建物は100万円以下でも課税されます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ キット CTA ============ -->
+  <section class="kitcard" id="kit">
+    <p class="tagline">DIAGNOSIS のあとに</p>
+    <h2>期限が分かったら、あとは「書類」です。<br>プロが使う型を、そのまま。</h2>
+    <p>診断で「期限が近い」「遺産分割がまとまらない」と分かった方向けに、法務局に出す書類一式をテンプレート化しました。自分で申請すれば、司法書士報酬（数万円〜）をかけずに終えられます。</p>
+    <ul>
+      <li>必要書類チェックリスト（戸籍の広域交付の使い方つき・4ページ）</li>
+      <li>遺産分割協議書テンプレート（Word・テキスト・記入例PDF）</li>
+      <li>相続人申告登記 手続きガイド（申出書の書き方・続柄別の戸籍）</li>
+      <li>提出前 最終チェックリスト（差し戻しの原因を先につぶす）</li>
+      <li>登録免許税・期限管理シート（Excel・自動計算）</li>
+    </ul>
+    <p class="price">$19 <span>買い切り・PDF/Word/Excel のZIP</span></p>
+    <a class="cta" href="https://7118239603124.gumroad.com/l/souzoku-touki-self-kit" target="_blank" rel="noopener sponsored" data-aff="gumroad">スターターキットを見る →</a>
+    <p class="fine">このページの無料ツールは、これからも無料です。キットは書類づくりだけを短縮するものです。</p>
+  </section>
+
+  <!-- ============ 解説 ============ -->
+  <section class="block">
+    <h2>相続登記の義務化、ここだけ押さえる</h2>
+    <p>2024年4月1日から、相続で不動産を取得した人は、<b>自己のために相続が始まったことと、その不動産を取得したことを知った日から3年以内</b>に相続登記を申請することが義務になりました（不動産登記法76条の2第1項）。正当な理由なく怠ると、<b>10万円以下の過料</b>の対象です（同法164条第1項）。</p>
+    <p>「知った日」は、単に亡くなったことを知った日ではなく、<b>その不動産を取得したことまで知った日</b>です。遠方の山林など、存在を後から知った場合はその日が起算点になります。ただし、固定資産税の通知が届いていた、親の口座から引き落とされていた、といった事情があると「知らなかった」とは認められにくくなります。</p>
+
+    <h3>期限は3パターンだけ</h3>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>相続のタイミング</th><th>期限</th><th>根拠</th></tr></thead>
+      <tbody>
+        <tr><td>2024年3月31日までに始まった相続（取得を知ったのも同日まで）</td><td><b>2027年3月31日</b></td><td>経過措置（民法等の一部を改正する法律 附則5条6項）</td></tr>
+        <tr><td>2024年3月31日までに始まったが、取得を知ったのが2024年4月1日以降</td><td>知った日から<b>3年以内</b></td><td>施行日と知った日の遅い日から3年</td></tr>
+        <tr><td>2024年4月1日以後に始まった相続</td><td>開始と取得を知った日から<b>3年以内</b></td><td>不動産登記法76条の2第1項</td></tr>
+        <tr><td>（追加）遺産分割が成立した</td><td>成立日から<b>3年以内</b></td><td>同条第2項・76条の3第4項</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="mini">3年以内の数え方は「3年後の応当日の前日」まで。2024年4月1日に知った場合は2027年3月31日が期限です。</p>
+
+    <h3>過料10万円は、翌日に来るわけではない</h3>
+    <p>期限を過ぎても、自動的に過料が課されるわけではありません。法務省の運用では、登記官が義務違反を把握すると、まず<b>相当の期間を定めて申請するよう催告</b>します。その期間内に申請すれば、そこで手続は終わります。催告に応じず、正当な理由もない場合に限り、管轄の地方裁判所へ通知され、10万円以下の過料が判断されます。</p>
+    <p>「正当な理由」として法務省が挙げているのは、相続人が極めて多数で戸籍収集に時間がかかる場合、遺言の有効性や遺産の範囲が争われている場合、重病、DV被害からの避難、経済的困窮などです。「忙しかった」「兄弟と仲が悪い」だけでは認められにくいとされています。</p>
+
+    <h3>話し合いがまとまらないときの救済策：相続人申告登記</h3>
+    <p>遺産分割がまとまらないまま期限が来る──この場合に使えるのが<b>相続人申告登記</b>です（不動産登記法76条の3）。「登記名義人について相続が開始したこと」と「自分がその相続人であること」を法務局に申し出ると、<b>期限内に申し出た人は申請義務を果たしたものとみなされます</b>。登録免許税はかからず、相続人の一人だけで申し出られます。</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>できること</th><th>できないこと</th></tr></thead>
+      <tbody>
+        <tr><td>申請義務を果たしたことになる（過料リスクを止める）</td><td>所有者の名義を変える（名義は亡くなった方のまま）</td></tr>
+        <tr><td>1人で申し出る・連名・代理申出</td><td>不動産の売却・抵当権の設定</td></tr>
+        <tr><td>戸籍は「自分が相続人」と分かる範囲で足りる</td><td>遺産分割で取得した分の登記義務を果たす</td></tr>
+        <tr><td>ブラウザ（かんたん登記・供託申請）で申出</td><td>持分の記録（何分の1かは記録されない）</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="mini">申告登記の後、遺産分割が成立したら、成立日から3年以内にあらためて相続登記が必要です。申告登記はゴールではなく「つなぎ」です。</p>
+
+    <h3>登録免許税の計算（0.4%）</h3>
+    <div class="formula">登録免許税 ＝ 課税標準（不動産の価額の合計、1,000円未満切捨て） × 4／1000</div>
+    <ol>
+      <li>固定資産税課税台帳の「価格（評価額）」を合計する（「課税標準額」ではない）</li>
+      <li>持分がある場合は、価額×持分を先に計算する</li>
+      <li>合計の1,000円未満を切り捨てる（<b>最後に1回だけ</b>）</li>
+      <li>0.4%を掛け、100円未満を切り捨てる</li>
+      <li>計算結果が1,000円未満なら1,000円</li>
+    </ol>
+    <p>土地の価額が100万円以下なら<b>非課税</b>です（租税特別措置法84条の2の3第2項、2027年3月31日までの登記）。免税を受けるには、申請書に「租税特別措置法第84条の2の3第2項により非課税」と記載する必要があります。建物は100万円以下でも課税されます。</p>
+    <p>また、相続登記をしないまま相続人が亡くなった「数次相続」では、1次相続についてその方を受登記名義人とする登記が非課税になります（同条第1項）。</p>
+
+    <h3>必要書類（概要）</h3>
+    <ul>
+      <li>登記申請書（法務局の様式）</li>
+      <li>被相続人の出生から死亡までの戸籍・除籍・改製原戸籍（途切れずにつながっていること）</li>
+      <li>相続人全員の現在の戸籍謄本／申請人の住民票</li>
+      <li>固定資産評価証明書（申請する年度のもの）</li>
+      <li>遺産分割協議書と相続人全員の印鑑証明書（遺産分割で取得する場合）</li>
+      <li>登録免許税（収入印紙）／委任状（司法書士に依頼する場合）</li>
+    </ul>
+    <p class="mini">戸籍は2024年3月1日から始まった<b>広域交付</b>で、本籍地以外の市区町村窓口でも取得できます（本人・配偶者・直系尊属・直系卑属のみ、郵送・代理人は不可）。</p>
+  </section>
+
+  <section class="block">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>2024年4月1日より前の相続も対象ですか？</summary>
+      <p>対象です。2024年4月1日より前に始まった相続で、まだ相続登記をしていない不動産は、原則として2027年3月31日までに申請する必要があります。不動産を取得したことを知ったのが2024年4月1日以降の場合は、その日から3年以内です。</p>
+    </details>
+    <details>
+      <summary>期限を過ぎたら、すぐに10万円の過料が来ますか？</summary>
+      <p>すぐに来るわけではありません。登記官が催告し、その期間内に申請しなかった場合に限り、地方裁判所へ通知され、10万円以下の過料が判断されます。期限を過ぎてしまった場合も、早く申請するほど安全です。</p>
+    </details>
+    <details>
+      <summary>遺産分割がまとまらないときはどうすればいいですか？</summary>
+      <p>相続人申告登記で期限を守れます。登録免許税はかからず、相続人の一人だけで申し出られます。ただし名義は変わらず、売却・担保設定はできません。分割が成立したら、成立日から3年以内にあらためて相続登記が必要です。</p>
+    </details>
+    <details>
+      <summary>登録免許税はいくらですか？</summary>
+      <p>相続による所有権移転登記は不動産の価額の0.4%（1,000分の4）です。課税標準は1,000円未満切り捨て、税額は100円未満切り捨て、1,000円未満は1,000円。土地で100万円以下は非課税です。</p>
+    </details>
+    <details>
+      <summary>法定相続分で登記してもいいですか？</summary>
+      <p>可能です。話し合いがまとまらない場合、法定相続分（配偶者1/2、子は残りを均等）で共有登記する方法があります。登録免許税はかかりますが、義務は果たせます。後から分割する場合は、その内容に基づく登記が別途必要です。</p>
+    </details>
+    <details>
+      <summary>司法書士に頼むといくらかかりますか？</summary>
+      <p>事務所や物件数、戸籍収集の難易度で変わります。一般的には数万円〜10万円程度が目安とされますが、必ず事前に見積もりを取り、報酬・実費（登録免許税・証明書手数料）の内訳を確認してください。</p>
+    </details>
+    <details>
+      <summary>入力した評価額や日付は保存されますか？</summary>
+      <p>保存されません。計算はすべてお使いのブラウザ内で行われ、サーバーへの送信もありません。</p>
+    </details>
+  </section>
+
+  <p class="note">
+    本ページは法務省・法務局・国税庁が公開している情報（2026年12月時点）をもとにした<b>参考用シミュレーター</b>です。表示される期限・税額は一般的な計算に基づく目安で、個別の案件の法律判断・税務判断ではありません。登記の要否や期限、税額の最終確認は、管轄の法務局・税務署、または司法書士・弁護士にご確認ください。本ページは司法書士・弁護士による個別の法律相談ではありません。
+  </p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益・手数料 計算機</a>
+      <a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機</a>
+      <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">ほかの無料ツール（Tools Lab）</a>
+      <a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">スペイン語・自営業者の手取り計算機</a>
+      <a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">ドイツ語・フリーランス税金計算機</a>
+    </nav>
+    <p>© 2026 手取り計算ラボ ／ 掲載の期限・税率は2026年12月時点の公開情報にもとづきます。法律・税務の助言ではありません。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  var BASE = new Date(2024, 3, 1);           // 2024-04-01 施行日
+  var TODAY = (function () { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); })();
+
+  function parseDate(v) {
+    if (!v) return null;
+    var p = v.split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function dateOnly(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function later(a, b) { return a && b ? (a > b ? a : b) : (a || b); }
+  function addYearsMinusOne(d, n) {
+    var x = new Date(d.getFullYear() + n, d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - 1);
+    return x;
+  }
+  function daysBetween(a, b) { return Math.round((dateOnly(b) - dateOnly(a)) / 86400000); }
+  function fmtDate(d) {
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  function era(d) {
+    var y = d.getFullYear();
+    if (y >= 2019) return '令和' + (y - 2018) + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    if (y >= 1989) return '平成' + (y - 1988) + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    return '昭和' + (y - 1925) + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  function yen(n) { return (Math.round(n) || 0).toLocaleString('ja-JP'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ---------- d-day pill ---------- */
+  var HARD = new Date(2027, 2, 31);
+  (function () {
+    var n = daysBetween(TODAY, HARD);
+    var el = document.getElementById('ddayPill');
+    if (el) el.textContent = n > 0 ? n : (n === 0 ? '今日' : '経過');
+  })();
+
+  /* ---------- diagnosis ---------- */
+  var deathEl = document.getElementById('deathDate');
+  var knowEl = document.getElementById('knowDate');
+  var sameEl = document.getElementById('knowSame');
+  var divEl = document.getElementById('division');
+  var divDateWrap = document.getElementById('divDateWrap');
+  var divDateEl = document.getElementById('divDate');
+  var panel = document.getElementById('resultPanel');
+
+  function regValue() {
+    var r = document.querySelector('input[name=reg]:checked');
+    return r ? r.value : 'no';
+  }
+  function statusOf(days) {
+    if (days < 0) return {cls: 'over', label: '期限を過ぎています'};
+    if (days === 0) return {cls: 'over', label: '今日が期限です'};
+    if (days <= 120) return {cls: 'near', label: '期限間近（4か月以内）'};
+    if (days <= 365) return {cls: 'near', label: '1年以内・準備開始'};
+    return {cls: 'ok', label: '期限内'};
+  }
+
+  function render() {
+    var death = parseDate(deathEl.value);
+    if (!death) {
+      panel.innerHTML = '<div class="empty">① 亡くなった日を入れると、期限とリスクが表示されます。</div>';
+      return;
+    }
+    var know = sameEl.checked ? death : parseDate(knowEl.value);
+    if (!know) {
+      panel.innerHTML = '<div class="empty">② 不動産を取得したことを知った日を入れてください。</div>';
+      return;
+    }
+    if (know < death) know = death;
+
+    var registered = regValue() === 'yes';
+    var division = divEl.value;
+    var divDate = parseDate(divDateEl.value);
+
+    /* basic obligation */
+    var start = later(know, BASE);
+    var basicDeadline = addYearsMinusOne(start, 3);
+    /* additional obligation after 遺産分割 */
+    var extraDeadline = null;
+    if (divisionsDone()) {
+      if (divDate) extraDeadline = addYearsMinusOne(later(divDate, BASE), 3);
+      else extraDeadline = null;
+    }
+    function divisionsDone() { return division === 'done'; }
+
+    /* the binding deadline = earliest unfinished obligation */
+    var deadline = null, kind = '';
+    if (!registered) { deadline = basicDeadline; kind = 'basic'; }
+    if (divisionsDone() && extraDeadline) {
+      if (!deadline || extraDeadline < deadline) { deadline = extraDeadline; kind = 'extra'; }
+    }
+
+    var html = '';
+    if (registered && !divisionsDone()) {
+      html += '<span class="rs-badge ok">相続登記 完了</span>';
+      html += '<p class="rs-date" style="font-size:26px">義務は完了しています</p>';
+      html += '<p class="rs-era">名義が変わっていれば、相続登記の申請義務は果たされています。</p>';
+      html += '<div class="box-mini good"><h4><span class="dot"></span>確認しておきたいこと</h4>'
+        + '<ul><li>登記事項証明書で名義・持分が正しいか確認</li>'
+        + '<li>固定資産税の名義変更を市区町村へ届出</li>'
+        + '<li>未登記の不動産（遠方の土地など）が残っていないか確認</li></ul></div>';
+      html += '<div class="box-mini"><h4><span class="dot"></span>根拠</h4><p>不動産登記法76条の2第1項。申請義務は登記が完了すると終わります。</p></div>';
+      panel.innerHTML = html;
+      return;
+    }
+
+    if (divisionsDone() && !divDate) {
+      html += '<span class="rs-badge near">成立日を入れてください</span>';
+      html += '<p class="rs-date" style="font-size:24px">追加の期限があります</p>';
+      html += '<p class="rs-lead">遺産分割が成立した日から3年以内に、その内容に基づく相続登記が必要です。成立日を入れると期限を計算します。</p>';
+      panel.innerHTML = html;
+      return;
+    }
+
+    var days = daysBetween(TODAY, deadline);
+    var st = statusOf(days);
+
+    html += '<span class="rs-badge ' + st.cls + '">' + st.label + '</span>';
+    html += '<p class="label" style="margin:10px 0 0">' + (kind === 'extra' ? '遺産分割後の登記期限' : '相続登記の申請期限') + '</p>';
+    html += '<p class="rs-date">' + fmtDate(deadline) + '</p>';
+    html += '<p class="rs-era">' + era(deadline) + '</p>';
+    html += '<p class="rs-days' + (days < 0 ? ' over' : '') + '">' +
+      (days > 0 ? ('あと ' + days + ' 日') : (days === 0 ? '今日が期限です' : (Math.abs(days) + ' 日 過ぎています'))) + '</p>';
+
+    html += '<p class="rs-lead">' + (kind === 'extra'
+      ? '遺産分割が成立したため、<b>成立日から3年以内</b>に、分割内容に基づく相続登記が必要です。'
+      : '起算日は <b>' + fmtDate(later(know, BASE)) + '</b>。' +
+        (later(know, BASE).getTime() === BASE.getTime()
+          ? '2024年4月1日より前の相続のため、施行日から3年（経過措置）で計算しています。'
+          : '「相続の開始と不動産の取得を知った日」から3年で計算しています。')) + '</p>';
+
+    /* rows */
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>基本義務の期限</span><b>' + fmtDate(basicDeadline) + '</b></div>';
+    if (divisionsDone() && extraDeadline) {
+      html += '<div class="rowline"><span>遺産分割後の期限</span><b>' + fmtDate(extraDeadline) + '</b></div>';
+    }
+    html += '<div class="rowline"><span>過料（正当な理由がない場合）</span><b>10万円以下</b></div>';
+    html += '</div>';
+
+    /* 過料 card */
+    if (days < 0) {
+      html += '<div class="box-mini warn"><h4><span class="dot"></span>期限を過ぎています</h4>'
+        + '<p>直ちに過料が来るわけではありません。登記官の催告 → 期間内に申請 → 終了、という流れです。放置せず、今日から書類を集め始めてください。</p></div>';
+    } else if (days <= 120) {
+      html += '<div class="box-mini warn"><h4><span class="dot"></span>過料リスク：10万円以下</h4>'
+        + '<p>期限まで4か月を切っています。戸籍収集に2〜6週間かかるため、今すぐ動き出す必要があります。間に合わない場合は相続人申告登記で期限を確保できます。</p></div>';
+    } else {
+      html += '<div class="box-mini good"><h4><span class="dot"></span>過料リスク：10万円以下</h4>'
+        + '<p>期限内なら過料の対象にはなりません。ただし正当な理由なく期限を過ぎると、催告を経て10万円以下の過料が判断されることがあります。</p></div>';
+    }
+
+    /* 申告登記 card */
+    if (divisionsDone()) {
+      html += '<div class="box-mini"><h4><span class="dot"></span>相続人申告登記：使えません</h4>'
+        + '<p>遺産分割が成立しているため、その内容に基づく相続登記（登録免許税0.4%）が必要です。申告登記では分割後の義務を果たせません。</p></div>';
+    } else if (division === 'will') {
+      html += '<div class="box-mini good"><h4><span class="dot"></span>相続人申告登記：使えます</h4>'
+        + '<p>遺言の執行に時間がかかる場合、申告登記で基本義務を果たせます（登録免許税0円・1人で申出可）。ただし名義は変わらず、売却・担保設定はできません。</p></div>';
+    } else if (division === 'legal') {
+      html += '<div class="box-mini"><h4><span class="dot"></span>相続人申告登記：不要</h4>'
+        + '<p>法定相続分で登記する場合は、そのまま相続登記を申請すれば義務を果たせます（登録免許税0.4%）。話し合いが長引きそうなら申告登記でも構いません。</p></div>';
+    } else {
+      var usefl = days <= 180;
+      html += '<div class="box-mini good"><h4><span class="dot"></span>相続人申告登記：使えます</h4>'
+        + '<p>遺産分割がまとまっていなくても、期限までに申し出れば申請義務を果たしたものとみなされます。<b>登録免許税0円・相続人の1人だけでOK</b>。' +
+        (usefl ? '期限が近いので、本登記が間に合わない場合は申告登記を先に済ませてください。' : '話し合いが長引きそうなら、この制度で期限を確保しておくのが安全です。') +
+        '</p></div>';
+    }
+
+    /* next steps */
+    var steps;
+    if (divisionsDone()) {
+      steps = ['遺産分割協議書と全員の印鑑証明書を用意する',
+               '登録免許税を計算して収入印紙を用意する（STEP 2）',
+               '不動産所在地を管轄する法務局へ申請する'];
+    } else if (division === 'will') {
+      steps = ['遺言書（検認済みまたは公正証書）と資格証明を確認する',
+               '名義が亡くなった方のままの不動産をすべて洗い出す',
+               '期限が近ければ相続人申告登記で義務を確保する'];
+    } else if (division === 'legal') {
+      steps = ['相続人全員の戸籍を集めて法定相続分を確定する',
+               '登録免許税を計算する（STEP 2）',
+               '法定相続分の持分で申請する'];
+    } else {
+      steps = ['まず相続人全員の戸籍を集める（広域交付が便利）',
+               '話し合いの見通しを立てる。間に合わなければ相続人申告登記',
+               '期限の1か月前までに書類を揃える'];
+    }
+    html += '<div class="box-mini"><h4><span class="dot"></span>次にやること</h4><ul>';
+    steps.forEach(function (s, i) { html += '<li>' + (i + 1) + '. ' + esc(s) + '</li>'; });
+    html += '</ul></div>';
+
+    html += '<p class="mini" style="margin-top:10px">この判定は一般的な基準による目安です。個別の事情（数次相続・争い・行方不明者など）は法務局や専門家にご確認ください。</p>';
+
+    panel.innerHTML = html;
+  }
+
+  /* ---------- tax ---------- */
+  var rowsEl = document.getElementById('assetRows');
+  var renzokuEl = document.getElementById('renzoku');
+  var FRACTIONS = [
+    ['1/1', 1, 1], ['1/2', 1, 2], ['1/3', 1, 3], ['1/4', 1, 4], ['2/3', 2, 3],
+    ['3/4', 3, 4], ['1/5', 1, 5], ['1/6', 1, 6], ['1/8', 1, 8], ['1/10', 1, 10]
+  ];
+
+  function addRow(type, value, frac) {
+    var row = document.createElement('div');
+    row.className = 'asset';
+    var sel = '<select class="a-type" aria-label="種別">'
+      + '<option value="land"' + (type !== 'building' ? ' selected' : '') + '>土地</option>'
+      + '<option value="building"' + (type === 'building' ? ' selected' : '') + '>建物</option>'
+      + '</select>';
+    var inp = '<input type="number" class="a-val" inputmode="numeric" min="0" step="1000" placeholder="評価額（円）" aria-label="評価額" value="' + (value || '') + '">';
+    var opts = FRACTIONS.map(function (f) {
+      return '<option value="' + f[1] + '/' + f[2] + '"' + (frac === f[0] ? ' selected' : '') + '>' + f[0] + '</option>';
+    }).join('');
+    var fr = '<select class="a-frac" aria-label="持分">' + opts + '</select>';
+    var del = '<button type="button" class="del" aria-label="この行を削除">×</button>';
+    row.innerHTML = sel + inp + fr + del;
+    rowsEl.appendChild(row);
+    row.querySelector('.del').addEventListener('click', function () {
+      if (rowsEl.children.length > 1) { row.remove(); calcTax(); }
+    });
+    row.querySelectorAll('select,input').forEach(function (el) {
+      el.addEventListener('input', calcTax);
+      el.addEventListener('change', calcTax);
+    });
+  }
+
+  function calcTax() {
+    var rows = [].slice.call(rowsEl.children);
+    var items = [];
+    var exemptCount = 0, base = 0;
+    rows.forEach(function (r) {
+      var type = r.querySelector('.a-type').value;
+      var v = parseFloat(r.querySelector('.a-val').value);
+      var fr = r.querySelector('.a-frac').value.split('/');
+      var num = +fr[0], den = +fr[1];
+      if (!v || v <= 0 || !den) { items.push({type: type, value: 0, acq: 0, exempt: false, empty: true}); return; }
+      var acq = Math.floor(v * num / den);
+      var exempt = (type === 'land' && acq <= 1000000) || (type === 'land' && renzokuEl.checked);
+      if (exempt) { exemptCount++; } else { base += acq; }
+      items.push({type: type, value: v, acq: acq, exempt: exempt, frac: num + '/' + den});
+    });
+
+    var baseStd = base === 0 ? 0 : Math.max(1000, Math.floor(base / 1000) * 1000);
+    var tax = 0;
+    if (baseStd > 0) {
+      tax = Math.max(1000, Math.floor((baseStd * 4 / 1000 + 1e-9) / 100) * 100);
+    }
+
+    document.getElementById('taxAmount').textContent = yen(tax);
+    document.getElementById('taxBase').textContent = yen(baseStd) + '円';
+    document.getElementById('taxExempt').textContent = exemptCount + '件';
+    document.getElementById('taxRound').textContent = tax === 1000 && baseStd * 4 / 1000 < 1000 ? '1,000円の最低額' : '切り捨て';
+    document.getElementById('taxNote').textContent = baseStd === 0
+      ? '課税標準 0円（すべて非課税）'
+      : '課税標準 ' + yen(baseStd) + '円 × 0.4%（1,000分の4）';
+
+    var badge = document.getElementById('taxBadge');
+    if (baseStd === 0) { badge.textContent = '非課税'; badge.className = 'rs-badge ok'; }
+    else if (tax === 1000) { badge.textContent = '最低額 1,000円'; badge.className = 'rs-badge near'; }
+    else { badge.textContent = '課税'; badge.className = 'rs-badge'; }
+
+    var tbody = document.querySelector('#taxBreak tbody');
+    tbody.innerHTML = items.map(function (it, i) {
+      if (it.empty) {
+        return '<tr><td>—</td><td>—</td><td>—</td><td></td></tr>';
+      }
+      return '<tr><td>' + (it.type === 'land' ? '土地' : '建物') + ' ' + (it.frac || '1/1') + '</td>'
+        + '<td>' + yen(it.value) + '</td>'
+        + '<td>' + yen(it.acq) + '</td>'
+        + '<td class="' + (it.exempt ? 'ex' : '') + '">' + (it.exempt ? '非課税' : '課税') + '</td></tr>';
+    }).join('');
+  }
+
+  /* ---------- events ---------- */
+  deathEl.addEventListener('change', function () { if (sameEl.checked) knowEl.value = deathEl.value; render(); });
+  deathEl.addEventListener('input', function () { if (sameEl.checked) knowEl.value = deathEl.value; render(); });
+  knowEl.addEventListener('change', render);
+  sameEl.addEventListener('change', function () {
+    knowEl.disabled = sameEl.checked;
+    if (sameEl.checked) knowEl.value = deathEl.value;
+    render();
+  });
+  document.querySelectorAll('input[name=reg]').forEach(function (r) { r.addEventListener('change', render); });
+  divEl.addEventListener('change', function () {
+    var show = divEl.value === 'done';
+    divDateWrap.hidden = !show;
+    render();
+  });
+  divDateEl.addEventListener('change', render);
+  divDateEl.addEventListener('input', render);
+  renzokuEl.addEventListener('change', calcTax);
+  document.getElementById('addAsset').addEventListener('click', function () { addRow('land', '', '1/1'); calcTax(); });
+
+  /* ---------- init ---------- */
+  knowEl.disabled = true;
+  addRow('land', 8000000, '1/1');
+  addRow('building', 1500000, '1/1');
+  calcTax();
+
+  /* ---- prefilled demo when ?demo=1 or ?death=YYYY-MM-DD ---- */
+  var q = new URLSearchParams(location.search);
+  if (q.get('demo') === '1') {
+    deathEl.value = '2023-05-10';
+    knowEl.value = '2023-05-10';
+    render();
+  } else if (q.get('death')) {
+    deathEl.value = q.get('death');
+    knowEl.value = q.get('death');
+    if (q.get('division')) { divEl.value = q.get('division'); divDateWrap.hidden = divEl.value !== 'done'; }
+    if (q.get('div')) { divDateEl.value = q.get('div'); }
+    render();
+  }
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ja"
+        data-report-target="#resultPanel"
+        data-report-title="相続登記 期限・登録免許税チェッカー"
+        data-cta-href="https://7118239603124.gumroad.com/l/souzoku-touki-self-kit"
+        data-cta-label="スターターキットを見る"
+        data-cta-note="セルフ申請キット（$19）"></script>
+</body>
+</html>

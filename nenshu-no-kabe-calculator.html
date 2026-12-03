@@ -599,6 +599,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var companySize = o.companySize === undefined ? 51 : o.companySize;
     var weeklyHours = o.weeklyHours === undefined ? 20 : o.weeklyHours;
     var spouseIncome = o.spouseIncome || 0;
+    var hasSpouse = o.hasSpouse !== undefined ? !!o.hasSpouse : spouseIncome > 0;
     var dependents = o.dependents || 0;
     var dep1922 = o.dep1922 || 0;
     var claim = !!o.claimDependents;
@@ -607,14 +608,14 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var is65 = age === '65';
     var is40to64 = age === '40to64';
 
-    var eligible = weeklyHours >= 20 && companySize >= 51 && !student && !is65;
-    var eligible65 = weeklyHours >= 20 && companySize >= 51 && !student && is65;
+    var eligible = weeklyHours >= 20 && companySize >= 51 && !student && !is65 && gross > 0;
+    var eligible65 = weeklyHours >= 20 && companySize >= 51 && !student && is65 && gross > 0;
     var mode;
     if (eligible) mode = 'kousei';
     else if (eligible65) mode = 'kenko';
     else if (student) mode = gross < (o.age1923 ? 1500000 : 1300000) ? 'dependent' : 'jikoku';
-    else if (spouseIncome > 0 && gross < 1300000) mode = 'dependent';
-    else if (spouseIncome > 0 && o.age1923 && gross < 1500000) mode = 'dependent';
+    else if (hasSpouse && gross < 1300000) mode = 'dependent';
+    else if (hasSpouse && o.age1923 && gross < 1500000) mode = 'dependent';
     else mode = 'jikoku';
 
     var sh = { mode: mode, kenko: 0, kaigo: 0, shien: 0, kousei: 0, koyo: 0, nenkin: 0, kokuho: 0, total: 0 };
@@ -629,7 +630,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     } else if (mode === 'jikoku') {
       if (!is65 && !student) sh.nenkin = NENKIN_MONTH * 12;
       var kisoBase = Math.max(0, kyuyo - 430000);
-      var n = 1 + (spouseIncome > 0 ? 1 : 0) + dependents;
+      var n = 1 + (hasSpouse ? 1 : 0) + dependents;
       var wari = 0.0751 + 0.0280 + 0.0027 + (is40to64 ? 0.0243 : 0);
       var heikin = 47600 + 17600 + 1873 + (is40to64 ? 17800 : 0);
       var lighten = 1;
@@ -643,9 +644,9 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
 
     var totalIncome = kyuyo;
     var kiso = kisoShotoku(totalIncome);
-    var spTotal = spouseIncome > 0 ? kyuyoShotoku(spouseIncome) : 0;
-    var haigusha = haigushaKoujo(totalIncome, spTotal, false);
-    var haigushaTok = haigusha ? 0 : haigushaTokubetsu(totalIncome, spTotal);
+    var spTotal = hasSpouse && spouseIncome > 0 ? kyuyoShotoku(spouseIncome) : 0;
+    var haigusha = hasSpouse ? haigushaKoujo(totalIncome, spTotal, false) : 0;
+    var haigushaTok = (hasSpouse && !haigusha) ? haigushaTokubetsu(totalIncome, spTotal) : 0;
     var fuyo = claim ? (dependents - dep1922) * 380000 + dep1922 * 630000 : 0;
 
     var tekiyo = kyuyo - sh.total - kiso - haigusha - haigushaTok - fuyo;
@@ -655,8 +656,10 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
 
     var juKiso = juminKiso(totalIncome);
     var juHaigusha = 0, juHaigushaTok = 0;
-    if (spTotal <= 620000) juHaigusha = totalIncome <= 10000000 ? 330000 : 0;
-    else juHaigushaTok = juminHaigushaTokubetsu(totalIncome, spTotal);
+    if (hasSpouse) {
+      if (spTotal <= 620000) juHaigusha = totalIncome <= 10000000 ? 330000 : 0;
+      else juHaigushaTok = juminHaigushaTokubetsu(totalIncome, spTotal);
+    }
     var juFuyo = claim ? (dependents - dep1922) * 330000 + dep1922 * 450000 : 0;
     var juTekiyo = kyuyo - sh.total - juKiso - juHaigusha - juHaigushaTok - juFuyo;
     if (juTekiyo < 0) juTekiyo = 0;
@@ -689,12 +692,13 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
   function household(myGross, o) {
     o = o || {};
     var me = calc(myGross, { age: o.age, student: o.student, companySize: o.companySize,
-      weeklyHours: o.weeklyHours, spouseIncome: o.spouseIncome || 0, dependents: o.dependents || 0,
-      dep1922: o.dep1922 || 0, claimDependents: !(o.spouseIncome > 0), age1923: o.age1923 });
+      weeklyHours: o.weeklyHours, spouseIncome: o.spouseIncome || 0, hasSpouse: !!o.hasSpouse,
+      dependents: o.dependents || 0,
+      dep1922: o.dep1922 || 0, claimDependents: !o.hasSpouse, age1923: o.age1923 });
     var sp = null;
-    if (o.spouseIncome > 0) {
+    if (o.hasSpouse && o.spouseIncome > 0) {
       sp = calc(o.spouseIncome, { age: o.age === '65' ? '40to64' : o.age, student: false,
-        companySize: 51, weeklyHours: 40, spouseIncome: myGross,
+        companySize: 51, weeklyHours: 40, spouseIncome: myGross, hasSpouse: true,
         dependents: o.dependents || 0, dep1922: o.dep1922 || 0, claimDependents: true });
     }
     return { me: me, spouse: sp, net: me.net + (sp ? sp.net : 0) };
@@ -704,6 +708,8 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     o = o || {};
     var res = calc(gross, o);
     var spouseIncome = o.spouseIncome || 0;
+    var hasSpouse = !!o.hasSpouse;
+    var hasSpouse = o.hasSpouse !== undefined ? !!o.hasSpouse : spouseIncome > 0;
     var r = [];
     var joined = (res.mode === 'kousei' || res.mode === 'kenko');
     r.push({ key: '106', label: '106万円の壁', amount: 1060000, status: 'gone',
@@ -716,7 +722,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
       text: gross > line
         ? '所得割10%＋均等割5,000円がかかります。所得税0円でも住民税はかかります。'
         : '住民税は非課税です（所得割・均等割とも）。' });
-    if (spouseIncome > 0) {
+    if (hasSpouse) {
       if (joined) {
         r.push({ key: '130', label: '130万円の壁（扶養）', amount: 1300000, status: 'free',
           text: 'すでに勤務先の健康保険に加入しているため、扶養の130万円は関係ありません。' });
@@ -811,6 +817,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
       dependents: dep,
       dep1922: dep1922,
       spouseIncome: spIncome,
+      hasSpouse: spYes,
       age1923: $('student').checked && $('age').value !== '65'
     };
   }
@@ -875,7 +882,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
   }
 
   function renderHousehold(o) {
-    if (!o.spouseIncome) {
+    if (!o.hasSpouse) {
       houseEl.innerHTML = '<p class="mini-note">配偶者なしで計算しています。いる場合は「いる」を選ぶと、世帯の手取りと配偶者控除の影響が出ます。</p>';
       return;
     }
@@ -883,14 +890,15 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var sp = h.spouse;
     var me = h.me;
     var html = '<div class="rs-top"><span class="rs-big" style="font-size:34px">' + man(h.net) + '</span><span class="rs-unit">万円 / 年</span></div>';
-    html += '<p class="rs-sub">世帯の手取り（あなた ' + man(me.net) + '万円 ＋ 配偶者 ' + man(sp.net) + '万円）</p>';
+    var spNet = sp ? sp.net : 0;
+    html += '<p class="rs-sub">世帯の手取り（あなた ' + man(me.net) + '万円 ＋ 配偶者 ' + man(spNet) + '万円）</p>';
     html += '<div class="rows">';
     html += '<div class="rowline"><span>あなた</span><b>' + man(me.net) + '万円</b></div>';
-    html += '<div class="rowline"><span>配偶者（' + man(o.spouseIncome) + '万円）</span><b>' + man(sp.net) + '万円</b></div>';
+    html += '<div class="rowline"><span>配偶者（' + man(o.spouseIncome) + '万円）</span><b>' + man(spNet) + '万円</b></div>';
     html += '<div class="rowline total"><span>世帯</span><b>' + man(h.net) + '万円</b></div>';
     html += '</div>';
-    var ded = sp.haigusha;
-    html += '<p class="mini-note">配偶者が受けている配偶者（特別）控除：<b>' + (ded ? man(ded) + '万円' : '0円') + '</b>。'
+    var ded = Math.max(me.haigusha, sp ? sp.haigusha : 0);
+    html += '<p class="mini-note">世帯で使える配偶者（特別）控除：<b>' + (ded ? man(ded) + '万円' : '0円') + '</b>。'
       + (o.gross > 2070000 ? 'あなたの年収が207万円を超えたため、控除はありません。'
         : o.gross > 1360000 ? '136万円を超えたため、配偶者特別控除に切り替わっています。'
           : '136万円以下なので、配偶者控除38万円が使えます。') + '</p>';

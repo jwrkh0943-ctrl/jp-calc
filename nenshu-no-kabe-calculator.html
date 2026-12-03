@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>年収の壁 2026 手取りシミュレーター｜178万円・130万円・106万円撤廃でどう変わる？</title>
+<meta name="description" content="2026年12月時点の税制・社会保険で、パート・アルバイトの手取りと「働き損ゾーン」を1分で判定。所得税の壁は178万円、住民税は119万円、106万円の賃金要件は2026年10月に撤廃、130万円の扶養は労働契約で判定。年収・時給・従業員数・扶養から、損をしない目標年収まで逆算します。登録不要。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/jp-calc/nenshu-no-kabe-calculator.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="手取り計算ラボ">
+<meta property="og:title" content="年収の壁 2026 手取りシミュレーター｜178万円・130万円・106万円撤廃">
+<meta property="og:description" content="2026年12月の制度で、あなたの手取りと働き損ゾーンを判定。178万円（所得税）・119万円（住民税）・130万円（扶養）・106万円撤廃まで、損をしない目標年収を逆算します。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/jp-calc/nenshu-no-kabe-calculator.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "年収の壁 2026 手取りシミュレーター",
+      "url": "https://jwrkh0943-ctrl.github.io/jp-calc/nenshu-no-kabe-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "ウェブブラウザ",
+      "inLanguage": "ja-JP",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+      "description": "2026年（令和8年）分の所得税・令和9年度住民税・令和8年度社会保険にもとづき、パート・アルバイトの年収から手取り、ぶつかる壁、働き損ゾーン、損をしない目標年収を計算します。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "手取り計算ラボ", "item": "https://jwrkh0943-ctrl.github.io/jp-calc/"},
+        {"@type": "ListItem", "position": 2, "name": "年収の壁 2026 手取りシミュレーター", "item": "https://jwrkh0943-ctrl.github.io/jp-calc/nenshu-no-kabe-calculator.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "103万円の壁はどうなったのですか？", "acceptedAnswer": {"@type": "Answer", "text": "2025年分（令和7年分）から所得税の課税最低限は160万円になり、2026年分（令和8年分）からは178万円です。給与所得控除の最低保障額74万円と基礎控除104万円の合計で、178万円までは所得税がかかりません。ただし178万円は2026年・2027年分の時限措置を含みます。"}},
+        {"@type": "Question", "name": "106万円の壁はなくなったのですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年10月1日に「所定内賃金が月額8.8万円以上」という賃金要件が撤廃されました。残る加入要件は、週の所定労働時間20時間以上、2か月を超える雇用の見込み、学生でないこと、勤務先の厚生年金保険の被保険者数が51人以上（2027年10月から36人以上）であることです。金額の壁ではなく、労働時間と勤務先の規模で決まります。"}},
+        {"@type": "Question", "name": "130万円を超えるとどのくらい損しますか？", "acceptedAnswer": {"@type": "Answer", "text": "扶養から外れると、国民年金（令和8年度で年21万5,040円）と国民健康保険（自治体により異なり、東京23区の低所得軽減後で年約7万円〜）を自分で負担します。年収129万円から130万円になっただけで手取りが20万円以上減ることもあり、その損を取り戻すには160万円前後まで働く必要があります。勤務先の健康保険に加入できる場合は、扶養の130万円は関係ありません。"}},
+        {"@type": "Question", "name": "178万円まで働けば税金は0円ですか？", "acceptedAnswer": {"@type": "Answer", "text": "所得税は0円ですが、住民税はかかります。住民税の非課税ラインは単身・給与収入のみで119万円（令和9年度）で、それを超えると所得割10%と均等割5,000円がかかります。また社会保険料は所得控除として引かれますが、手取りからは差し引かれます。"}},
+        {"@type": "Question", "name": "住民税の壁が119万円なのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "住民税の非課税限度額は単身・1級地で合計所得45万円です。ここに令和9年度から適用される給与所得控除の最低保障額74万円を足すと、給与収入119万円になります。所得税の基礎控除が104万円に上がっても、住民税の基礎控除は43万円のままなので、所得税と住民税で壁の高さが違います。"}},
+        {"@type": "Question", "name": "配偶者控除はいくらからもらえなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "配偶者の合計所得が62万円（給与収入136万円）を超えると配偶者控除（38万円）から配偶者特別控除に切り替わります。控除額はしばらく38万円のままですが、給与収入169万円ごろから段階的に減り、207万円でゼロになります。"}},
+        {"@type": "Question", "name": "社会保険に入ると損ですか？", "acceptedAnswer": {"@type": "Answer", "text": "手取りは一時的に減りますが、厚生年金の保険料は将来の年金額に反映され、健康保険には傷病手当金や出産手当金があります。短期的な手取りだけで判断せず、年金の増加額と給付も含めて比べてください。このページの手取りは、税金と社会保険料を引いた現金ベースの金額です。"}},
+        {"@type": "Question", "name": "この計算はどこまで正確ですか？", "acceptedAnswer": {"@type": "Answer", "text": "所得税は令和8年分、住民税は令和9年度、社会保険は令和8年度の東京都（協会けんぽ）の料率で計算しています。給与収入のみ、賞与なしで年収を12等分した標準報酬月額を使い、調整控除・国民健康保険の均等割軽減まで反映します。住宅ローン控除・医療費控除・児童手当・在職老齢年金などは含みません。自治体や勤務先で結果が変わるため、最終的な金額は自治体・勤務先の通知で確認してください。"}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15181f;--sub:#5a6270;--line:#e4e7ec;
+  --brand:#123a6b;--brand-soft:#eaf0f9;--accent:#f2613f;--accent-soft:#fdeee9;
+  --good:#0e7c66;--good-soft:#e6f4ef;--warn:#b4400f;--warn-soft:#fde9e3;
+  --amber:#a86a00;--amber-soft:#fdf3e0;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.site-inner{max-width:1000px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+nav.top{margin-left:auto;display:flex;gap:16px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+nav.top a.opt{display:inline}
+@media(max-width:820px){nav.top a.opt{display:none}}
+nav.top a{color:var(--sub)}
+nav.top a[aria-current="page"]{color:var(--brand);font-weight:700}
+@media(max-width:760px){nav.top{gap:10px;font-size:12px}.brand span.long{display:none}.site-inner{padding:9px 14px}}
+main{padding:26px 0 10px}
+.crumb{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);
+  font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:12px;white-space:nowrap}
+h1{font-size:clamp(24px,4.6vw,34px);line-height:1.35;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--sub);font-size:15.5px;margin:0 0 20px;max-width:46em}
+.alertbar{display:flex;gap:11px;align-items:flex-start;background:#fff7f3;border:1px solid #f6d6c6;
+  border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#7a3418;margin:0 0 24px}
+.alertbar b{color:#8d2b0e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:0 0 26px}
+.card-head{padding:16px 22px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfe,#f6f8fc)}
+.card-head .step{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0}
+.card-head h2{font-size:19px;margin:2px 0 4px;line-height:1.45}
+.card-head p{margin:0;font-size:13.5px;color:var(--sub)}
+.card-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:900px){.card-body{grid-template-columns:1fr}}
+.inputs{padding:20px 22px}
+.result-col{background:linear-gradient(180deg,#f8fafd,#eef3fa);border-left:1px solid var(--line);padding:20px 22px}
+@media(max-width:900px){.result-col{border-left:0;border-top:1px solid var(--line)}}
+.field{margin-bottom:15px}
+.field > label,.label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.hint{font-size:11.5px;color:var(--sub);margin:-1px 0 6px;line-height:1.55}
+input[type=number],select{width:100%;font-size:15px;padding:9px 11px;border:1.5px solid #cfd6e2;
+  border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(18,58,107,.12)}
+.checkline{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--sub);margin:6px 0 0}
+.checkline input{width:17px;height:17px;accent-color:var(--brand);margin-top:3px;flex:0 0 auto}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radio{position:relative;display:inline-block}
+.radio input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.radio input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.radio span{display:inline-block;font-size:13px;padding:7px 12px;border:1.5px solid #d5dbe5;border-radius:999px;background:#fff;cursor:pointer;color:var(--sub)}
+.radio input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.unit{position:relative}
+.unit input{padding-right:34px}
+.unit em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--sub)}
+/* result */
+.rs-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rs-big{font-size:clamp(32px,7vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.rs-unit{font-size:15px;font-weight:700;color:var(--sub)}
+.rs-sub{font-size:13px;color:var(--sub);margin:2px 0 12px}
+.rows{border-top:1px solid #dbe2ee;padding-top:8px;margin:0 0 14px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;color:var(--sub)}
+.rowline b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+.rowline.total{border-top:1px dashed #cfd8e8;margin-top:5px;padding-top:8px;font-size:13.5px}
+.rowline.total b{font-size:16px;color:var(--brand)}
+.rows .neg b{color:var(--warn)}
+.rs-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e8edf5;color:var(--sub)}
+.rs-badge.ok{background:var(--good-soft);color:var(--good)}
+.rs-badge.near{background:var(--amber-soft);color:var(--amber)}
+.rs-badge.over{background:var(--warn-soft);color:var(--warn)}
+.wall{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #d7dfec;font-size:12.5px}
+.wall:last-child{border-bottom:0}
+.wall .k{flex:0 0 92px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.4}
+.wall .k small{display:block;font-weight:600;color:var(--sub);font-size:10.5px}
+.wall .t{flex:1;color:var(--sub);line-height:1.55}
+.dangerbox{background:#fff5f1;border:1px solid #f5cdbb;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.dangerbox h4{margin:0 0 4px;font-size:13.5px;color:#8d2b0e}
+.dangerbox p{margin:0;font-size:12.5px;color:#7a3418;line-height:1.6}
+.dangerbox b{font-variant-numeric:tabular-nums}
+.okbox{background:var(--good-soft);border:1px solid #bfe3d6;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#0b5e4d;margin:0 0 12px}
+.mini-note{font-size:11.5px;color:var(--sub);margin:0;line-height:1.6}
+/* chart */
+.chartcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 14px;margin:0 0 26px}
+.chartcard h2{font-size:17px;margin:0 0 2px}
+.chartcard p.sub{font-size:12.5px;color:var(--sub);margin:0 0 10px}
+svg.chart{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;overflow:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:6px 0 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+/* table */
+.wallgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.wallgrid{grid-template-columns:1fr}}
+.wg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.wg header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.wg h3{font-size:14px;margin:0;line-height:1.4}
+.wg .amt{font-size:18px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;line-height:1.25}
+.wg p{margin:0;font-size:13.5px;color:var(--ink)}
+.wg p.sm{font-size:12.5px;color:var(--sub);margin-top:4px}
+section.block{margin:44px 0}
+section.block h2{font-size:20px;margin:0 0 10px}
+section.block h3{font-size:16px;margin:26px 0 8px}
+section.block p{font-size:14.5px;color:#39435a}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--sub);font-weight:700}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;font-size:13.5px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.7}
+.note b{color:var(--ink)}
+ul.plain{padding-left:20px;font-size:14px;color:#39435a}
+ul.plain li{margin:5px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{font-weight:700;color:var(--ink)}
+.kv dd{margin:0;color:var(--sub)}
+footer.site{margin-top:44px;background:#fff;border-top:1px solid var(--line);padding:26px 0 40px}
+@media(max-width:820px){body{padding-bottom:62px}}
+footer.site .wrap{font-size:13px;color:var(--sub)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+</style>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">¥</span><span class="long">手取り計算ラボ</span></a>
+    <nav class="top" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a class="opt" href="mercari-profit-calculator.html">メルカリ利益</a>
+      <a class="opt" href="freelance-tax-invoice-calculator.html">報酬・消費税</a>
+      <a class="opt" href="souzoku-touki-checker.html">相続登記</a>
+      <a href="nenshu-no-kabe-calculator.html" aria-current="page">年収の壁</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">ホーム</a> ／ 年収の壁 2026 手取りシミュレーター</p>
+
+  <span class="pill">2026年12月版 ／ 令和8年分の税制・社会保険に対応</span>
+  <h1>年収の壁、いくら損してる？<br><span style="white-space:nowrap">2026年12月</span>の手取り<span style="white-space:nowrap">シミュレーター</span></h1>
+  <p class="lede">
+    所得税の壁は<b>178万円</b>、住民税は<b>119万円</b>、健康保険の扶養は<b>130万円</b>。そして「106万円の壁」の賃金要件は<b>2026年10月に撤廃</b>されました。
+    年収・時給・勤務先の従業員数・家族構成を入れるだけで、あなたの手取り、ぶつかる壁、<b>働き損ゾーン</b>、損を取り戻す<b>目標年収</b>まで1分で判定します。
+  </p>
+
+  <div class="alertbar">
+    <span aria-hidden="true" style="font-size:18px;line-height:1.4">⚠️</span>
+    <div><b>2026年は「壁」が動いた年です。</b>所得税は160万円→178万円、住民税は110万円→119万円（令和9年度）、社会保険は賃金要件（月8.8万円）が撤廃。古い「103万円」「106万円」の知識のままだと、損も得も計算できません。</div>
+  </div>
+
+  <section class="card" id="sim" aria-labelledby="simTitle">
+    <div class="card-head">
+      <p class="step">STEP 1 ／ 入力</p>
+      <h2 id="simTitle">あなたの年収と働き方</h2>
+      <p>入力すると右（スマホは下）の結果がその場で変わります。登録は不要です。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="field">
+          <span class="label">収入の入力方法</span>
+          <div class="radios" role="radiogroup" aria-label="収入の入力方法">
+            <label class="radio"><input type="radio" name="mode" value="year" checked><span>年収で入れる</span></label>
+            <label class="radio"><input type="radio" name="mode" value="hour"><span>時給×時間で計算</span></label>
+          </div>
+        </div>
+
+        <div id="yearWrap">
+          <div class="field">
+            <label for="income">年収（税込・賞与込み）</label>
+            <p class="hint">源泉徴収票の「支払金額」と同じ考え方です。</p>
+            <div class="unit"><input type="number" id="income" min="0" max="2000" step="1" value="130" inputmode="decimal"><em>万円</em></div>
+          </div>
+        </div>
+
+        <div id="hourWrap" hidden>
+          <div class="two">
+            <div class="field">
+              <label for="wage">時給</label>
+              <div class="unit"><input type="number" id="wage" min="0" max="10000" step="10" value="1200" inputmode="numeric"><em>円</em></div>
+            </div>
+            <div class="field">
+              <label for="weeks">年間の勤務週数</label>
+              <div class="unit"><input type="number" id="weeks" min="1" max="53" step="1" value="52" inputmode="numeric"><em>週</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="hours">1週間の所定労働時間</label>
+          <p class="hint">残業ではなく、雇用契約に書かれた時間です。社会保険の加入は「週20時間以上」で決まります。</p>
+          <div class="unit"><input type="number" id="hours" min="1" max="60" step="0.5" value="20" inputmode="decimal"><em>時間</em></div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="company">勤務先の従業員数</label>
+            <p class="hint">厚生年金の被保険者数。法人は全社合計。2027年10月からは36人以上が対象です。</p>
+            <select id="company">
+              <option value="51">51人以上</option>
+              <option value="50" selected>50人以下</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="age">あなたの年齢</label>
+            <select id="age">
+              <option value="u40" selected>18〜39歳</option>
+              <option value="40to64">40〜64歳</option>
+              <option value="65">65歳以上</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="checkline" style="margin-top:0"><input type="checkbox" id="student"> 昼間の学生（19〜22歳）</label>
+          <p class="hint" style="margin-top:4px">学生は社会保険の加入対象外です。扶養の基準は150万円になります。</p>
+        </div>
+
+        <div class="field" style="margin-bottom:6px">
+          <span class="label">家族（扶養している人）</span>
+          <div class="two">
+            <div>
+              <label style="font-size:12px;color:var(--sub);font-weight:600" for="dependents">16歳以上の扶養親族</label>
+              <select id="dependents">
+                <option value="0" selected>0人</option>
+                <option value="1">1人</option>
+                <option value="2">2人</option>
+                <option value="3">3人</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--sub);font-weight:600" for="dep1922">うち19〜22歳</label>
+              <select id="dep1922">
+                <option value="0" selected>0人</option>
+                <option value="1">1人</option>
+                <option value="2">2人</option>
+                <option value="3">3人</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-col" id="result" data-report aria-live="polite">
+        <p class="mini-note">読み込み中…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="spouseTitle">
+    <div class="card-head">
+      <p class="step">STEP 2 ／ 家族</p>
+      <h2 id="spouseTitle">配偶者（世帯の手取りと配偶者控除）</h2>
+      <p>配偶者がいると、あなたの年収で配偶者控除が変わり、世帯の手取りが動きます。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="field">
+          <span class="label">配偶者</span>
+          <div class="radios" role="radiogroup" aria-label="配偶者">
+            <label class="radio"><input type="radio" name="sp" value="yes" checked><span>いる</span></label>
+            <label class="radio"><input type="radio" name="sp" value="no"><span>いない</span></label>
+          </div>
+        </div>
+        <div id="spWrap">
+          <div class="field">
+            <label for="spouseIncome">配偶者の年収（税込）</label>
+            <p class="hint">配偶者控除・配偶者特別控除と世帯の手取りを計算します。</p>
+            <div class="unit"><input type="number" id="spouseIncome" min="0" max="3000" step="1" value="500" inputmode="decimal"><em>万円</em></div>
+          </div>
+          <p class="hint">配偶者はフルタイム（週40時間・従業員51人以上）で、社会保険に加入しているものとして計算します。</p>
+        </div>
+      </div>
+      <div class="result-col" id="household" aria-live="polite">
+        <p class="mini-note">STEP 1 の入力が終わると世帯の手取りが出ます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chartcard" aria-labelledby="chartTitle">
+    <h2 id="chartTitle">手取りカーブと「働き損ゾーン」</h2>
+    <p class="sub">横軸が年収、縦軸があなたの手取り。線が下がるところが、働いても手取りが減る「働き損」です。</p>
+    <svg class="chart" id="chart" viewBox="0 0 360 218" role="img" aria-label="年収と手取りの関係グラフ"></svg>
+    <div class="legend" style="justify-content:center">
+      <span><i style="background:#123a6b"></i>あなたの手取り</span>
+      <span><i style="background:#c9d5e8"></i>壁</span>
+      <span><i style="background:#f2613f;opacity:.3;height:9px"></i>働き損ゾーン</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>2026年12月の「年収の壁」一覧</h2>
+    <p>「壁」は、税金の壁と社会保険の壁で仕組みがまったく違います。金額だけ覚えると、どこで損をするかを見誤ります。</p>
+    <div class="wallgrid">
+      <article class="wg">
+        <header><h3>所得税</h3><span class="amt">178万円</span></header>
+        <p>所得税がかかり始める</p>
+        <p class="sm">給与所得控除74万円＋基礎控除104万円。2026・2027年分の時限措置を含みます。</p>
+      </article>
+      <article class="wg">
+        <header><h3>住民税</h3><span class="amt">119万円</span></header>
+        <p>所得割10%＋均等割5,000円</p>
+        <p class="sm">給与所得控除74万円＋非課税限度額45万円。令和9年度（2026年の収入）から。</p>
+      </article>
+      <article class="wg">
+        <header><h3>社会保険（賃金）</h3><span class="amt">撤廃</span></header>
+        <p>月8.8万円（年約106万円）の賃金要件</p>
+        <p class="sm">2026年10月1日に撤廃。残るのは週20時間と企業規模です。</p>
+      </article>
+      <article class="wg">
+        <header><h3>社会保険（加入）</h3><span class="amt">週20時間<br>＋51人以上</span></header>
+        <p>健康保険・厚生年金に加入</p>
+        <p class="sm">2027年10月から36人以上、2029年10月から21人以上、2035年10月に規模要件を撤廃。</p>
+      </article>
+      <article class="wg">
+        <header><h3>扶養（健康保険）</h3><span class="amt">130万円</span></header>
+        <p>扶養から外れ、国民年金・国民健康保険を負担</p>
+        <p class="sm">2026年4月から労働契約の内容で判定。一時的な超過は事業主の証明で最大2回まで継続できます。</p>
+      </article>
+      <article class="wg">
+        <header><h3>配偶者控除</h3><span class="amt">136万円</span></header>
+        <p>配偶者控除38万円→配偶者特別控除</p>
+        <p class="sm">控除額はしばらく38万円のまま。実質的な減少は169万円ごろから、207万円でゼロ。</p>
+      </article>
+      <article class="wg">
+        <header><h3>特定親族特別控除</h3><span class="amt">136〜197万円</span></header>
+        <p>19〜22歳の子の親の控除（63万円→3万円）</p>
+        <p class="sm">扶養控除（特定扶養63万円）は136万円まで。超えると特別控除に切り替わります。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>なぜ「106万円の壁」が消えたのか</h2>
+    <p>
+      これまでパート・アルバイトが社会保険に加入する条件は、<b>週20時間以上・月8.8万円以上（年約106万円）・2か月超の雇用・学生でない・従業員51人以上</b>の5つでした。
+      2025年の年金制度改正（令和7年法律第74号）で賃金要件が削除され、<b>2026年10月1日</b>からは金額の条件がなくなりました。
+    </p>
+    <p>
+      理由は最低賃金です。2026年4月以降は全都道府県の最低賃金が時給1,016円以上になり、週20時間働けば月8.8万円を超えます。つまり「時間の条件」が「金額の条件」を飲み込んだ形です。
+      これからは<b>「週20時間以上か」「勤務先は51人以上か」</b>の2点で決まります。106万円を気にしてシフトを減らす必要はありません。
+    </p>
+    <p class="mini-note">
+      企業規模の要件は段階的に下がります。2027年10月から36人以上、2029年10月から21人以上、2032年10月から11人以上、2035年10月に撤廃。
+      個人事業所も2029年10月から全業種（常時5人以上）に広がります。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>130万円の壁 — いちばん損をするのはここ</h2>
+    <p>
+      扶養を外れると、国民年金（令和8年度で月17,920円＝年21万5,040円）と国民健康保険を自分で払います。
+      東京23区の令和8年度の国民健康保険は、所得割10.58%（40〜64歳は13.01%）＋均等割67,073円（同84,873円）で、低所得の軽減を入れても年7万円前後からかかります。
+    </p>
+    <p>
+      年収129万円から130万円になっただけで、<b>手取りが20万円以上減る</b>ことがあります。そして、その損を取り戻すには160万円前後まで働く必要があります。
+      これが「働き損ゾーン」です。扶養に入るか、自分で社会保険に入るかは、<b>年金の増加額と傷病手当金などの給付</b>も含めて判断してください。目先の手取りだけでは、長期的には損をすることがあります。
+    </p>
+    <p class="mini-note">
+      2026年4月から、扶養の判定は「労働契約に書かれた賃金から見込まれる年間収入」で行います。繁忙期に一時的に超えた場合は、事業主の証明で原則2回まで扶養を続けられます（年収の壁・支援強化パッケージ）。
+      60歳以上・障害がある場合は180万円、19〜23歳（配偶者を除く）は150万円が基準です。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>103万円の壁はどうなったのですか？</summary>
+      <p>2025年分から所得税の課税最低限は160万円、2026年分から178万円になりました。給与所得控除の最低保障額74万円（本則69万円＋2026・2027年分の特例5万円）と、基礎控除104万円（本則62万円＋特例42万円）の合計です。178万円は時限措置を含むため、2028年分以降は見直しがあります。</p>
+    </details>
+    <details>
+      <summary>106万円の壁はなくなったのですか？</summary>
+      <p>金額の条件（月8.8万円）は2026年10月1日に撤廃されました。残るのは、週の所定労働時間20時間以上、2か月を超える雇用の見込み、学生でないこと、勤務先の厚生年金保険の被保険者数が51人以上（2027年10月から36人以上）であることです。</p>
+    </details>
+    <details>
+      <summary>130万円を超えるとどのくらい損しますか？</summary>
+      <p>扶養から外れると国民年金（年21万5,040円）と国民健康保険（東京23区の軽減後で年7万円前後から）を負担します。上のシミュレーターで、あなたの条件での減少額と、損を取り戻す目標年収を確認できます。勤務先の健康保険に加入できる場合は、扶養の130万円は関係ありません。</p>
+    </details>
+    <details>
+      <summary>178万円まで働けば税金は0円ですか？</summary>
+      <p>所得税は0円ですが、住民税はかかります。単身・給与収入のみの住民税の非課税ラインは119万円（令和9年度）です。また社会保険料は所得から控除されますが、手取りからは引かれます。</p>
+    </details>
+    <details>
+      <summary>住民税の壁が119万円なのはなぜですか？</summary>
+      <p>住民税の非課税限度額は単身・1級地で合計所得45万円です。これに令和9年度から適用される給与所得控除の最低保障額74万円を足して119万円になります。所得税の基礎控除は104万円ですが、住民税の基礎控除は43万円のままなので、壁の高さが違います。</p>
+    </details>
+    <details>
+      <summary>配偶者控除はいくらからもらえなくなりますか？</summary>
+      <p>配偶者の合計所得が62万円（給与収入136万円）を超えると、配偶者控除から配偶者特別控除に切り替わります。控除額はすぐには減らず、給与収入169万円ごろから段階的に減って、207万円でゼロになります。</p>
+    </details>
+    <details>
+      <summary>社会保険に入ると損ですか？</summary>
+      <p>手取りは一時的に減りますが、厚生年金の保険料は将来の年金に反映され、健康保険には傷病手当金・出産手当金があります。手取りの減少だけで判断せず、年金の増加と給付を含めて比べてください。</p>
+    </details>
+    <details>
+      <summary>この計算はどこまで正確ですか？</summary>
+      <p>所得税は令和8年分、住民税は令和9年度、社会保険は令和8年度の東京都（協会けんぽ）の料率です。給与収入のみ・賞与なしで年収を12等分した標準報酬月額を使い、調整控除と国民健康保険の均等割軽減まで反映しています。住宅ローン控除・医療費控除・児童手当・在職老齢年金などは含みません。</p>
+    </details>
+  </section>
+
+  <p class="note">
+    本ページは、財務省「令和8年度税制改正の大綱」、国税庁「令和8年度税制改正による所得税の基礎控除の引上げ等について」「No.1191 配偶者控除」「No.1177 特定親族特別控除」、厚生労働省「社会保険適用拡大特設サイト」「年収の壁への対応」、日本年金機構「令和8年度の国民年金保険料」「被扶養者の認定」、全国健康保険協会「令和8年度保険料額表（東京都）」、東京都「令和8年度 特別区国民健康保険料一覧表」などの公開情報（2026年12月時点）をもとにした<b>参考用シミュレーター</b>です。
+    税額・保険料は概算で、自治体・勤務先・契約内容によって変わります。社会保険は年収を12等分した標準報酬月額（賞与なし）で計算し、国民健康保険は同じ年収が前年も続いたものとして令和8年度の東京23区の料率を当てています。制度の適用や申告の最終判断は、税務署・市区町村・勤務先・年金事務所にご確認ください。
+  </p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益・手数料 計算機</a>
+      <a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機</a>
+      <a href="souzoku-touki-checker.html">相続登記 期限・登録免許税チェッカー</a>
+      <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">ほかの無料ツール（Tools Lab）</a>
+      <a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">ドイツ語・フリーランス税金計算機</a>
+      <a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">スペイン語・自営業者の手取り計算機</a>
+    </nav>
+    <p>© 2026 手取り計算ラボ ／ 税率・保険料は2026年12月時点の公開情報にもとづきます。税務・社会保険の助言ではありません。</p>
+  </div>
+</footer>
+
+<script>
+/* ====== 年収の壁 2026 計算エンジン（令和8年分所得税・令和9年度住民税・令和8年度社会保険） ======
+ * 前提: 東京（協会けんぽ）・給与収入のみ・年収を12等分（賞与なし）
+ */
+(function (root) {
+  'use strict';
+  var Y = 10000;
+
+  function kyuyoShotoku(gross) {
+    var d;
+    if (gross <= 1900000) d = 740000;
+    else if (gross <= 2200000) d = Math.max(740000, gross * 0.30 + 80000);
+    else if (gross <= 3600000) d = gross * 0.30 + 80000;
+    else if (gross <= 6600000) d = gross * 0.20 + 440000;
+    else if (gross <= 8500000) d = gross * 0.10 + 1100000;
+    else d = 1950000;
+    d = Math.floor(d);
+    return Math.max(0, gross - d);
+  }
+  function kisoShotoku(total) {
+    if (total <= 4890000) return 1040000;
+    if (total <= 6550000) return 670000;
+    if (total <= 23500000) return 620000;
+    if (total <= 24000000) return 480000;
+    if (total <= 24500000) return 320000;
+    if (total <= 25000000) return 160000;
+    return 0;
+  }
+  function haigushaKoujo(myTotal, spouseTotal, spouseAge70) {
+    if (myTotal > 10000000) return 0;
+    if (spouseTotal > 620000) return 0;
+    var base = spouseAge70 ? 480000 : 380000;
+    if (myTotal <= 9000000) return base;
+    if (myTotal <= 9500000) return spouseAge70 ? 320000 : 260000;
+    return spouseAge70 ? 160000 : 130000;
+  }
+  var TOKUBETSU = [380000, 360000, 310000, 260000, 210000, 160000, 110000, 60000, 30000];
+  var TOKUBETSU_MIN = [950000, 1000000, 1050000, 1100000, 1150000, 1200000, 1250000, 1300000, 1330000];
+  function haigushaTokubetsu(myTotal, spouseTotal) {
+    if (myTotal > 10000000) return 0;
+    if (spouseTotal <= 620000 || spouseTotal > 1330000) return 0;
+    for (var i = 0; i < TOKUBETSU_MIN.length; i++) {
+      if (spouseTotal <= TOKUBETSU_MIN[i]) {
+        var v = TOKUBETSU[i];
+        if (myTotal > 9500000) return Math.min(v, 130000);
+        if (myTotal > 9000000) return Math.min(v, 260000);
+        return v;
+      }
+    }
+    return 0;
+  }
+  function shotokuZei(t) {
+    var v;
+    if (t <= 1950000) v = t * 0.05;
+    else if (t <= 3300000) v = t * 0.10 - 97500;
+    else if (t <= 6950000) v = t * 0.20 - 427500;
+    else if (t <= 9000000) v = t * 0.23 - 636000;
+    else if (t <= 18000000) v = t * 0.33 - 1536000;
+    else if (t <= 40000000) v = t * 0.40 - 2796000;
+    else v = t * 0.45 - 4796000;
+    if (v < 0) v = 0;
+    return Math.floor(v);
+  }
+  var HYOJUN = [58000, 68000, 78000, 88000, 98000, 104000, 110000, 118000, 126000, 134000,
+    142000, 150000, 160000, 170000, 180000, 190000, 200000, 220000, 240000, 260000,
+    280000, 300000, 320000, 340000, 360000, 380000, 410000, 440000, 470000, 500000,
+    530000, 560000, 590000, 620000, 650000, 680000, 710000, 750000, 790000, 830000,
+    880000, 930000, 980000, 1030000, 1090000, 1150000, 1210000, 1270000, 1330000, 1390000];
+  var HYOJUN_MAX = [63000, 73000, 83000, 93000, 101000, 107000, 114000, 122000, 130000, 138000,
+    146000, 155000, 165000, 175000, 185000, 195000, 210000, 230000, 250000, 270000,
+    290000, 310000, 330000, 350000, 370000, 395000, 425000, 455000, 485000, 515000,
+    545000, 575000, 605000, 635000, 665000, 695000, 730000, 770000, 810000, 855000,
+    905000, 955000, 1005000, 1055000, 1115000, 1175000, 1235000, 1295000, 1355000];
+  function hyojunMonth(monthly, isPension) {
+    for (var i = 0; i < HYOJUN_MAX.length; i++) {
+      if (monthly < HYOJUN_MAX[i]) return HYOJUN[i];
+    }
+    return isPension ? 650000 : 1390000;
+  }
+  var RATE_KEIHO = 0.0985 / 2, RATE_KAIGO = 0.0162 / 2, RATE_SHEN = 0.0023 / 2,
+      RATE_KOSEI = 0.1830 / 2, RATE_KOYO = 0.005;
+  var NENKIN_MONTH = 17920;
+  function juminKiso(total) {
+    if (total <= 24000000) return 430000;
+    if (total <= 24500000) return 290000;
+    if (total <= 25000000) return 180000;
+    return 0;
+  }
+  var JU_TOKUBETSU = [330000, 330000, 310000, 260000, 210000, 160000, 110000, 60000, 30000];
+  function juminHaigushaTokubetsu(myTotal, spouseTotal) {
+    if (myTotal > 10000000) return 0;
+    if (spouseTotal <= 620000 || spouseTotal > 1330000) return 0;
+    for (var i = 0; i < TOKUBETSU_MIN.length; i++) {
+      if (spouseTotal <= TOKUBETSU_MIN[i]) {
+        var v = JU_TOKUBETSU[i];
+        if (myTotal > 9500000) return Math.min(v, 110000);
+        if (myTotal > 9000000) return Math.min(v, 220000);
+        return v;
+      }
+    }
+    return 0;
+  }
+  function juminHikazeiLine(d) {
+    if (d <= 0) return 1190000;
+    if (d === 1) return 1750000;
+    if (d === 2) return 2100000;
+    return 2560000 + (d - 3) * 350000;
+  }
+
+  function calc(gross, o) {
+    o = o || {};
+    var age = o.age || 'u40';
+    var student = !!o.student;
+    var companySize = o.companySize === undefined ? 51 : o.companySize;
+    var weeklyHours = o.weeklyHours === undefined ? 20 : o.weeklyHours;
+    var spouseIncome = o.spouseIncome || 0;
+    var dependents = o.dependents || 0;
+    var dep1922 = o.dep1922 || 0;
+    var claim = !!o.claimDependents;
+
+    var kyuyo = kyuyoShotoku(gross);
+    var is65 = age === '65';
+    var is40to64 = age === '40to64';
+
+    var eligible = weeklyHours >= 20 && companySize >= 51 && !student && !is65;
+    var eligible65 = weeklyHours >= 20 && companySize >= 51 && !student && is65;
+    var mode;
+    if (eligible) mode = 'kousei';
+    else if (eligible65) mode = 'kenko';
+    else if (student) mode = gross < (o.age1923 ? 1500000 : 1300000) ? 'dependent' : 'jikoku';
+    else if (spouseIncome > 0 && gross < 1300000) mode = 'dependent';
+    else if (spouseIncome > 0 && o.age1923 && gross < 1500000) mode = 'dependent';
+    else mode = 'jikoku';
+
+    var sh = { mode: mode, kenko: 0, kaigo: 0, shien: 0, kousei: 0, koyo: 0, nenkin: 0, kokuho: 0, total: 0 };
+    if (mode === 'kousei' || mode === 'kenko') {
+      var stdH = hyojunMonth(gross / 12, false);
+      var stdP = is65 ? 0 : hyojunMonth(gross / 12, true);
+      sh.kenko = Math.floor(stdH * 12 * RATE_KEIHO);
+      if (is40to64) sh.kaigo = Math.floor(stdH * 12 * RATE_KAIGO);
+      sh.shien = Math.floor(stdH * 12 * RATE_SHEN);
+      if (!is65) sh.kousei = Math.floor(stdP * 12 * RATE_KOSEI);
+      sh.koyo = Math.floor(gross * RATE_KOYO);
+    } else if (mode === 'jikoku') {
+      if (!is65 && !student) sh.nenkin = NENKIN_MONTH * 12;
+      var kisoBase = Math.max(0, kyuyo - 430000);
+      var n = 1 + (spouseIncome > 0 ? 1 : 0) + dependents;
+      var wari = 0.0751 + 0.0280 + 0.0027 + (is40to64 ? 0.0243 : 0);
+      var heikin = 47600 + 17600 + 1873 + (is40to64 ? 17800 : 0);
+      var lighten = 1;
+      if (kyuyo <= 430000 + 100000 * n) lighten = 0.3;
+      else if (kyuyo <= 430000 + 295000 * n) lighten = 0.5;
+      else if (kyuyo <= 430000 + 515000 * n) lighten = 0.8;
+      var kokuho = Math.floor(kisoBase * wari) + Math.floor(heikin * lighten);
+      sh.kokuho = Math.min(kokuho, is40to64 ? 1130000 : 960000);
+    }
+    sh.total = sh.kenko + sh.kaigo + sh.shien + sh.kousei + sh.koyo + sh.nenkin + sh.kokuho;
+
+    var totalIncome = kyuyo;
+    var kiso = kisoShotoku(totalIncome);
+    var spTotal = spouseIncome > 0 ? kyuyoShotoku(spouseIncome) : 0;
+    var haigusha = haigushaKoujo(totalIncome, spTotal, false);
+    var haigushaTok = haigusha ? 0 : haigushaTokubetsu(totalIncome, spTotal);
+    var fuyo = claim ? (dependents - dep1922) * 380000 + dep1922 * 630000 : 0;
+
+    var tekiyo = kyuyo - sh.total - kiso - haigusha - haigushaTok - fuyo;
+    if (tekiyo < 0) tekiyo = 0;
+    tekiyo = Math.floor(tekiyo / 1000) * 1000;
+    var zei = Math.floor(shotokuZei(tekiyo) * 1.021);
+
+    var juKiso = juminKiso(totalIncome);
+    var juHaigusha = 0, juHaigushaTok = 0;
+    if (spTotal <= 620000) juHaigusha = totalIncome <= 10000000 ? 330000 : 0;
+    else juHaigushaTok = juminHaigushaTokubetsu(totalIncome, spTotal);
+    var juFuyo = claim ? (dependents - dep1922) * 330000 + dep1922 * 450000 : 0;
+    var juTekiyo = kyuyo - sh.total - juKiso - juHaigusha - juHaigushaTok - juFuyo;
+    if (juTekiyo < 0) juTekiyo = 0;
+    juTekiyo = Math.floor(juTekiyo / 1000) * 1000;
+
+    var line = juminHikazeiLine(dependents);
+    var juShotoku = 0, juKinto = 0, chosei = 0;
+    if (gross > line) {
+      var diff = 50000;
+      if (juHaigusha) diff += 50000;
+      if (juHaigushaTok) diff += 50000;
+      if (claim) diff += dep1922 * 180000 + (dependents - dep1922) * 50000;
+      if (juTekiyo <= 2000000) chosei = Math.min(diff, juTekiyo) * 0.05;
+      else chosei = Math.max(2500, diff * 0.05 - (juTekiyo - 2000000) * 0.05);
+      chosei = Math.floor(chosei);
+      juShotoku = Math.max(0, Math.floor((juTekiyo * 0.10 - chosei) / 100) * 100);
+      juKinto = 5000;
+    }
+    var jumin = juShotoku + juKinto;
+    var net = gross - sh.total - zei - jumin;
+
+    return { gross: gross, kyuyo: kyuyo, kiso: kiso, haigusha: haigusha + haigushaTok, fuyo: fuyo,
+      tekiyo: tekiyo, shotokuzei: zei,
+      jumin: { shotokuWari: juShotoku, kinto: juKinto, total: jumin, chosei: chosei, tekiyo: juTekiyo,
+        nonTaxable: gross <= line, line: line },
+      shakai: sh, shakaiTotal: sh.total, net: net, monthlyNet: Math.floor(net / 12),
+      rate: gross > 0 ? net / gross : 0, mode: mode };
+  }
+
+  function household(myGross, o) {
+    o = o || {};
+    var me = calc(myGross, { age: o.age, student: o.student, companySize: o.companySize,
+      weeklyHours: o.weeklyHours, spouseIncome: o.spouseIncome || 0, dependents: o.dependents || 0,
+      dep1922: o.dep1922 || 0, claimDependents: !(o.spouseIncome > 0), age1923: o.age1923 });
+    var sp = null;
+    if (o.spouseIncome > 0) {
+      sp = calc(o.spouseIncome, { age: o.age === '65' ? '40to64' : o.age, student: false,
+        companySize: 51, weeklyHours: 40, spouseIncome: myGross,
+        dependents: o.dependents || 0, dep1922: o.dep1922 || 0, claimDependents: true });
+    }
+    return { me: me, spouse: sp, net: me.net + (sp ? sp.net : 0) };
+  }
+
+  function walls(gross, o) {
+    o = o || {};
+    var res = calc(gross, o);
+    var spouseIncome = o.spouseIncome || 0;
+    var r = [];
+    var joined = (res.mode === 'kousei' || res.mode === 'kenko');
+    r.push({ key: '106', label: '106万円の壁', amount: 1060000, status: 'gone',
+      text: '月8.8万円の賃金要件は2026年10月に撤廃。' + (joined
+        ? 'あなたは週20時間以上・従業員51人以上なので、年収にかかわらず社会保険に加入します。'
+        : '加入を決めるのは「週20時間以上」と「従業員51人以上（2027年10月から36人以上）」。あなたはこの条件に当てはまりません。') });
+    var line = res.jumin.line;
+    r.push({ key: '119', label: '住民税の非課税ライン', amount: line,
+      status: gross > line ? 'over' : 'under',
+      text: gross > line
+        ? '所得割10%＋均等割5,000円がかかります。所得税0円でも住民税はかかります。'
+        : '住民税は非課税です（所得割・均等割とも）。' });
+    if (spouseIncome > 0) {
+      if (joined) {
+        r.push({ key: '130', label: '130万円の壁（扶養）', amount: 1300000, status: 'free',
+          text: 'すでに勤務先の健康保険に加入しているため、扶養の130万円は関係ありません。' });
+      } else {
+        var lim = (o.student && o.age1923) ? 1500000 : 1300000;
+        r.push({ key: '130', label: '扶養の上限（' + (lim / 10000) + '万円）', amount: lim,
+          status: gross >= lim ? 'over' : 'near',
+          text: gross >= lim
+            ? '扶養から外れ、' + (o.student ? '国民健康保険（年約7万円〜）' : '国民年金（年21.5万円）と国民健康保険（年約7万円〜）') + 'を自分で負担します。'
+            : '扶養の範囲内です。超えると社会保険料が一気に増えます。' });
+      }
+      r.push({ key: '136', label: '配偶者控除の対象', amount: 1360000,
+        status: gross > 1360000 ? 'over' : 'under',
+        text: gross > 1360000
+          ? '配偶者の配偶者控除から配偶者特別控除に切り替わります。控除額は38万円のままなので、手取りはすぐには減りません（169万円ごろから減ります）。'
+          : '配偶者は配偶者控除38万円を受けられます。' });
+      r.push({ key: '207', label: '配偶者特別控除の上限', amount: 2070000,
+        status: gross > 2070000 ? 'over' : 'under',
+        text: gross > 2070000 ? '配偶者の配偶者特別控除はゼロになります。'
+          : '配偶者はあなたの年収に応じた配偶者特別控除を受けられます。' });
+    }
+    r.push({ key: '178', label: '所得税の課税最低限', amount: 1780000,
+      status: gross > 1780000 ? 'over' : 'under',
+      text: gross > 1780000
+        ? '所得税がかかり始めます（社会保険料控除があるため、実際に発生するのはさらに上です）。'
+        : '所得税はかかりません（給与所得控除74万円＋基礎控除104万円）。' });
+    return r;
+  }
+
+  function workLoss(o, from, to) {
+    from = from || 400000; to = to || 3000000;
+    var step = 10000, pts = [], x;
+    for (x = from; x <= to; x += step) {
+      var h = household(x, o);
+      pts.push({ x: x, net: h.me.net, house: h.net });
+    }
+    var zones = [], cur = null, small = 0;
+    for (var i = 1; i < pts.length; i++) {
+      var d = pts[i].net - pts[i - 1].net;
+      if (d < -500 && d >= -20000) small += 1;
+      if (d < -20000) {
+        if (!cur) cur = { start: pts[i].x, end: pts[i].x, loss: 0, base: pts[i - 1].net };
+        cur.end = pts[i].x;
+        cur.loss = Math.max(cur.loss, pts[i - 1].net - pts[i].net);
+      } else if (cur) { zones.push(cur); cur = null; }
+    }
+    if (cur) zones.push(cur);
+    zones.forEach(function (z) {
+      z.target = null;
+      for (var y = z.end + step; y <= to; y += step) {
+        if (household(y, o).me.net >= z.base) { z.target = y; break; }
+      }
+    });
+    return { points: pts, zones: zones, smallDips: small, from: from, to: to };
+  }
+
+  root.KabeEngine = { calc: calc, household: household, walls: walls, workLoss: workLoss,
+    kyuyoShotoku: kyuyoShotoku, hyojunMonth: hyojunMonth, juminHikazeiLine: juminHikazeiLine };
+})(window);
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var E = window.KabeEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  var resultEl = $('result'), houseEl = $('household'), chartEl = $('chart');
+
+  function yen(n) { return Math.round(n).toLocaleString('ja-JP'); }
+  function man(n) { return (n / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1, minimumFractionDigits: 1 }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function inputs() {
+    var mode = document.querySelector('input[name=mode]:checked').value;
+    var gross;
+    if (mode === 'hour') {
+      var wage = +$('wage').value || 0, hrs = +$('hours').value || 0, wk = +$('weeks').value || 52;
+      gross = Math.round(wage * hrs * wk);
+    } else {
+      gross = Math.round((+$('income').value || 0) * 10000);
+    }
+    var dep = +$('dependents').value || 0;
+    var dep1922 = Math.min(dep, +$('dep1922').value || 0);
+    var spYes = document.querySelector('input[name=sp]:checked').value === 'yes';
+    var spIncome = spYes ? Math.round((+$('spouseIncome').value || 0) * 10000) : 0;
+    return {
+      gross: gross,
+      age: $('age').value,
+      student: $('student').checked,
+      companySize: +$('company').value,
+      weeklyHours: mode === 'hour' ? (+$('hours').value || 0) : (+$('hours').value || 20),
+      dependents: dep,
+      dep1922: dep1922,
+      spouseIncome: spIncome,
+      age1923: $('student').checked && $('age').value !== '65'
+    };
+  }
+
+  function statusChip(st) {
+    if (st === 'over') return '<span class="rs-badge over">超える</span>';
+    if (st === 'under') return '<span class="rs-badge ok">以内</span>';
+    if (st === 'near') return '<span class="rs-badge near">直前</span>';
+    if (st === 'gone') return '<span class="rs-badge">撤廃</span>';
+    return '<span class="rs-badge">対象外</span>';
+  }
+
+  function renderResult(o) {
+    if (!o.gross) {
+      resultEl.innerHTML = '<p class="mini-note">年収または時給を入れると、手取りと壁が表示されます。</p>';
+      return;
+    }
+    var r = E.calc(o.gross, o);
+    var w = E.walls(o.gross, o);
+    var html = '';
+
+    html += '<div class="rs-top"><span class="rs-big">' + man(r.net) + '</span><span class="rs-unit">万円 / 年</span></div>';
+    html += '<p class="rs-sub">月あたり <b>' + yen(r.monthlyNet) + '円</b><br>手取り率 <b>' + (r.rate * 100).toFixed(1) + '%</b>（年収 ' + man(r.gross) + '万円）</p>';
+
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>年収（税込）</span><b>' + man(r.gross) + '万円</b></div>';
+    html += '<div class="rowline neg"><span>所得税</span><b>' + (r.shotokuzei ? '−' + yen(r.shotokuzei) + '円' : '0円') + '</b></div>';
+    html += '<div class="rowline neg"><span>住民税</span><b>' + (r.jumin.total ? '−' + yen(r.jumin.total) + '円' : '0円') + '</b></div>';
+    html += '<div class="rowline neg"><span>社会保険料</span><b>' + (r.shakaiTotal ? '−' + yen(r.shakaiTotal) + '円' : '0円') + '</b></div>';
+    html += '<div class="rowline total"><span>手取り</span><b>' + yen(r.net) + '円</b></div>';
+    html += '</div>';
+
+    var z = E.workLoss(o);
+    var sig = z.zones.filter(function (v) { return v.loss >= 50000; });
+    var ahead = sig.filter(function (v) { return v.start >= o.gross - 10000; });
+    if (ahead.length) {
+      var big = ahead[0];
+      html += '<div class="dangerbox"><h4>⚠ この先の働き損ゾーン：' + (big.start / 10000) + '万円' + (big.end > big.start ? '〜' + (big.end / 10000) + '万円' : '') + '</h4>';
+      html += '<p>' + (big.end / 10000) + '万円になった瞬間、<b>手取りが' + man(big.loss) + '万円減ります</b>。この損を取り戻すには<b>' + (big.target ? '約' + (big.target / 10000) + '万円' : 'さらに上の年収') + '</b>まで働く必要があります。</p></div>';
+    } else {
+      var passed = sig.filter(function (v) { return v.end < o.gross; }).sort(function (a, b) { return b.loss - a.loss; })[0];
+      html += '<div class="okbox">あなたの年収（' + Math.round(o.gross / 10000) + '万円）では、この先に手取りが大きく減る壁はありません。'
+        + (passed ? '（' + (passed.start / 10000) + '万円の壁はすでに越えています）' : '')
+        + (z.smallDips ? '標準報酬月額の等級の境目で、数千円の逆転が' + z.smallDips + 'か所あります。' : '') + '</div>';
+    }
+
+    if (o.student) {
+      html += '<div class="okbox" style="background:#eef3fa;border-color:#c9d5e8;color:#243a5e">'
+        + '<b>学生（19〜22歳）の扶養と親の税負担</b><br>'
+        + '扶養の年間収入基準は150万円（60歳以上・障害者は180万円）。親の扶養控除（特定扶養63万円）はあなたの給与収入136万円までで、'
+        + 'それを超えると特定親族特別控除（63万円→3万円）に切り替わり、197万円でゼロになります。親の所得税率が20%なら、年間で最大約19万円の負担増です。'
+        + '</div>';
+    }
+    html += '<div style="margin-top:6px">';
+    w.forEach(function (x) {
+      html += '<div class="wall"><div class="k">' + esc(x.label) + '<small>' + (x.status === 'gone' ? '2026年10月 撤廃' : (x.amount ? (x.amount / 10000) + '万円' : '')) + '</small></div>'
+        + '<div class="t">' + statusChip(x.status) + ' ' + esc(x.text) + '</div></div>';
+    });
+    html += '</div>';
+
+    resultEl.innerHTML = html;
+  }
+
+  function renderHousehold(o) {
+    if (!o.spouseIncome) {
+      houseEl.innerHTML = '<p class="mini-note">配偶者なしで計算しています。いる場合は「いる」を選ぶと、世帯の手取りと配偶者控除の影響が出ます。</p>';
+      return;
+    }
+    var h = E.household(o.gross, o);
+    var sp = h.spouse;
+    var me = h.me;
+    var html = '<div class="rs-top"><span class="rs-big" style="font-size:34px">' + man(h.net) + '</span><span class="rs-unit">万円 / 年</span></div>';
+    html += '<p class="rs-sub">世帯の手取り（あなた ' + man(me.net) + '万円 ＋ 配偶者 ' + man(sp.net) + '万円）</p>';
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>あなた</span><b>' + man(me.net) + '万円</b></div>';
+    html += '<div class="rowline"><span>配偶者（' + man(o.spouseIncome) + '万円）</span><b>' + man(sp.net) + '万円</b></div>';
+    html += '<div class="rowline total"><span>世帯</span><b>' + man(h.net) + '万円</b></div>';
+    html += '</div>';
+    var ded = sp.haigusha;
+    html += '<p class="mini-note">配偶者が受けている配偶者（特別）控除：<b>' + (ded ? man(ded) + '万円' : '0円') + '</b>。'
+      + (o.gross > 2070000 ? 'あなたの年収が207万円を超えたため、控除はありません。'
+        : o.gross > 1360000 ? '136万円を超えたため、配偶者特別控除に切り替わっています。'
+          : '136万円以下なので、配偶者控除38万円が使えます。') + '</p>';
+    houseEl.innerHTML = html;
+  }
+
+  function renderChart(o) {
+    var W = 360, H = 218, padL = 40, padR = 10, padT = 12, padB = 24;
+    if (!o.gross) { chartEl.innerHTML = ''; return; }
+    var z = E.workLoss(o);
+    var from = Math.max(600000, o.gross - 500000);
+    var to = Math.min(3000000, Math.max(o.gross + 600000, 2100000));
+    var pts = z.points.filter(function (p) { return p.x >= from && p.x <= to; });
+    if (pts.length < 3) { pts = z.points; }
+    var minX = pts[0].x, maxX = pts[pts.length - 1].x;
+    var minY = Infinity, maxY = 0;
+    pts.forEach(function (p) { minY = Math.min(minY, p.net); maxY = Math.max(maxY, p.net); });
+    minY = Math.max(0, Math.floor((minY - 200000) / 500000) * 500000);
+    maxY = Math.ceil((maxY + 200000) / 500000) * 500000;
+    var sx = function (v) { return padL + (v - minX) / (maxX - minX) * (W - padL - padR); };
+    var sy = function (v) { return H - padB - (v - minY) / (maxY - minY) * (H - padT - padB); };
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + sx(p.x).toFixed(1) + ' ' + sy(p.net).toFixed(1); }).join(' ');
+    var g = '';
+    for (var v = minY; v <= maxY; v += 500000) {
+      var y = sy(v);
+      g += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e9edf4" stroke-width="1"/>';
+      g += '<text x="' + (padL - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#8b94a5">' + Math.round(v / 10000) + '万</text>';
+    }
+    [1000000, 1300000, 1780000, 2500000].forEach(function (w) {
+      if (w <= minX || w >= maxX) return;
+      g += '<line x1="' + sx(w).toFixed(1) + '" y1="' + padT + '" x2="' + sx(w).toFixed(1) + '" y2="' + (H - padB) + '" stroke="#c9d5e8" stroke-width="1" stroke-dasharray="3 3"/>';
+      g += '<text x="' + sx(w).toFixed(1) + '" y="' + (H - padB + 13) + '" text-anchor="middle" font-size="10" fill="#8b94a5">' + (w / 10000) + '万</text>';
+    });
+    z.zones.forEach(function (zz) {
+      var x0 = sx(zz.start - 5000), x1 = sx(zz.end + 5000);
+      g += '<rect x="' + x0.toFixed(1) + '" y="' + padT + '" width="' + Math.max(4, x1 - x0).toFixed(1) + '" height="' + (H - padT - padB) + '" fill="#f2613f" opacity="0.14"/>';
+    });
+    g += '<path d="' + d + '" fill="none" stroke="#123a6b" stroke-width="2" stroke-linejoin="round"/>';
+    if (o.gross >= minX && o.gross <= maxX) {
+      var cx = sx(o.gross), cy = sy(E.household(o.gross, o).me.net);
+      g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.6" fill="#fff" stroke="#123a6b" stroke-width="2"/>';
+      var tx = Math.min(W - padR - 26, Math.max(padL + 26, cx));
+      g += '<text x="' + tx.toFixed(1) + '" y="' + (cy - 9).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#123a6b" stroke="#ffffff" stroke-width="3" paint-order="stroke">あなた ' + Math.round(o.gross / 10000) + '万円</text>';
+    }
+    g += '<text x="' + (W - padR) + '" y="' + (H - 2) + '" text-anchor="end" font-size="9" fill="#9aa3b3">年収</text>';
+    chartEl.innerHTML = g;
+  }
+
+  function update() {
+    var o = inputs();
+    renderResult(o);
+    renderHousehold(o);
+    renderChart(o);
+  }
+
+  /* 入力モード切替 */
+  document.querySelectorAll('input[name=mode]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var hour = document.querySelector('input[name=mode]:checked').value === 'hour';
+      $('yearWrap').hidden = hour;
+      $('hourWrap').hidden = !hour;
+      update();
+    });
+  });
+  document.querySelectorAll('input[name=sp]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      $('spWrap').hidden = document.querySelector('input[name=sp]:checked').value !== 'yes';
+      update();
+    });
+  });
+  ['income', 'wage', 'hours', 'weeks', 'company', 'age', 'student', 'dependents', 'dep1922', 'spouseIncome'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  /* 初期化：URLパラメータ対応 */
+  var q = new URLSearchParams(location.search);
+  if (q.get('income')) { $('income').value = q.get('income'); }
+  if (q.get('sp')) { $('spouseIncome').value = q.get('sp'); }
+  if (q.get('company')) { $('company').value = q.get('company'); }
+  if (q.get('age')) { $('age').value = q.get('age'); }
+  if (q.get('students') === '1') { $('student').checked = true; }
+  update();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ja"
+        data-report-target="#result"
+        data-report-title="年収の壁 2026 手取りシミュレーター"
+        data-cta-href="https://jwrkh0943-ctrl.github.io/jp-calc/mercari-profit-calculator.html"
+        data-cta-label="メルカリ利益も計算する"
+        data-cta-note="無料・登録不要"></script>
+</body>
+</html>

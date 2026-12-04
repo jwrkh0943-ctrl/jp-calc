@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新NISA 積立・複利シミュレーター 2026｜1,800万円の非課税枠でいくら増える？</title>
+<meta name="description" content="毎月の積立額・想定利回り・運用期間から、新NISA（2024年開始・恒久化）の1,800万円の非課税枠で資産がいくらになるかを計算。つみたて投資枠120万円・成長投資枠240万円・年間360万円の上限、夫婦2人分（最大3,600万円）、売却した枠の翌年復活（簿価ベース）、課税口座20.315%との節税額、4%ルールの取り崩しまで。登録不要。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/jp-calc/shin-nisa-simulator.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="手取り計算ラボ">
+<meta property="og:title" content="新NISA 積立・複利シミュレーター 2026｜1,800万円の非課税枠でいくら増える？">
+<meta property="og:description" content="月5万円・年5%・30年なら元本1,800万円が約4,000万円に。新NISAの年間360万円・生涯1,800万円の枠、夫婦2人分、課税口座20.315%との差、4%ルールの取り崩しまで計算します。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/jp-calc/shin-nisa-simulator.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "新NISA 積立・複利シミュレーター 2026",
+      "url": "https://jwrkh0943-ctrl.github.io/jp-calc/shin-nisa-simulator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "ウェブブラウザ",
+      "inLanguage": "ja-JP",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+      "description": "毎月の積立額・想定利回り・運用期間から、新NISAの年間投資枠（つみたて120万円・成長240万円・合計360万円）と非課税保有限度額1,800万円（うち成長投資枠1,200万円）の範囲で、運用結果と課税口座（20.315%）との節税額を計算します。夫婦2人分、売却した枠の翌年復活、4%ルールの取り崩しにも対応。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "手取り計算ラボ", "item": "https://jwrkh0943-ctrl.github.io/jp-calc/"},
+        {"@type": "ListItem", "position": 2, "name": "新NISA 積立・複利シミュレーター", "item": "https://jwrkh0943-ctrl.github.io/jp-calc/shin-nisa-simulator.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "新NISAの年間投資枠と生涯の非課税枠はいくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "年間は「つみたて投資枠」120万円と「成長投資枠」240万円、合計で最大360万円です。生涯を通じた非課税保有限度額（総枠）は1,800万円で、うち成長投資枠は1,200万円までです。つみたて投資枠だけで1,800万円を使い切ることもできます。"}},
+        {"@type": "Question", "name": "夫婦2人なら3,600万円まで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。NISA口座は1人1口座なので、夫婦それぞれが開設すれば、非課税保有限度額は1人1,800万円ずつ、合計3,600万円になります（成長投資枠は1人1,200万円ずつで合計2,400万円）。年間投資枠も1人360万円ずつ、合計720万円です。"}},
+        {"@type": "Question", "name": "NISAで売却すると、枠は戻りますか？", "acceptedAnswer": {"@type": "Answer", "text": "翌年以降に戻ります。売却した商品の簿価（取得金額）の分だけ非課税保有限度額が復活しますが、売却した年には復活せず、翌年以降に年間投資枠の範囲で再利用できます。値上がりした分ではなく、買ったときの金額（簿価）で計算します。"}},
+        {"@type": "Question", "name": "課税口座と比べてどれくらい得ですか？", "acceptedAnswer": {"@type": "Answer", "text": "運用益にかかる税金は、所得税15%＋復興特別所得税0.315%＋住民税5%の合計20.315%です。NISAならこの税金がかからないため、利益100万円なら約20万3,150円がそのまま手元に残ります。このページのシミュレーターは、同じ積立を課税口座だけで続けた場合との税引後の差を「節税額」として表示します。"}},
+        {"@type": "Question", "name": "4%ルールで取り崩すといくら受け取れますか？", "acceptedAnswer": {"@type": "Answer", "text": "4%ルールは、引退時の資産の4%を毎年取り崩すという米国の研究に基づく目安です。たとえば引退時の手取り資産が4,000万円なら年160万円です。NISAの取り崩しは非課税ですが、課税口座から出すときは売却益に20.315%がかかります。相場や物価、為替で結果は変わるため、保証された金額ではありません。"}},
+        {"@type": "Question", "name": "成長投資枠とつみたて投資枠は何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "つみたて投資枠は、金融庁に届け出られた「長期の積立・分散投資に適した一定の投資信託」だけを買えます（年120万円）。成長投資枠は上場株式・投資信託など幅広く買え（年240万円、生涯1,200万円）、個別株の一括投資にも使えます。整理・監理銘柄、信託期間20年未満の投資信託、毎月分配型、デリバティブを多用する一定の投資信託などは対象外です。"}},
+        {"@type": "Question", "name": "2027年から新NISAは変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "つみたて投資枠の年齢要件が撤廃され、2027年1月から0〜17歳もNISA口座を開設できます。未成年者はつみたて投資枠のみ（成長投資枠は不可）、年間60万円・非課税保有限度額600万円で、18歳になると成人の枠へ自動的に移行します。金融機関の変更はできません。12歳以降は、子の同意など一定の要件のもとで払出しが可能になります。あわせて、つみたて投資枠の対象指数の追加も進められます。"}},
+        {"@type": "Question", "name": "NISAで気をつけることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "NISA口座で生じた売却損はないものとみなされ、課税口座の利益や配当との損益通算・繰越控除ができません。口座は1人1つで、金融機関の変更は年単位です。非課税保有限度額は買付金額（簿価）で管理され、2026年からは複数金融機関の保有額が国税庁で名寄せされ、買付可能額が金融機関に通知されます。年末に近い積立は、その年の買付として約定するか金融機関のスケジュールを確認してください。"}},
+        {"@type": "Question", "name": "このシミュレーターの前提を教えてください", "acceptedAnswer": {"@type": "Answer", "text": "毎月末に積み立て、年率リターンは幾何平均（月利＝(1＋年率)^(1/12)−1）で複利運用する前提です。NISAの運用益は非課税、課税口座は売却時に利益へ20.315%を課税、NISA口座の損失は考慮しません。枠は簿価で管理し、年間枠・生涯枠を超えた分は課税口座（または現金）に回します。手数料・税金以外のコスト、インフレ、為替は考慮していません。将来の運用成果を保証するものではありません。"}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15181f;--sub:#5a6270;--line:#e4e7ec;
+  --brand:#123a6b;--brand-soft:#eaf0f9;--accent:#f2613f;--accent-soft:#fdeee9;
+  --good:#0e7c66;--good-soft:#e6f4ef;--warn:#b4400f;--warn-soft:#fde9e3;
+  --amber:#a86a00;--amber-soft:#fdf3e0;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.site-inner{max-width:1000px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+nav.top{margin-left:auto;display:flex;gap:16px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+nav.top a.opt{display:inline}
+@media(max-width:980px){nav.top a.opt{display:none}}
+nav.top a{color:var(--sub)}
+nav.top a[aria-current="page"]{color:var(--brand);font-weight:700}
+@media(max-width:760px){nav.top{gap:10px;font-size:12px}.brand span.long{display:none}.site-inner{padding:9px 14px}}
+main{padding:26px 0 10px}
+.crumb{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);
+  font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:12px;white-space:nowrap;max-width:100%}
+@media(max-width:560px){.pill{white-space:normal;align-items:flex-start;line-height:1.45;border-radius:12px}}
+h1{font-size:clamp(24px,4.6vw,34px);line-height:1.35;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--sub);font-size:15.5px;margin:0 0 20px;max-width:46em}
+.alertbar{display:flex;gap:11px;align-items:flex-start;background:#f4f8ff;border:1px solid #cfe0f7;
+  border-left:4px solid var(--brand);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#1c3d66;margin:0 0 24px}
+.alertbar b{color:#0e2f57}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:0 0 26px}
+.card-head{padding:16px 22px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfe,#f6f8fc)}
+.card-head .step{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0}
+.card-head h2{font-size:19px;margin:2px 0 4px;line-height:1.45}
+.card-head p{margin:0;font-size:13.5px;color:var(--sub)}
+.card-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.card-body > *{min-width:0}
+@media(max-width:900px){.card-body{grid-template-columns:1fr}}
+.card-foot{padding:14px 22px 20px;border-top:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card-foot table.gain{min-width:520px}
+.inputs{padding:20px 22px}
+.result-col{background:linear-gradient(180deg,#f8fafd,#eef3fa);border-left:1px solid var(--line);padding:20px 22px}
+@media(max-width:900px){.result-col{border-left:0;border-top:1px solid var(--line)}}
+.field{margin-bottom:15px}
+.field > label,.label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.hint{font-size:11.5px;color:var(--sub);margin:-1px 0 6px;line-height:1.55}
+input[type=number],select{width:100%;font-size:15px;padding:9px 11px;border:1.5px solid #cfd6e2;
+  border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(18,58,107,.12)}
+.checkline{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--sub);margin:6px 0 0}
+.checkline input{width:17px;height:17px;accent-color:var(--brand);margin-top:3px;flex:0 0 auto}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radio{position:relative;display:inline-block}
+.radio input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.radio input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.radio span{display:inline-block;font-size:13px;padding:7px 12px;border:1.5px solid #d5dbe5;border-radius:999px;background:#fff;cursor:pointer;color:var(--sub)}
+.radio input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.unit{position:relative}
+.unit input{padding-right:38px}
+.unit em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--sub)}
+.rs-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rs-big{font-size:clamp(30px,6.6vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.rs-unit{font-size:15px;font-weight:700;color:var(--sub)}
+.rs-sub{font-size:13px;color:var(--sub);margin:2px 0 12px}
+.rows{border-top:1px solid #dbe2ee;padding-top:8px;margin:0 0 14px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;color:var(--sub)}
+.rowline b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.rowline.total{border-top:1px dashed #cfd8e8;margin-top:5px;padding-top:8px;font-size:13.5px}
+.rowline.total b{font-size:16px;color:var(--brand)}
+.gainbox{background:linear-gradient(180deg,#eaf6f1,#e0f1ea);border:1px solid #bfe3d6;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.gainbox h4{margin:0 0 4px;font-size:13px;color:#0b5e4d}
+.gainbox p{margin:0;font-size:12.5px;color:#0b5e4d;line-height:1.65}
+.gainbox b{font-variant-numeric:tabular-nums}
+.warnbox{background:#fff5f1;border:1px solid #f5cdbb;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.warnbox h4{margin:0 0 4px;font-size:13.5px;color:#8d2b0e}
+.warnbox p{margin:0;font-size:12.5px;color:#7a3418;line-height:1.6}
+.warnbox b{font-variant-numeric:tabular-nums}
+.okbox{background:var(--good-soft);border:1px solid #bfe3d6;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#0b5e4d;margin:0 0 12px}
+.mini-note{font-size:11.5px;color:var(--sub);margin:0;line-height:1.6}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+@media(max-width:420px){.statgrid{grid-template-columns:1fr}}
+.stat{background:#fff;border:1px solid #dbe2ee;border-radius:11px;padding:9px 11px}
+.stat .k{display:block;font-size:11px;color:var(--sub);line-height:1.4}
+.stat .v{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.stat .v.pos{color:var(--good)}
+.stat .v.neg{color:var(--warn)}
+.quickrow{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.qbtn{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1.5px solid #cfd6e2;
+  background:#fff;color:var(--brand);cursor:pointer;font-family:inherit}
+.qbtn:hover{border-color:var(--brand);background:var(--brand-soft)}
+.chartcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 14px;margin:0 0 26px}
+.chartcard h2{font-size:17px;margin:0 0 2px}
+.chartcard p.sub{font-size:12.5px;color:var(--sub);margin:0 0 10px}
+svg.chart{display:block;width:100%;max-width:620px;margin:0 auto;height:auto;overflow:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:6px 0 0;justify-content:center}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.tablewrap{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px}
+table.gain{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+table.gain caption{text-align:left;font-size:12px;color:var(--sub);padding:11px 14px 0}
+table.gain th,table.gain td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.gain th:first-child,table.gain td:first-child{text-align:left;font-weight:700;position:sticky;left:0;background:#fff;z-index:1}
+table.gain thead th{background:#f3f6fb;font-size:12px;color:var(--sub);font-weight:700;border-bottom:1px solid #dbe2ee}
+table.gain thead th:first-child{background:#f3f6fb}
+table.gain tr:last-child td{border-bottom:0}
+table.gain td.hi{color:var(--brand);font-weight:800}
+table.gain td small{color:var(--sub);font-weight:400;font-size:11.5px}
+.scroll-y{max-height:420px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.bar{margin:0 0 10px}
+.bar-l{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--sub);margin-bottom:4px}
+.bar-l b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+.track{height:7px;background:#e6ebf3;border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#2a6bb5,#123a6b);border-radius:999px}
+.track.g i{background:linear-gradient(90deg,#f2916f,#f2613f)}
+section.block{margin:44px 0}
+section.block h2{font-size:20px;margin:0 0 10px}
+section.block h3{font-size:16px;margin:26px 0 8px}
+section.block p{font-size:14.5px;color:#39435a}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--sub);font-weight:700}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;font-size:13.5px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.7}
+.note b{color:var(--ink)}
+ul.plain{padding-left:20px;font-size:14px;color:#39435a}
+ul.plain li{margin:5px 0}
+.formula{font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.85}
+.timeline{list-style:none;padding:0;margin:0;font-size:14px}
+.timeline li{position:relative;padding:0 0 14px 22px;border-left:2px solid #dbe2ee;margin-left:5px}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.timeline b{display:block;font-size:13px;color:var(--brand)}
+.timeline span{font-size:13.5px;color:var(--sub)}
+footer.site{margin-top:44px;background:#fff;border-top:1px solid var(--line);padding:26px 0 40px}
+@media(max-width:820px){body{padding-bottom:62px}}
+footer.site .wrap{font-size:13px;color:var(--sub)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">¥</span><span class="long">手取り計算ラボ</span></a>
+    <nav class="top" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a class="opt" href="mercari-profit-calculator.html">メルカリ利益</a>
+      <a class="opt" href="freelance-tax-invoice-calculator.html">報酬・消費税</a>
+      <a class="opt" href="souzoku-touki-checker.html">相続登記</a>
+      <a href="nenshu-no-kabe-calculator.html">年収の壁</a>
+      <a href="furusato-nozei-calculator.html">ふるさと納税</a>
+      <a href="shin-nisa-simulator.html" aria-current="page">新NISA</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">ホーム</a> ／ 新NISA 積立・複利シミュレーター</p>
+
+  <span class="pill">2026年12月版 ／ 金融庁の新NISA（2024年開始・恒久化）に対応</span>
+  <h1>新NISAの1,800万円は、<span style="white-space:nowrap">いくらに育つ？</span></h1>
+  <p class="lede">
+    毎月の積立額と利回りから、<b>10年後・20年後・30年後</b>の評価額を計算します。
+    年間360万円（つみたて120万円＋成長240万円）・生涯1,800万円の非課税枠を超えた分は課税口座に回し、
+    <b>20.315%の税金がかかった場合との差</b>＝節税額まで表示。夫婦2人分（最大3,600万円）と4%ルールの取り崩しにも対応しています。
+  </p>
+
+  <div class="alertbar">
+    <span aria-hidden="true" style="font-size:18px;line-height:1.4">💡</span>
+    <div><b>枠は「買った金額（簿価）」で管理されます。</b>値上がりして保有額が増えても枠は減らず、売却した分は<b>翌年以降</b>に復活します（売った年には戻りません）。年間枠の未使用分は翌年に繰り越せません。</div>
+  </div>
+
+  <section class="card" id="sim" aria-labelledby="simTitle">
+    <div class="card-head">
+      <p class="step">STEP 1 ／ 積立プラン</p>
+      <h2 id="simTitle">毎月いくら積み立てると、いくらになる？</h2>
+      <p>入力すると右（スマホは下）の結果がその場で変わります。入力内容は送信されません。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="two">
+          <div class="field">
+            <label for="monthly">毎月の積立額</label>
+            <p class="hint">つみたて投資枠を使うイメージ。1人あたりの金額です。</p>
+            <div class="unit"><input type="number" id="monthly" min="0" max="300" step="0.5" value="5" inputmode="decimal"><em>万円</em></div>
+          </div>
+          <div class="field">
+            <label for="bonus">年1回の追加投資</label>
+            <p class="hint">ボーナス月（12月）に上乗せする額。0でも構いません。</p>
+            <div class="unit"><input type="number" id="bonus" min="0" max="3000" step="10" value="0" inputmode="decimal"><em>万円</em></div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="rate">想定年率リターン</label>
+            <p class="hint">全世界株式の長期実績は年5〜7%前後が目安。高くすると結果も良く見えます。</p>
+            <div class="unit"><input type="number" id="rate" min="-10" max="20" step="0.1" value="5" inputmode="decimal"><em>%</em></div>
+          </div>
+          <div class="field">
+            <label for="years">運用期間</label>
+            <p class="hint">積立を続ける年数。非課税保有期間は無期限です。</p>
+            <div class="unit"><input type="number" id="years" min="1" max="60" step="1" value="30" inputmode="numeric"><em>年</em></div>
+          </div>
+        </div>
+        <div class="quickrow">
+          <button type="button" class="qbtn" data-rate="3">年3%（保守的）</button>
+          <button type="button" class="qbtn" data-rate="5">年5%（標準）</button>
+          <button type="button" class="qbtn" data-rate="7">年7%（楽観的）</button>
+          <button type="button" class="qbtn" data-years="20">20年</button>
+          <button type="button" class="qbtn" data-years="30">30年</button>
+          <button type="button" class="qbtn" data-years="40">40年</button>
+        </div>
+
+        <div class="field">
+          <span class="label">だれの分を計算する</span>
+          <div class="radios" role="radiogroup" aria-label="だれの分を計算する">
+            <label class="radio"><input type="radio" name="persons" value="1" checked><span>本人のみ（枠1,800万円）</span></label>
+            <label class="radio"><input type="radio" name="persons" value="2"><span>夫婦2人分（枠3,600万円）</span></label>
+          </div>
+          <p class="hint" id="personsHint">夫婦2人分では、積立額・年間枠・生涯枠を2倍で計算します（1人あたりは入力した金額のまま）。</p>
+        </div>
+
+        <div class="field">
+          <label for="alloc">枠の使い方</label>
+          <p class="hint">つみたて投資枠（年120万円・一定の投資信託）と成長投資枠（年240万円・上場株など）の配分。</p>
+          <select id="alloc">
+            <option value="tsumitate-first" selected>つみたて枠を先に使う（120万円→残りは成長枠）</option>
+            <option value="growth-first">成長投資枠を先に使う（240万円→残りはつみたて枠）</option>
+            <option value="tsumitate-only">つみたて投資枠だけ（年120万円まで）</option>
+          </select>
+        </div>
+
+        <label class="checkline" style="margin:-4px 0 4px"><input type="checkbox" id="overflow" checked> 年間枠・生涯枠を超えた分も、課税口座で運用を続ける</label>
+        <p class="hint" style="margin-top:4px">オフにすると、枠を超えた分は投資せず現金として残します。</p>
+      </div>
+
+      <div class="result-col" id="result" data-report aria-live="polite">
+        <p class="mini-note">読み込み中…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chartcard" aria-labelledby="chartTitle">
+    <h2 id="chartTitle">評価額の推移 — NISAと課税口座の差</h2>
+    <p class="sub">同じ積立を「全額課税口座」で続けた場合（税引後）との差が、そのまま非課税の効果です。</p>
+    <svg class="chart" id="chart" viewBox="0 0 360 230" role="img" aria-label="新NISAと課税口座の評価額推移グラフ"></svg>
+    <div class="legend">
+      <span><i style="background:#123a6b"></i>NISA＋課税口座（このプラン）</span>
+      <span><i style="background:#f2613f"></i>全額課税口座だった場合（税引後）</span>
+      <span><i style="background:#9aa3b3;height:2px"></i>元本</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 id="yearTitle">年次推移（1年ごと）</h2>
+    <p class="mini-note" style="margin-bottom:10px">評価額はその年末時点。非課税節税は「NISAの含み益×20.315%」で、その時点で売却した場合に節約できる税額です。</p>
+    <div class="tablewrap">
+      <div class="scroll-y">
+        <table class="gain" id="yearTable">
+          <thead>
+            <tr><th>年</th><th>元本累計</th><th>NISA評価額</th><th>課税口座</th><th>合計</th><th>非課税の節税（累計）</th></tr>
+          </thead>
+          <tbody><tr><td colspan="6">計算中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="drawTitle">
+    <div class="card-head">
+      <p class="step">STEP 2 ／ 取り崩し</p>
+      <h2 id="drawTitle">貯めたあと、毎年いくら使える？（4%ルール）</h2>
+      <p>STEP 1 の資産を、引退後に毎年一定額ずつ売却するシミュレーションです。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="two">
+          <div class="field">
+            <label for="drawRate">毎年の取り崩し率</label>
+            <p class="hint">4%ルールは米国の研究に基づく目安。3〜4%が保守的とされます。</p>
+            <div class="unit"><input type="number" id="drawRate" min="0" max="15" step="0.5" value="4" inputmode="decimal"><em>%</em></div>
+          </div>
+          <div class="field">
+            <label for="drawYears">取り崩す年数</label>
+            <p class="hint">何年かけて使うか。65歳から95歳なら30年。</p>
+            <div class="unit"><input type="number" id="drawYears" min="1" max="60" step="1" value="30" inputmode="numeric"><em>年</em></div>
+          </div>
+        </div>
+        <p class="hint">取り崩しはNISAから先に売却し、なくなったら課税口座（売却益に20.315%）から出します。取り崩し額は引退時点の手取り資産×率で固定し、物価調整はしていません。運用はSTEP 1と同じ年率で続く前提です。</p>
+      </div>
+      <div class="result-col" id="drawResult" aria-live="polite">
+        <p class="mini-note">STEP 1 の入力が終わると計算できます。</p>
+      </div>
+    </div>
+    <div class="card-foot">
+      <table class="gain" id="drawTable">
+        <caption>取り崩しの途中経過（5年ごと）</caption>
+        <thead><tr><th>年</th><th>取り崩し額</th><th>手取り（税引後）</th><th>残高</th></tr></thead>
+        <tbody><tr><td colspan="4">計算中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="frameTitle">
+    <div class="card-head">
+      <p class="step">STEP 3 ／ 枠の再利用</p>
+      <h2 id="frameTitle">売却したら、枠はどう戻る？</h2>
+      <p>非課税保有限度額は簿価（買った金額）で管理されます。売却分は翌年以降に復活します。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="field">
+          <label for="book">いまの非課税保有額（簿価）</label>
+          <p class="hint">証券会社の「NISA口座の簿価」または買付済みの合計額。</p>
+          <div class="unit"><input type="number" id="book" min="0" max="1800" step="10" value="500" inputmode="decimal"><em>万円</em></div>
+        </div>
+        <div class="field">
+          <label for="growthBook">うち成長投資枠（簿価）</label>
+          <p class="hint">成長投資枠の上限は1,200万円まで。</p>
+          <div class="unit"><input type="number" id="growthBook" min="0" max="1200" step="10" value="200" inputmode="decimal"><em>万円</em></div>
+        </div>
+        <div class="field">
+          <label for="sell">今年売却する金額（簿価）</label>
+          <p class="hint">値上がり後の売却額ではなく、買ったときの金額で考えます。</p>
+          <div class="unit"><input type="number" id="sell" min="0" max="1800" step="10" value="100" inputmode="decimal"><em>万円</em></div>
+        </div>
+        <div class="field">
+          <span class="label">どの枠から売却する</span>
+          <div class="radios" role="radiogroup" aria-label="どの枠から売却する">
+            <label class="radio"><input type="radio" name="from" value="growth" checked><span>成長投資枠から</span></label>
+            <label class="radio"><input type="radio" name="from" value="tsumitate"><span>つみたて投資枠から</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="result-col" id="frameResult" aria-live="polite">
+        <p class="mini-note">読み込み中…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>新NISAの枠（2026年12月時点）</h2>
+    <div class="tablewrap">
+      <table class="gain">
+        <thead><tr><th>項目</th><th>つみたて投資枠</th><th>成長投資枠</th><th>合計</th></tr></thead>
+        <tbody>
+          <tr><td>年間投資枠</td><td>120万円</td><td>240万円</td><td class="hi">360万円</td></tr>
+          <tr><td>非課税保有限度額</td><td colspan="2">1,800万円（うち成長投資枠は1,200万円）</td><td class="hi">1,800万円</td></tr>
+          <tr><td>買える商品</td><td>長期の積立・分散投資に適した一定の投資信託</td><td>上場株式・投資信託など（一部除外あり）</td><td>—</td></tr>
+          <tr><td>非課税期間</td><td colspan="3">無期限（制度は恒久化）</td></tr>
+          <tr><td>対象</td><td colspan="3">18歳以上（2027年1月からつみたて投資枠は0〜17歳も可）</td></tr>
+          <tr><td>夫婦2人の年間枠</td><td>240万円</td><td>480万円</td><td class="hi">720万円</td></tr>
+          <tr><td>夫婦2人の非課税保有限度額</td><td colspan="2">3,600万円（うち成長投資枠は2,400万円）</td><td class="hi">3,600万円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mini-note">出典: 金融庁「NISAを知る」、日本証券業協会「2024年以降のNISAに関するQ&A」（2026年9月）、国税庁「No.1535 NISA制度」。金額は買付代金ベースで、手数料は含みません。</p>
+  </section>
+
+  <section class="block">
+    <h2>課税口座との差は、利益の20.315%</h2>
+    <p>
+      課税口座で運用すると、売却益や配当に<b>所得税15%＋復興特別所得税0.315%＋住民税5%＝20.315%</b>がかかります。
+      NISAの利益はこれがゼロになるので、利益100万円なら<b>約20万3,150円</b>がそのまま残ります。
+    </p>
+    <p class="formula">
+      節税額 ＝ NISAの運用益 × 20.315%<br>
+      <span style="font-size:12.5px;color:var(--sub)">例）元本1,800万円が4,000万円に増えた場合：利益2,200万円 × 20.315% ＝ 約447万円</span>
+    </p>
+    <p>
+      複利で運用するほど利益が大きくなるため、非課税の価値は年数とともに増えます。上のシミュレーターでは、同じ積立を全額課税口座で続けた場合の税引後資産と並べて表示しています。
+    </p>
+    <p class="mini-note">NISA口座の売却損は「ないもの」とみなされ、課税口座の利益・配当との損益通算や繰越控除はできません。損が出そうな商品はNISA以外で持つほうが有利な場合があります。</p>
+  </section>
+
+  <section class="block">
+    <h2>売却と枠の復活 — 簿価ベースのルール</h2>
+    <p>
+      非課税保有限度額（1,800万円）は、保有商品の<b>買付代金（簿価）</b>の合計で管理されます。値上がりして時価が増えても、枠は減りません。
+      売却すると、売った商品の簿価の分だけ枠が空きますが、<b>復活するのは翌年以降</b>です。
+    </p>
+    <ul class="plain">
+      <li>1,800万円を使い切った年に600万円分（簿価）を売却 → その年は新たに買えない。翌年、600万円分の枠が戻る。</li>
+      <li>戻った枠は、年間投資枠（つみたて120万円・成長240万円）の範囲でしか使えない。一度に600万円は買えない。</li>
+      <li>成長投資枠は生涯1,200万円が上限。売却して簿価が減れば、その分だけ成長投資枠も戻る。</li>
+      <li>2026年からは、複数の金融機関の非課税保有額が国税庁で名寄せされ、その年に買える枠が金融機関へ通知される。</li>
+    </ul>
+    <p class="mini-note">上の「STEP 3 枠の再利用」で、いまの簿価と売却額から、今年と来年以降に使える枠を確認できます。</p>
+  </section>
+
+  <section class="block">
+    <h2>2027年1月からの変更</h2>
+    <ul class="timeline">
+      <li><b>つみたて投資枠の年齢要件を撤廃</b><span>0〜17歳もNISA口座を開設できるようになります。未成年者はつみたて投資枠のみで、年間60万円・非課税保有限度額600万円。18歳になると成人の枠へ自動的に移行します。</span></li>
+      <li><b>12歳以降は払出しが可能に</b><span>資金の使途が子のためのものであり、子が同意したことを示す書面とともに、親権者等が金融機関へ申出書を提出する要件のもとで払い出せます。</span></li>
+      <li><b>金融機関の変更は不可</b><span>未成年者のNISA口座は金融機関を変更できません。成人は年単位で変更できます。</span></li>
+      <li><b>つみたて投資枠の対象商品を拡充</b><span>令和8年度税制改正大綱で、対象指数の追加や、一定の広がりのある地域を対象とした株式指数に連動する投資信託の追加が示されています。</span></li>
+    </ul>
+    <p class="mini-note">出典: 金融庁「NISAを知る」（2027年1月からの年齢要件撤廃）、金融庁「令和8（2026）年度税制改正について」（2025年12月）。</p>
+  </section>
+
+  <section class="block">
+    <h2>早見表 — 毎月の積立額と運用期間（年5%・本人のみ）</h2>
+    <div class="tablewrap">
+      <table class="gain" id="quickTable">
+        <thead><tr><th>毎月の積立</th><th>20年後</th><th>30年後</th><th>40年後</th></tr></thead>
+        <tbody><tr><td colspan="4">計算中…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="mini-note">評価額はNISA＋課税口座の合計（税引前）。元本は年間枠・生涯枠の制約を受けませんが、評価額は1,800万円の生涯枠を超えた分が課税口座になっている場合を含みます。実際の運用成果は変動し、元本を割り込むこともあります。</p>
+  </section>
+
+  <section class="block">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>新NISAの年間投資枠と生涯の非課税枠はいくらですか？</summary>
+      <p>年間は「つみたて投資枠」120万円と「成長投資枠」240万円、合計で最大360万円です。生涯を通じた非課税保有限度額（総枠）は1,800万円で、うち成長投資枠は1,200万円までです。つみたて投資枠だけで1,800万円を使い切ることもできます。</p>
+    </details>
+    <details>
+      <summary>夫婦2人なら3,600万円まで使えますか？</summary>
+      <p>使えます。NISA口座は1人1口座なので、夫婦それぞれが開設すれば、非課税保有限度額は1人1,800万円ずつ、合計3,600万円になります（成長投資枠は1人1,200万円ずつで合計2,400万円）。年間投資枠も1人360万円ずつ、合計720万円です。</p>
+    </details>
+    <details>
+      <summary>NISAで売却すると、枠は戻りますか？</summary>
+      <p>翌年以降に戻ります。売却した商品の簿価（取得金額）の分だけ非課税保有限度額が復活しますが、売却した年には復活せず、翌年以降に年間投資枠の範囲で再利用できます。値上がりした分ではなく、買ったときの金額（簿価）で計算します。</p>
+    </details>
+    <details>
+      <summary>課税口座と比べてどれくらい得ですか？</summary>
+      <p>運用益にかかる税金は、所得税15%＋復興特別所得税0.315%＋住民税5%の合計20.315%です。NISAならこの税金がかからないため、利益100万円なら約20万3,150円がそのまま手元に残ります。このページのシミュレーターは、同じ積立を課税口座だけで続けた場合との税引後の差を「節税額」として表示します。</p>
+    </details>
+    <details>
+      <summary>4%ルールで取り崩すといくら受け取れますか？</summary>
+      <p>4%ルールは、引退時の資産の4%を毎年取り崩すという米国の研究に基づく目安です。たとえば引退時の手取り資産が4,000万円なら年160万円です。NISAの取り崩しは非課税ですが、課税口座から出すときは売却益に20.315%がかかります。相場や物価、為替で結果は変わるため、保証された金額ではありません。</p>
+    </details>
+    <details>
+      <summary>成長投資枠とつみたて投資枠は何が違いますか？</summary>
+      <p>つみたて投資枠は、金融庁に届け出られた「長期の積立・分散投資に適した一定の投資信託」だけを買えます（年120万円）。成長投資枠は上場株式・投資信託など幅広く買え（年240万円、生涯1,200万円）、個別株の一括投資にも使えます。整理・監理銘柄、信託期間20年未満の投資信託、毎月分配型、デリバティブを多用する一定の投資信託などは対象外です。</p>
+    </details>
+    <details>
+      <summary>2027年から新NISAは変わりますか？</summary>
+      <p>つみたて投資枠の年齢要件が撤廃され、2027年1月から0〜17歳もNISA口座を開設できます。未成年者はつみたて投資枠のみ（成長投資枠は不可）、年間60万円・非課税保有限度額600万円で、18歳になると成人の枠へ自動的に移行します。金融機関の変更はできません。12歳以降は、子の同意など一定の要件のもとで払出しが可能になります。あわせて、つみたて投資枠の対象指数の追加も進められます。</p>
+    </details>
+    <details>
+      <summary>NISAで気をつけることはありますか？</summary>
+      <p>NISA口座で生じた売却損はないものとみなされ、課税口座の利益や配当との損益通算・繰越控除ができません。口座は1人1つで、金融機関の変更は年単位です。非課税保有限度額は買付金額（簿価）で管理され、2026年からは複数金融機関の保有額が国税庁で名寄せされ、買付可能額が金融機関に通知されます。年末に近い積立は、その年の買付として約定するか金融機関のスケジュールを確認してください。</p>
+    </details>
+    <details>
+      <summary>このシミュレーターの前提を教えてください</summary>
+      <p>毎月末に積み立て、年率リターンは幾何平均（月利＝(1＋年率)^(1/12)−1）で複利運用する前提です。NISAの運用益は非課税、課税口座は売却時に利益へ20.315%を課税、NISA口座の損失は考慮しません。枠は簿価で管理し、年間枠・生涯枠を超えた分は課税口座（または現金）に回します。手数料・税金以外のコスト、インフレ、為替は考慮していません。将来の運用成果を保証するものではありません。</p>
+    </details>
+  </section>
+
+  <p class="note">
+    本ページは、金融庁「NISAを知る」・「令和8（2026）年度税制改正について」（2025年12月）、日本証券業協会「2024年以降のNISAに関するQ&A」（2026年9月）、国税庁「No.1535 NISA制度」などの公開情報（2026年12月時点）をもとにした<b>参考用シミュレーター</b>です。
+    制度の金額・要件は将来変更されることがあります。運用商品の選定、税務・社会保険上の判断は、証券会社・税理士・FPなどの専門家にご確認ください。将来の運用成果を保証するものではありません。
+  </p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="furusato-nozei-calculator.html">ふるさと納税 2026 控除上限額シミュレーター</a>
+      <a href="nenshu-no-kabe-calculator.html">年収の壁 2026 手取りシミュレーター</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益・手数料 計算機</a>
+      <a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機</a>
+      <a href="souzoku-touki-checker.html">相続登記 期限・登録免許税チェッカー</a>
+      <a href="invoice-3wari-tokurei.html">インボイス 2割→3割特例・簡易・本則比較</a>
+      <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">ほかの無料ツール（Tools Lab）</a>
+    </nav>
+    <p>© 2026 手取り計算ラボ ／ 制度・税率は2026年12月時点の公開情報にもとづきます。投資助言ではありません。</p>
+  </div>
+</footer>
+
+<script>
+/* NISA-CORE-START */
+/* ====== 新NISA 積立・複利シミュレーター 計算エンジン ======
+ * 制度: 金融庁「NISAを知る」/ 日本証券業協会「2024年以降のNISAに関するQ&A」(2026年9月) / 国税庁 No.1535
+ * 年間: つみたて120万円・成長240万円・合計360万円 / 生涯: 1,800万円（うち成長1,200万円） / 課税 20.315%
+ */
+var NISA = (function () {
+  'use strict';
+
+  var TAX = 0.20315;
+  var CAP = {
+    tsumitateAnnual: 1200000,
+    growthAnnual: 2400000,
+    totalAnnual: 3600000,
+    lifetime: 18000000,
+    growthLifetime: 12000000
+  };
+
+  function num(v, d) {
+    var n = (v === null || v === undefined || v === '') ? NaN : +v;
+    return isFinite(n) ? n : d;
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function simulate(o) {
+    o = o || {};
+    var years = Math.round(clamp(num(o.years, 30), 1, 60));
+    var persons = num(o.persons, 1) === 2 ? 2 : 1;
+    var monthly = clamp(num(o.monthly, 0), 0, 100000000) * persons;
+    var bonus = clamp(num(o.bonus, 0), 0, 1000000000) * persons;
+    var ratePct = clamp(num(o.ratePct, 5), -20, 30);
+    var alloc = o.alloc === 'growth-first' ? 'growth-first'
+      : (o.alloc === 'tsumitate-only' ? 'tsumitate-only' : 'tsumitate-first');
+    var overflow = o.overflow !== false;
+
+    var rM = Math.pow(1 + ratePct / 100, 1 / 12) - 1;
+    var L = CAP.lifetime * persons;
+    var GL = CAP.growthLifetime * persons;
+    var tA = CAP.tsumitateAnnual * persons;
+    var gA = CAP.growthAnnual * persons;
+
+    var nisaV = 0, taxV = 0, allV = 0;
+    var bookT = 0, bookG = 0, taxBook = 0;
+    var contrib = 0, allC = 0, uninvested = 0;
+    var capYear = null, firstYearInvest = 0, firstYearNisa = 0;
+
+    var rows = [{
+      year: 0, contrib: 0, nisaBook: 0, nisa: 0, taxable: 0, taxableBook: 0,
+      total: 0, allAfter: 0, saved: 0, tBook: 0, gBook: 0
+    }];
+
+    for (var y = 1; y <= years; y++) {
+      var tUsed = 0, gUsed = 0, yInvest = 0, yNisa = 0;
+      for (var m = 1; m <= 12; m++) {
+        var c = monthly + (m === 12 ? bonus : 0);
+        contrib += c;
+        allC += c;
+        yInvest += c;
+
+        var left = c, toN = 0;
+        var order = alloc === 'growth-first' ? [1, 0] : (alloc === 'tsumitate-only' ? [0] : [0, 1]);
+        for (var i = 0; i < order.length && left > 0; i++) {
+          var remain = L - bookT - bookG;
+          if (remain <= 0) break;
+          if (order[i] === 0) {
+            var a = Math.min(left, Math.max(0, tA - tUsed), remain);
+            if (a > 0) { toN += a; tUsed += a; bookT += a; left -= a; }
+          } else {
+            var b = Math.min(left, Math.max(0, gA - gUsed), Math.max(0, GL - bookG), remain);
+            if (b > 0) { toN += b; gUsed += b; bookG += b; left -= b; }
+          }
+        }
+
+        nisaV = nisaV * (1 + rM) + toN;
+        allV = allV * (1 + rM) + c;
+        var rest = c - toN;
+        if (overflow) {
+          taxV = taxV * (1 + rM) + rest;
+          taxBook += rest;
+        } else {
+          taxV = taxV * (1 + rM);
+          uninvested += rest;
+        }
+        yNisa += toN;
+      }
+      if (y === 1) { firstYearInvest = yInvest; firstYearNisa = yNisa; }
+
+      var nisaBook = bookT + bookG;
+      rows.push({
+        year: y, contrib: contrib, nisaBook: nisaBook, nisa: nisaV,
+        taxable: taxV, taxableBook: taxBook, total: nisaV + taxV,
+        allAfter: allV - Math.max(0, allV - allC) * TAX,
+        saved: (nisaV - nisaBook) * TAX,
+        tBook: bookT, gBook: bookG
+      });
+      if (capYear === null && nisaBook >= L - 0.5) capYear = y;
+    }
+
+    var nisaBookTotal = bookT + bookG;
+    var nisaGain = nisaV - nisaBookTotal;
+    var taxGain = Math.max(0, taxV - taxBook);
+    var taxOnTaxable = taxGain * TAX;
+    var afterTax = nisaV + taxV + uninvested - taxOnTaxable;
+    var allAfter = allV - Math.max(0, allV - allC) * TAX;
+
+    return {
+      years: years, persons: persons, monthly: monthly, bonus: bonus,
+      ratePct: ratePct, alloc: alloc, overflow: overflow,
+      rows: rows,
+      nisaV: nisaV, taxV: taxV, nisaBook: nisaBookTotal, tBook: bookT, gBook: bookG,
+      taxBook: taxBook, contrib: contrib, nisaGain: nisaGain, taxGain: taxGain,
+      taxOnTaxable: taxOnTaxable,
+      gain: (nisaV + taxV) - (contrib - uninvested),
+      afterTax: afterTax, allAfter: allAfter, saved: afterTax - allAfter,
+      uninvested: uninvested,
+      capYear: capYear, lifetime: L, growthLifetime: GL,
+      annualCap: tA + gA, tsumitateCap: tA, growthCap: gA,
+      firstYearInvest: firstYearInvest, firstYearNisa: firstYearNisa
+    };
+  }
+
+  function drawdown(p) {
+    p = p || {};
+    var R = clamp(num(p.retPct, 5), -20, 30) / 100;
+    var rate = clamp(num(p.rate, 4), 0, 20);
+    var years = Math.round(clamp(num(p.years, 30), 1, 60));
+    var nV = Math.max(0, num(p.nisa, 0));
+    var tV = Math.max(0, num(p.taxable, 0));
+    var tB = Math.max(0, num(p.taxableBook, 0));
+    if (tB > tV) tB = tV;
+
+    var startNet = nV + tV - Math.max(0, tV - tB) * TAX;
+    var W = startNet * rate / 100;
+    var net = 0, taxPaid = 0, depleted = null, rows = [];
+
+    for (var y = 1; y <= years; y++) {
+      nV *= (1 + R);
+      tV *= (1 + R);
+      if (tB > tV) tB = tV;
+
+      var need = W;
+      var takeN = Math.min(nV, need);
+      nV -= takeN;
+      var rest = need - takeN;
+      var gainRatio = tV > 0 ? Math.max(0, (tV - tB) / tV) : 0;
+      var takeT = Math.min(tV, rest);
+      var tax = takeT * gainRatio * TAX;
+      var bookCut = tV > 0 ? tB * (takeT / tV) : 0;
+      tB -= bookCut;
+      tV -= takeT;
+
+      var got = takeN + takeT - tax;
+      net += got;
+      taxPaid += tax;
+      if (depleted === null && (takeN + takeT) < need - 0.5) depleted = y;
+
+      rows.push({ year: y, amount: takeN + takeT, net: got, tax: tax, remain: nV + tV });
+    }
+
+    return {
+      W: W, startNet: startNet, rate: rate, years: years,
+      net: net, taxPaid: taxPaid, remain: nV + tV, remainNisa: nV, remainTaxable: tV,
+      depleted: depleted, rows: rows
+    };
+  }
+
+  function frameReuse(p) {
+    p = p || {};
+    var book = clamp(num(p.book, 0), 0, CAP.lifetime);
+    var gBook = Math.min(clamp(num(p.growthBook, 0), 0, CAP.growthLifetime), book);
+    var sell = clamp(num(p.sell, 0), 0, book);
+    var fromGrowth = p.from === 'growth';
+
+    var gSell = fromGrowth ? Math.min(sell, gBook) : Math.max(0, sell - (book - gBook));
+    var bookAfter = book - sell;
+    var gAfter = gBook - gSell;
+
+    return {
+      book: book, gBook: gBook, sell: sell, gSell: gSell, tSell: sell - gSell,
+      thisTotal: Math.max(0, CAP.lifetime - book),
+      thisGrowth: Math.max(0, CAP.growthLifetime - gBook),
+      nextTotal: Math.max(0, CAP.lifetime - bookAfter),
+      nextGrowth: Math.max(0, CAP.growthLifetime - gAfter),
+      bookAfter: bookAfter, gAfter: gAfter
+    };
+  }
+
+  var api = { TAX: TAX, CAP: CAP, simulate: simulate, drawdown: drawdown, frameReuse: frameReuse };
+  if (typeof window !== 'undefined') { window.NISA = api; }
+  return api;
+})();
+/* NISA-CORE-END */
+
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var resultEl = $('result'), drawEl = $('drawResult'), frameEl = $('frameResult');
+  var chartEl = $('chart');
+  var lastS = null;
+
+  function yen(n) { return Math.round(n).toLocaleString('ja-JP'); }
+  function money(n) {
+    var a = Math.abs(n);
+    if (a < 0.5) return '0円';
+    if (a >= 1e8) return (n / 1e8).toFixed(2).replace(/\.?0+$/, '') + '億円';
+    if (a >= 1e4) return Math.round(n / 1e4).toLocaleString('ja-JP') + '万円';
+    return '¥' + yen(n);
+  }
+  function bigParts(n) {
+    var a = Math.abs(n);
+    if (a >= 1e8) return { v: (n / 1e8).toFixed(2).replace(/\.?0+$/, ''), u: '億円' };
+    if (a >= 1e4) return { v: Math.round(n / 1e4).toLocaleString('ja-JP'), u: '万円' };
+    return { v: yen(n), u: '円' };
+  }
+  function yw(n) { return Math.round(n / 1e4).toLocaleString('ja-JP'); }
+  function pct(x, d) { return (x * 100).toFixed(d == null ? 1 : d) + '%'; }
+
+  function inputs() {
+    return {
+      monthly: (+$('monthly').value || 0) * 10000,
+      bonus: (+$('bonus').value || 0) * 10000,
+      ratePct: +$('rate').value,
+      years: +$('years').value,
+      persons: document.querySelector('input[name=persons]:checked').value === '2' ? 2 : 1,
+      alloc: $('alloc').value,
+      overflow: $('overflow').checked
+    };
+  }
+
+  function renderResult(S) {
+    var total = S.nisaV + S.taxV;
+    var bp = bigParts(total);
+    var html = '';
+    html += '<div class="rs-top"><span class="rs-big">' + bp.v + '</span><span class="rs-unit">' + bp.u + '</span></div>';
+    html += '<p class="rs-sub">' + S.years + '年後の評価額（NISA＋課税口座）<br>元本 ' + money(S.contrib)
+      + ' ／ 運用収益 <b>' + money(S.gain) + '</b></p>';
+
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>NISA（非課税）の評価額</span><b>' + money(S.nisaV) + '</b></div>';
+    html += '<div class="rowline"><span>課税口座の評価額</span><b>' + money(S.taxV) + '</b></div>';
+    if (S.taxV > 0) {
+      html += '<div class="rowline"><span>うち課税口座の税金（20.315%）</span><b>△' + money(S.taxOnTaxable) + '</b></div>';
+    }
+    html += '<div class="rowline"><span>運用収益のうち非課税の利益</span><b>' + money(S.nisaGain) + '</b></div>';
+    html += '<div class="rowline total"><span>節税額（全額課税口座との差）</span><b>+' + money(S.saved) + '</b></div>';
+    html += '</div>';
+
+    html += '<div class="statgrid">'
+      + '<div class="stat"><span class="k">税引後の手取り額</span><span class="v">' + money(S.afterTax) + '</span></div>'
+      + '<div class="stat"><span class="k">全額課税口座なら</span><span class="v neg">' + money(S.allAfter) + '</span></div>'
+      + '</div>';
+
+    var lifeUse = S.nisaBook / S.lifetime;
+    var growUse = S.gBook / S.growthLifetime;
+    html += '<div class="bar"><div class="bar-l"><span>生涯の非課税枠 ' + money(S.lifetime) + '</span><b>'
+      + money(S.nisaBook) + '（' + pct(lifeUse) + '）</b></div>'
+      + '<div class="track"><i style="width:' + Math.min(100, lifeUse * 100).toFixed(1) + '%"></i></div></div>';
+    html += '<div class="bar"><div class="bar-l"><span>うち成長投資枠 ' + money(S.growthLifetime) + '</span><b>'
+      + money(S.gBook) + '（' + pct(growUse) + '）</b></div>'
+      + '<div class="track g"><i style="width:' + Math.min(100, growUse * 100).toFixed(1) + '%"></i></div></div>';
+
+    if (S.capYear) {
+      var exact = S.capYear === S.years;
+      html += '<div class="gainbox"><h4>生涯' + money(S.lifetime) + 'の枠を' + (S.persons === 2 ? '2人で' : '') + ' ' + S.capYear + '年目で' + (exact ? 'ちょうど使い切ります' : '使い切りました') + '</h4>'
+        + '<p>' + (exact
+          ? '元本がそのまま非課税枠いっぱいです。これ以上積み増すと、課税口座（売却益に20.315%）に回ります。'
+          : '以降の積立は課税口座（売却益に20.315%）に回っています。売却して簿価が減れば、翌年以降に枠が戻ります。') + '</p></div>';
+    } else {
+      html += '<div class="okbox">このペースでは生涯枠を <b>' + money(S.lifetime - S.nisaBook) + '</b> 残して期間が終わります。'
+        + '年間枠 <b>' + money(S.annualCap) + '</b> まで積み増すと、非課税で運用できる金額が増えます。</div>';
+    }
+
+    if (S.firstYearInvest > S.annualCap + 0.5) {
+      html += '<div class="warnbox"><h4>年間の投資額が年間枠を超えています</h4><p>1年目の投資額は <b>' + money(S.firstYearInvest)
+        + '</b>、年間枠は <b>' + money(S.annualCap) + '</b> です。'
+        + (S.overflow ? '超えた <b>' + money(S.firstYearInvest - S.firstYearNisa) + '</b> は課税口座で運用しています（年間枠の未使用分は翌年に繰り越せません）。'
+          : '超えた <b>' + money(S.uninvested) + '</b> は投資せず現金として残しています。') + '</p></div>';
+    }
+    if (!S.overflow && S.uninvested > 0) {
+      html += '<div class="rowline" style="font-size:12.5px"><span>投資しなかった現金（累計）</span><b>' + money(S.uninvested) + '</b></div>';
+    }
+    html += '<p class="mini-note">評価額は税引前（NISA分は非課税）。課税口座分は売却時に利益へ20.315%がかかるため、税金を引いた手取りを上の「税引後の手取り額」に表示しています。</p>';
+
+    resultEl.innerHTML = html;
+  }
+
+  function renderChart(S) {
+    var W = 360, H = 230, padL = 42, padR = 10, padT = 14, padB = 28;
+    var rows = S.rows;
+    var maxY = 0;
+    rows.forEach(function (r) { maxY = Math.max(maxY, r.total, r.allAfter, r.contrib); });
+    if (maxY <= 0) maxY = 1000000;
+    var mag = Math.pow(10, Math.floor(Math.log(maxY * 1.08) / Math.LN10));
+    var norm = maxY * 1.08 / mag;
+    var step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+    var yMax = step * mag;
+
+    var sx = function (i) { return padL + (i / Math.max(1, S.years)) * (W - padL - padR); };
+    var sy = function (v) { return H - padB - (v / yMax) * (H - padT - padB); };
+    var g = '';
+
+    for (var k = 0; k <= 4; k++) {
+      var v = yMax * k / 4, y = sy(v);
+      var lv = v === 0 ? '0' : (v >= 1e8 ? (v / 1e8).toFixed(1).replace(/\.0$/, '') + '億' : Math.round(v / 1e4).toLocaleString('ja-JP') + '万');
+      g += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + (k === 0 ? '#c3ccdb' : '#eef1f6') + '" stroke-width="1"/>';
+      g += '<text x="' + (padL - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="#8b94a5">' + lv + '</text>';
+    }
+
+    var area = 'M' + sx(0).toFixed(1) + ' ' + sy(0).toFixed(1);
+    rows.forEach(function (r, i) { area += 'L' + sx(i).toFixed(1) + ' ' + sy(r.total).toFixed(1); });
+    area += 'L' + sx(rows.length - 1).toFixed(1) + ' ' + sy(0).toFixed(1) + 'Z';
+    g += '<path d="' + area + '" fill="#123a6b" opacity="0.10"/>';
+
+    var main = rows.map(function (r, i) { return (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(r.total).toFixed(1); }).join(' ');
+    g += '<path d="' + main + '" fill="none" stroke="#123a6b" stroke-width="2.2" stroke-linejoin="round"/>';
+
+    var alt = rows.map(function (r, i) { return (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(r.allAfter).toFixed(1); }).join(' ');
+    g += '<path d="' + alt + '" fill="none" stroke="#f2613f" stroke-width="1.8" stroke-dasharray="4 3"/>';
+
+    var prin = rows.map(function (r, i) { return (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(r.contrib).toFixed(1); }).join(' ');
+    g += '<path d="' + prin + '" fill="none" stroke="#9aa3b3" stroke-width="1.5" stroke-dasharray="2 3"/>';
+
+    var xt = Math.max(1, Math.round(S.years / 6));
+    for (var yr = 0; yr <= S.years; yr += xt) {
+      g += '<text x="' + sx(yr).toFixed(1) + '" y="' + (H - padB + 13) + '" text-anchor="middle" font-size="9" fill="#8b94a5">' + yr + '</text>';
+    }
+    g += '<text x="' + (W - padR) + '" y="' + (H - padB + 24) + '" text-anchor="end" font-size="8.5" fill="#9aa3b3">年</text>';
+    chartEl.innerHTML = g;
+  }
+
+  function renderYearTable(S) {
+    var body = '';
+    S.rows.forEach(function (r) {
+      if (r.year === 0) return;
+      body += '<tr><td>' + r.year + '年</td><td>' + yw(r.contrib) + '</td><td class="hi">' + yw(r.nisa)
+        + '</td><td>' + yw(r.taxable) + '</td><td>' + yw(r.total) + '</td><td>+' + yw(r.saved) + '</td></tr>';
+    });
+    $('yearTable').querySelector('tbody').innerHTML = body;
+  }
+
+  function renderDraw(S) {
+    var dd = NISA.drawdown({
+      nisa: S.nisaV, taxable: S.taxV, taxableBook: S.taxBook,
+      rate: +$('drawRate').value, years: +$('drawYears').value, retPct: S.ratePct
+    });
+    var first = dd.rows[0] || { net: 0, amount: 0 };
+    var bp = bigParts(first.net);
+    var html = '';
+    html += '<div class="rs-top"><span class="rs-big">' + bp.v + '</span><span class="rs-unit">' + bp.u + '／年</span></div>';
+    html += '<p class="rs-sub">1年目の手取り（税引後）。取り崩し額は引退時の手取り資産 <b>' + money(dd.startNet) + '</b> の '
+      + dd.rate + '%で固定</p>';
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>年間の取り崩し額（税引前）</span><b>' + money(dd.W) + '</b></div>';
+    html += '<div class="rowline"><span>初年度の手取り（税引後）</span><b>' + money(first.net) + '</b></div>';
+    html += '<div class="rowline"><span>' + dd.years + '年間の手取り合計</span><b>' + money(dd.net) + '</b></div>';
+    html += '<div class="rowline"><span>うち課税口座で払う税金</span><b>△' + money(dd.taxPaid) + '</b></div>';
+    html += '<div class="rowline total"><span>' + dd.years + '年後の残高</span><b>' + money(dd.remain) + '</b></div>';
+    html += '</div>';
+    if (dd.depleted) {
+      html += '<div class="warnbox"><h4>' + dd.depleted + '年目で資産が尽きます</h4><p>取り崩し率を下げるか、期間を短くすると持ちます。'
+        + '4%ルールは米国の過去データに基づく目安で、日本の物価・為替・税制では保証されません。</p></div>';
+    } else {
+      html += '<div class="gainbox"><h4>' + dd.years + '年間は取り崩しが続きます</h4><p>運用（年' + S.ratePct + '%）が取り崩しを上回るため、残高は'
+        + (dd.remain > dd.startNet ? '増えています' : '減っています') + '。</p></div>';
+    }
+    html += '<p class="mini-note">NISAから先に売却し、足りない分を課税口座から出します。課税口座は売却益の割合に応じて20.315%を課税。インフレ調整はしていません。</p>';
+    drawEl.innerHTML = html;
+
+    var body = '';
+    dd.rows.forEach(function (r) {
+      if (r.year % 5 !== 0 && r.year !== 1 && r.year !== dd.years) return;
+      body += '<tr><td>' + r.year + '年</td><td>' + yw(r.amount) + '</td><td class="hi">' + yw(r.net) + '</td><td>' + yw(r.remain) + '</td></tr>';
+    });
+    $('drawTable').querySelector('tbody').innerHTML = body;
+  }
+
+  function renderFrame() {
+    var r = NISA.frameReuse({
+      book: (+$('book').value || 0) * 10000,
+      growthBook: (+$('growthBook').value || 0) * 10000,
+      sell: (+$('sell').value || 0) * 10000,
+      from: document.querySelector('input[name=from]:checked').value
+    });
+    var html = '';
+    html += '<div class="rowline" style="font-size:13px"><span>今年すでに使った枠（簿価）</span><b>' + money(r.book) + '</b></div>';
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>今年 新たに買える枠（総枠）</span><b>' + money(r.thisTotal) + '</b></div>';
+    html += '<div class="rowline"><span>今年 成長投資枠で買える残り</span><b>' + money(r.thisGrowth) + '</b></div>';
+    html += '<div class="rowline total"><span>来年以降に戻る枠（総枠）</span><b>' + money(r.nextTotal) + '</b></div>';
+    html += '<div class="rowline"><span>来年以降の成長投資枠の空き</span><b>' + money(r.nextGrowth) + '</b></div>';
+    html += '</div>';
+    html += '<div class="gainbox"><h4><span style="white-space:nowrap">' + money(r.sell) + '</span>を売却すると、翌年以降の枠は <span style="white-space:nowrap">+' + money(r.nextTotal - r.thisTotal) + '</span></h4>'
+      + '<p>売った年の枠は増えません。戻った枠は、年間投資枠（つみたて120万円・成長240万円・合計360万円）の範囲でしか使えません。'
+      + (r.tSell > 0 ? '売却分のうち ' + money(r.tSell) + ' はつみたて投資枠の簿価です。' : '') + '</p></div>';
+    html += '<p class="mini-note">非課税保有限度額は買付代金（簿価）で管理され、値上がり分は枠に影響しません。手数料は含みません。</p>';
+    frameEl.innerHTML = html;
+  }
+
+  function renderQuick() {
+    var months = [1, 3, 5, 10];
+    var spans = [20, 30, 40];
+    var body = '';
+    months.forEach(function (m) {
+      var cells = '';
+      spans.forEach(function (y) {
+        var s = NISA.simulate({ monthly: m * 10000, bonus: 0, ratePct: 5, years: y, persons: 1, alloc: 'tsumitate-first', overflow: true });
+        cells += '<td class="hi">' + money(s.nisaV + s.taxV) + '<br><small>元本 ' + money(s.contrib) + '</small></td>';
+      });
+      body += '<tr><td>月' + m + '万円</td>' + cells + '</tr>';
+    });
+    $('quickTable').querySelector('tbody').innerHTML = body;
+  }
+
+  function update() {
+    var o = inputs();
+    var S = NISA.simulate(o);
+    window.__lastS = S;
+    lastS = S;
+    renderResult(S);
+    renderChart(S);
+    renderYearTable(S);
+    renderDraw(S);
+    renderFrame();
+  }
+
+  document.querySelectorAll('input[name=persons]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var two = document.querySelector('input[name=persons]:checked').value === '2';
+      $('personsHint').textContent = two
+        ? '夫婦2人分では、積立額・年間枠・生涯枠を2倍で計算します（1人あたりは入力した金額のまま）。'
+        : '本人のみの枠（生涯1,800万円・年間360万円）で計算します。';
+      update();
+    });
+  });
+  document.querySelectorAll('input[name=from]').forEach(function (el) { el.addEventListener('change', renderFrame); });
+  document.querySelectorAll('.qbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('data-rate')) $('rate').value = b.getAttribute('data-rate');
+      if (b.getAttribute('data-years')) $('years').value = b.getAttribute('data-years');
+      update();
+    });
+  });
+  ['monthly', 'bonus', 'rate', 'years', 'drawRate', 'drawYears', 'book', 'growthBook', 'sell', 'overflow', 'alloc'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('m')) $('monthly').value = q.get('m');
+  if (q.get('b')) $('bonus').value = q.get('b');
+  if (q.get('r')) $('rate').value = q.get('r');
+  if (q.get('y')) $('years').value = q.get('y');
+  if (q.get('p') === '2') document.querySelector('input[name=persons][value="2"]').checked = true;
+  if (q.get('alloc')) $('alloc').value = q.get('alloc');
+
+  renderQuick();
+  update();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ja"
+        data-report-target="#result"
+        data-report-title="新NISA 積立・複利シミュレーター 2026"
+        data-cta-href="https://jwrkh0943-ctrl.github.io/jp-calc/furusato-nozei-calculator.html"
+        data-cta-label="ふるさと納税も計算"
+        data-cta-note="無料・登録不要"></script>
+</body>
+</html>

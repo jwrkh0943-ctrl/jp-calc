@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ふるさと納税 2026 控除上限額シミュレーター｜年収・家族構成から実質お得額まで計算</title>
+<meta name="description" content="2026年（令和8年）分の所得税・令和9年度住民税で、ふるさと納税の控除上限額を年収・配偶者・扶養・iDeCo・医療費控除・住宅ローン控除から1分で計算。返礼品3割ルールと自己負担2,000円を入れた実質お得額、上限を超えたときの損、12月31日23:59の決済期限、ワンストップ特例（2027年1月10日必着）までまとめて確認できます。登録不要。">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/jp-calc/furusato-nozei-calculator.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#123a6b">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="手取り計算ラボ">
+<meta property="og:title" content="ふるさと納税 2026 控除上限額シミュレーター｜実質お得額まで計算">
+<meta property="og:description" content="年収と家族構成から控除上限額を計算し、返礼品3割・自己負担2,000円を引いた実質お得額と、上限超過の損まで表示。2026年12月31日23:59の決済期限とワンストップ特例の期限も。">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/jp-calc/furusato-nozei-calculator.html">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ふるさと納税 2026 控除上限額シミュレーター",
+      "url": "https://jwrkh0943-ctrl.github.io/jp-calc/furusato-nozei-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "ウェブブラウザ",
+      "inLanguage": "ja-JP",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
+      "description": "2026年（令和8年）分の所得税と令和9年度の個人住民税にもとづき、年収・配偶者・扶養親族・iDeCo・医療費控除・住宅ローン控除から、ふるさと納税の控除上限額と実質お得額を計算します。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "手取り計算ラボ", "item": "https://jwrkh0943-ctrl.github.io/jp-calc/"},
+        {"@type": "ListItem", "position": 2, "name": "ふるさと納税 控除上限額シミュレーター", "item": "https://jwrkh0943-ctrl.github.io/jp-calc/furusato-nozei-calculator.html"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "ふるさと納税の控除上限額はどうやって決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "上限額＝住民税所得割額×20％÷（90％−所得税率×1.021）＋2,000円です。所得税率は課税所得できまり、5％なら23.558％、10％なら25.065％、20％なら28.743％を所得割額に掛けます。2026年分は所得税の基礎控除が104万円、令和9年度住民税の基礎控除が43万円なので、同じ年収でも所得割額は人によって変わります。"}},
+        {"@type": "Question", "name": "2026年のふるさと納税はいつまでに払えばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年分として控除を受けるには、2026年12月31日（木）23時59分までに決済が完了している必要があります。クレジットカードは決済日、コンビニ払いや銀行振込は入金日が基準です。年末は混雑するうえ、コンビニ・ペイジー・銀行振込は12月中旬から利用が制限されるサイトもあるため、カード決済でも12月30日までに済ませるのが安全です。"}},
+        {"@type": "Question", "name": "返礼品は寄附額の3割までと聞きましたが、本当ですか？", "acceptedAnswer": {"@type": "Answer", "text": "本当です。地方税法第37条の2第2項第2号と総務省告示で、返礼品等の調達に要する費用は寄附額の100分の30以下と定められています。さらに2026年10月1日からは、自治体の募集費用（返礼品・送料・広告・ポータル手数料）の上限が段階的に厳しくなり、2029年10月には寄附金の40％以下になります。"}},
+        {"@type": "Question", "name": "結局いくら寄附すると得ですか？", "acceptedAnswer": {"@type": "Answer", "text": "自己負担2,000円で返礼品が3割なら、寄附額の3割から2,000円を引いた額が実質のプラスです。プラスになるのは寄附額が約6,667円以上のときで、上限額いっぱいに寄附したときがもっとも得です。上限を超えると超えた分は税金から引かれないため、超えた額に応じて損が増えます。"}},
+        {"@type": "Question", "name": "ワンストップ特例は何団体まで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "確定申告が不要な給与所得者等で、寄附先の自治体が年間5団体以内の場合に使えます。6団体以上に寄附すると、ワンストップを申請していても確定申告が必要です。申請書は2027年1月10日（日）必着で、紙で郵送する場合は翌営業日の1月12日（火）必着とする自治体もあります。"}},
+        {"@type": "Question", "name": "住宅ローン控除を受けていると上限額は下がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "下がることがあります。住宅ローン控除は所得税から引き切れない分が住民税の所得割からも引かれ（上限は課税所得の7％・最大136,500円、合計所得1,000万円超は97,500円）、この分だけ住民税所得割額が小さくなるためです。また所得税が0になっていると、寄附金控除による所得税の減り分が出ず、自己負担が2,000円を超えることがあります。"}},
+        {"@type": "Question", "name": "iDeCoや医療費控除があると上限額はどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも所得控除なので課税所得と住民税所得割額が下がり、控除上限額も下がります。iDeCoの掛金は全額が小規模企業共済等掛金控除になり、医療費控除は支払額から10万円（所得の5％が少ない場合はその額）を引いた額です。"}},
+        {"@type": "Question", "name": "2027年から制度は変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "変わる部分があります。令和8年度税制改正で、住民税の特例控除額に所得割額の20％とは別の絶対上限（道府県民税77万2,000円・市町村民税115万8,000円、指定都市は38万6,000円・154万4,000円）が設けられ、令和9年（2027年）の寄附から適用されます。ふるさと納税の上限額が高い人は影響を受けます。"}},
+        {"@type": "Question", "name": "この計算はどこまで正確ですか？", "acceptedAnswer": {"@type": "Answer", "text": "所得税は令和8年分（基礎控除104万円・給与所得控除の最低額74万円）、住民税は令和9年度（基礎控除43万円・均等割と森林環境税5,000円・調整控除）、社会保険料は令和8年度の東京都（協会けんぽ）の料率で計算しています。給与収入のみ、賞与なし、社会保険は年収を12等分した標準報酬月額で計算し、生命保険料控除などは「その他の所得控除」として入力します。自治体や勤務先で結果は変わるため、最終的な金額は住民税決定通知書と寄附先の案内で確認してください。"}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#ffffff;--ink:#15181f;--sub:#5a6270;--line:#e4e7ec;
+  --brand:#123a6b;--brand-soft:#eaf0f9;--accent:#f2613f;--accent-soft:#fdeee9;
+  --good:#0e7c66;--good-soft:#e6f4ef;--warn:#b4400f;--warn-soft:#fde9e3;
+  --amber:#a86a00;--amber-soft:#fdf3e0;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.site-inner{max-width:1000px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+nav.top{margin-left:auto;display:flex;gap:16px;font-size:13px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+nav.top a.opt{display:inline}
+@media(max-width:900px){nav.top a.opt{display:none}}
+nav.top a{color:var(--sub)}
+nav.top a[aria-current="page"]{color:var(--brand);font-weight:700}
+@media(max-width:760px){nav.top{gap:10px;font-size:12px}.brand span.long{display:none}.site-inner{padding:9px 14px}}
+main{padding:26px 0 10px}
+.crumb{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);
+  font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:12px;white-space:nowrap;max-width:100%}
+@media(max-width:560px){.pill{white-space:normal;align-items:flex-start;line-height:1.45;border-radius:12px}}
+h1{font-size:clamp(24px,4.6vw,34px);line-height:1.35;margin:0 0 12px;letter-spacing:-.01em}
+.lede{color:var(--sub);font-size:15.5px;margin:0 0 20px;max-width:46em}
+.alertbar{display:flex;gap:11px;align-items:flex-start;background:#fff7f3;border:1px solid #f6d6c6;
+  border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#7a3418;margin:0 0 24px}
+.alertbar b{color:#8d2b0e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin:0 0 26px}
+.card-head{padding:16px 22px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfe,#f6f8fc)}
+.card-head .step{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0}
+.card-head h2{font-size:19px;margin:2px 0 4px;line-height:1.45}
+.card-head p{margin:0;font-size:13.5px;color:var(--sub)}
+.card-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.card-body > *{min-width:0}
+@media(max-width:900px){.card-body{grid-template-columns:1fr}}
+.card-foot{padding:14px 22px 20px;border-top:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.card-foot table.gain{min-width:480px}
+.card-foot caption{padding:0 0 8px}
+.inputs{padding:20px 22px}
+.result-col{background:linear-gradient(180deg,#f8fafd,#eef3fa);border-left:1px solid var(--line);padding:20px 22px}
+@media(max-width:900px){.result-col{border-left:0;border-top:1px solid var(--line)}}
+.field{margin-bottom:15px}
+.field > label,.label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.hint{font-size:11.5px;color:var(--sub);margin:-1px 0 6px;line-height:1.55}
+input[type=number],select{width:100%;font-size:15px;padding:9px 11px;border:1.5px solid #cfd6e2;
+  border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input[type=number]:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(18,58,107,.12)}
+.checkline{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--sub);margin:6px 0 0}
+.checkline input{width:17px;height:17px;accent-color:var(--brand);margin-top:3px;flex:0 0 auto}
+.radios{display:flex;flex-wrap:wrap;gap:8px}
+.radio{position:relative;display:inline-block}
+.radio input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.radio input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.radio span{display:inline-block;font-size:13px;padding:7px 12px;border:1.5px solid #d5dbe5;border-radius:999px;background:#fff;cursor:pointer;color:var(--sub)}
+.radio input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.unit{position:relative}
+.unit input{padding-right:38px}
+.unit em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;color:var(--sub)}
+.rs-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rs-big{font-size:clamp(32px,7vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.rs-unit{font-size:15px;font-weight:700;color:var(--sub)}
+.rs-sub{font-size:13px;color:var(--sub);margin:2px 0 12px}
+.rows{border-top:1px solid #dbe2ee;padding-top:8px;margin:0 0 14px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;color:var(--sub)}
+.rowline b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.rowline.total{border-top:1px dashed #cfd8e8;margin-top:5px;padding-top:8px;font-size:13.5px}
+.rowline.total b{font-size:16px;color:var(--brand)}
+.rows .neg b{color:var(--warn)}
+.rs-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e8edf5;color:var(--sub)}
+.rs-badge.ok{background:var(--good-soft);color:var(--good)}
+.rs-badge.near{background:var(--amber-soft);color:var(--amber)}
+.rs-badge.over{background:var(--warn-soft);color:var(--warn)}
+.gainbox{background:linear-gradient(180deg,#eaf6f1,#e0f1ea);border:1px solid #bfe3d6;border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.gainbox h4{margin:0 0 4px;font-size:13px;color:#0b5e4d}
+.gainbox p{margin:0;font-size:12.5px;color:#0b5e4d;line-height:1.65}
+.gainbox b{font-variant-numeric:tabular-nums}
+.dangerbox{background:#fff5f1;border:1px solid #f5cdbb;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.dangerbox h4{margin:0 0 4px;font-size:13.5px;color:#8d2b0e}
+.dangerbox p{margin:0;font-size:12.5px;color:#7a3418;line-height:1.6}
+.dangerbox b{font-variant-numeric:tabular-nums}
+.okbox{background:var(--good-soft);border:1px solid #bfe3d6;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#0b5e4d;margin:0 0 12px}
+.mini-note{font-size:11.5px;color:var(--sub);margin:0;line-height:1.6}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+@media(max-width:420px){.statgrid{grid-template-columns:1fr}}
+.stat{background:#fff;border:1px solid #dbe2ee;border-radius:11px;padding:9px 11px}
+.stat .k{display:block;font-size:11px;color:var(--sub);line-height:1.4}
+.stat .v{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.stat .v.pos{color:var(--good)}
+.stat .v.neg{color:var(--warn)}
+.quickrow{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.qbtn{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1.5px solid #cfd6e2;
+  background:#fff;color:var(--brand);cursor:pointer;font-family:inherit}
+.qbtn:hover{border-color:var(--brand);background:var(--brand-soft)}
+.chartcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 14px;margin:0 0 26px}
+.chartcard h2{font-size:17px;margin:0 0 2px}
+.chartcard p.sub{font-size:12.5px;color:var(--sub);margin:0 0 10px}
+svg.chart{display:block;width:100%;max-width:560px;margin:0 auto;height:auto;overflow:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:6px 0 0;justify-content:center}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.tablewrap{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px}
+table.gain{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+table.gain caption{text-align:left;font-size:12px;color:var(--sub);padding:11px 14px 0}
+table.gain th,table.gain td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.gain th:first-child,table.gain td:first-child{text-align:left;font-weight:700;position:sticky;left:0;background:#fff;z-index:1}
+table.gain thead th{background:#f3f6fb;font-size:12px;color:var(--sub);font-weight:700;border-bottom:1px solid #dbe2ee}
+table.gain thead th:first-child{background:#f3f6fb}
+table.gain tr:last-child td{border-bottom:0}
+table.gain td.hi{color:var(--brand);font-weight:800}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}
+table.mini th,table.mini td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.mini th:first-child,table.mini td:first-child{text-align:left}
+table.mini thead th{background:#f3f6fb;font-size:12px;color:var(--sub);border-bottom:1px solid #dbe2ee}
+section.block{margin:44px 0}
+section.block h2{font-size:20px;margin:0 0 10px}
+section.block h3{font-size:16px;margin:26px 0 8px}
+section.block p{font-size:14.5px;color:#39435a}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:right;color:var(--sub);font-weight:700}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;font-size:13.5px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;line-height:1.7}
+.note b{color:var(--ink)}
+ul.plain{padding-left:20px;font-size:14px;color:#39435a}
+ul.plain li{margin:5px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{font-weight:700;color:var(--ink)}
+.kv dd{margin:0;color:var(--sub)}
+.timeline{list-style:none;padding:0;margin:0;font-size:14px}
+.timeline li{position:relative;padding:0 0 14px 22px;border-left:2px solid #dbe2ee;margin-left:5px}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.timeline b{display:block;font-size:13px;color:var(--brand)}
+.timeline span{font-size:13.5px;color:var(--sub)}
+footer.site{margin-top:44px;background:#fff;border-top:1px solid var(--line);padding:26px 0 40px}
+@media(max-width:820px){body{padding-bottom:62px}}
+footer.site .wrap{font-size:13px;color:var(--sub)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+</style>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="site-inner">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">¥</span><span class="long">手取り計算ラボ</span></a>
+    <nav class="top" aria-label="メインメニュー">
+      <a href="index.html">ホーム</a>
+      <a class="opt" href="mercari-profit-calculator.html">メルカリ利益</a>
+      <a class="opt" href="freelance-tax-invoice-calculator.html">報酬・消費税</a>
+      <a class="opt" href="souzoku-touki-checker.html">相続登記</a>
+      <a href="nenshu-no-kabe-calculator.html">年収の壁</a>
+      <a href="furusato-nozei-calculator.html" aria-current="page">ふるさと納税</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumb"><a href="index.html">ホーム</a> ／ ふるさと納税 控除上限額シミュレーター</p>
+
+  <span class="pill">2026年12月版 ／ 令和8年分の所得税・令和9年度住民税に対応</span>
+  <h1>ふるさと納税、いくらまで得になる？<br><span style="white-space:nowrap">2026年</span>の控除上限額と<span style="white-space:nowrap">実質お得額</span></h1>
+  <p class="lede">
+    上限額は<b>住民税所得割額の20％</b>で決まります。年収だけでなく、配偶者・扶養・iDeCo・医療費控除・住宅ローン控除で所得割額が変わるため、人によって数万円の差が出ます。
+    1分で<b>あなたの上限額</b>、返礼品3割ルールで<b>実質いくら得か</b>、<b>上限を超えたらどうなるか</b>まで計算します。登録不要。
+  </p>
+
+  <div class="alertbar">
+    <span aria-hidden="true" style="font-size:18px;line-height:1.4">⚠️</span>
+    <div><b>2026年分の締切は12月31日（木）23:59の決済完了。</b>クレジットカードは決済日、コンビニ・銀行振込は入金日が基準です。年末は混雑し、コンビニ・ペイジー・振込は12月中旬から使えなくなるサイトもあるため、<b>カード決済でも12月30日まで</b>に済ませてください。ワンストップ特例の申請書は<b>2027年1月10日（日）必着</b>です。</div>
+  </div>
+
+  <section class="card" id="sim" aria-labelledby="simTitle">
+    <div class="card-head">
+      <p class="step">STEP 1 ／ 収入と家族</p>
+      <h2 id="simTitle">あなたの控除上限額</h2>
+      <p>入力すると右（スマホは下）の結果がその場で変わります。入力内容は送信されません。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="field">
+          <span class="label">計算のしかた</span>
+          <div class="radios" role="radiogroup" aria-label="計算のしかた">
+            <label class="radio"><input type="radio" name="mode" value="income" checked><span>年収から試算</span></label>
+            <label class="radio"><input type="radio" name="mode" value="jumin"><span>住民税決定通知書から</span></label>
+          </div>
+          <p class="hint" id="modeHint">通知書が手元にある人は「住民税決定通知書から」が正確です（所得割額をそのまま使います）。</p>
+        </div>
+
+        <div id="incomeWrap">
+          <div class="field">
+            <label for="income">年収（税込・賞与込み）</label>
+            <p class="hint">源泉徴収票の「支払金額」と同じ考え方です。給与収入のみを想定しています。</p>
+            <div class="unit"><input type="number" id="income" min="0" max="5000" step="1" value="600" inputmode="decimal"><em>万円</em></div>
+          </div>
+        </div>
+
+        <div id="juminWrap" hidden>
+          <div class="two">
+            <div class="field">
+              <label for="juminWari">住民税の所得割額（年額）</label>
+              <p class="hint">通知書の「所得割額」の合計（特別区民税＋都民税など）。</p>
+              <div class="unit"><input type="number" id="juminWari" min="0" max="5000000" step="100" value="269300" inputmode="numeric"><em>円</em></div>
+            </div>
+            <div class="field">
+              <label for="juminRate">課税所得の区分</label>
+              <p class="hint">通知書の「課税所得金額」で選びます。</p>
+              <select id="juminRate">
+                <option value="5">195万円以下（5%）</option>
+                <option value="10" selected>195万〜330万円（10%）</option>
+                <option value="20">330万〜695万円（20%）</option>
+                <option value="23">695万〜900万円（23%）</option>
+                <option value="33">900万〜1,800万円（33%）</option>
+                <option value="40">1,800万〜4,000万円（40%）</option>
+                <option value="45">4,000万円超（45%）</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint" style="margin-top:-6px">すでに寄附をした人は、通知書の所得割額に「寄附金税額控除額」を足した額を入れてください（寄附の影響を除いた額で計算するため）。</p>
+        </div>
+
+        <div id="familyWrap">
+          <div class="field">
+            <span class="label">配偶者</span>
+            <div class="radios" role="radiogroup" aria-label="配偶者">
+              <label class="radio"><input type="radio" name="sp" value="yes" checked><span>いる</span></label>
+              <label class="radio"><input type="radio" name="sp" value="no"><span>いない</span></label>
+            </div>
+          </div>
+          <div id="spWrap">
+            <div class="field">
+              <label for="spouseIncome">配偶者の給与収入（年収）</label>
+              <p class="hint">収入がない場合は0。136万円超で配偶者控除が配偶者特別控除に変わります。</p>
+              <div class="unit"><input type="number" id="spouseIncome" min="0" max="3000" step="1" value="0" inputmode="decimal"><em>万円</em></div>
+            </div>
+            <label class="checkline" style="margin:-6px 0 12px"><input type="checkbox" id="spouse70"> 配偶者は70歳以上（老人控除対象配偶者）</label>
+          </div>
+
+          <div class="field">
+            <span class="label">扶養親族（16歳以上）</span>
+            <div class="two">
+              <div>
+                <label style="font-size:12px;color:var(--sub);font-weight:600" for="depG">一般（16〜18歳・23歳以上）</label>
+                <select id="depG">
+                  <option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:12px;color:var(--sub);font-weight:600" for="depS">特定（19〜22歳）</label>
+                <select id="depS">
+                  <option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option>
+                </select>
+              </div>
+            </div>
+            <div class="two" style="margin-top:10px">
+              <div>
+                <label style="font-size:12px;color:var(--sub);font-weight:600" for="depE">老人（70歳以上）</label>
+                <select id="depE">
+                  <option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:12px;color:var(--sub);font-weight:600" for="depESame">うち同居の親など</label>
+                <select id="depESame">
+                  <option value="0" selected>0人</option><option value="1">1人</option><option value="2">2人</option>
+                </select>
+              </div>
+            </div>
+            <p class="hint" style="margin-top:6px">16歳未満は扶養控除の対象外です。同居老親等は58万円（住民税45万円）で計算します。</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">社会保険</span>
+          <div class="radios" role="radiogroup" aria-label="社会保険">
+            <label class="radio"><input type="radio" name="si" value="auto" checked><span>会社員（自動計算）</span></label>
+            <label class="radio"><input type="radio" name="si" value="input"><span>自分で入力</span></label>
+          </div>
+        </div>
+        <div id="age40Wrap">
+          <label class="checkline" style="margin:-8px 0 12px"><input type="checkbox" id="age40"> 40〜64歳（介護保険料が引かれる）</label>
+        </div>
+        <div id="siWrap" hidden>
+          <div class="field">
+            <label for="siAmount">年間の社会保険料（本人負担分）</label>
+            <p class="hint">国民年金・国民健康保険など。源泉徴収票の「社会保険料等の金額」で構いません。</p>
+            <div class="unit"><input type="number" id="siAmount" min="0" max="300" step="1" value="0" inputmode="decimal"><em>万円</em></div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="ideco">iDeCo・小規模企業共済</label>
+            <p class="hint">掛金の年額（全額が所得控除）。</p>
+            <div class="unit"><input type="number" id="ideco" min="0" max="100" step="0.1" value="0" inputmode="decimal"><em>万円</em></div>
+          </div>
+          <div class="field">
+            <label for="medical">年間の医療費</label>
+            <p class="hint">10万円（所得の5％が少ない場合はその額）を超えた分が控除。医療費控除を受けると確定申告が必要になり、ワンストップ特例は使えません。</p>
+            <div class="unit"><input type="number" id="medical" min="0" max="1000" step="1" value="0" inputmode="decimal"><em>万円</em></div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="other">その他の所得控除</label>
+            <p class="hint">生命保険料・地震保険料・寄附金（他の寄附）などの合計額。</p>
+            <div class="unit"><input type="number" id="other" min="0" max="300" step="1" value="0" inputmode="decimal"><em>万円</em></div>
+          </div>
+          <div class="field">
+            <label for="housing">住宅ローン控除（年額）</label>
+            <p class="hint">年末残高×0.7％が目安。住民税からも引かれる分は上限があります。</p>
+            <div class="unit"><input type="number" id="housing" min="0" max="100" step="0.1" value="0" inputmode="decimal"><em>万円</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-col" id="result" data-report aria-live="polite">
+        <p class="mini-note">読み込み中…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="donTitle">
+    <div class="card-head">
+      <p class="step">STEP 2 ／ 寄附額</p>
+      <h2 id="donTitle">寄附する額を入れて、実質の損得を見る</h2>
+      <p>控除の内訳と、返礼品を入れた「実質プラス」を計算します。</p>
+    </div>
+    <div class="card-body">
+      <div class="inputs">
+        <div class="field">
+          <label for="donation">寄附する金額（年合計）</label>
+          <p class="hint">1つの自治体あたりの上限ではありません。年間の寄附の合計で判定します。</p>
+          <div class="unit"><input type="number" id="donation" min="0" max="10000000" step="1000" value="50000" inputmode="numeric"><em>円</em></div>
+        </div>
+        <div class="quickrow">
+          <button type="button" class="qbtn" data-don="10000">1万円</button>
+          <button type="button" class="qbtn" data-don="30000">3万円</button>
+          <button type="button" class="qbtn" data-don="half">上限の50%</button>
+          <button type="button" class="qbtn" data-don="limit">上限ちょうど</button>
+          <button type="button" class="qbtn" data-don="over">上限＋1万円</button>
+        </div>
+      </div>
+      <div class="result-col" id="donResult" aria-live="polite">
+        <p class="mini-note">STEP 1 の入力が終わると寄附の損得が出ます。</p>
+      </div>
+    </div>
+    <div class="card-foot">
+      <table class="gain" id="donTableFoot">
+        <caption>寄附額別の早見（あなたの条件）</caption>
+        <thead><tr><th>寄附額</th><th>実質負担</th><th>返礼品30%</th><th>実質プラス</th></tr></thead>
+        <tbody><tr><td colspan="4" style="text-align:left;color:var(--sub)">計算中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chartcard" aria-labelledby="chartTitle">
+    <h2 id="chartTitle">寄附額と「実質プラス」の関係</h2>
+    <p class="sub">上限までは右肩上がり、上限を超えると下がります。山の頂点があなたの上限額です。</p>
+    <svg class="chart" id="chart" viewBox="0 0 360 220" role="img" aria-label="寄附額と実質プラス額の関係グラフ"></svg>
+    <div class="legend">
+      <span><i style="background:#123a6b"></i>実質プラス（返礼品−自己負担）</span>
+      <span><i style="background:#f2613f;height:9px;opacity:.4"></i>上限超過ゾーン</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>年収・家族構成別の控除上限額（早見表）</h2>
+    <p>会社員（40歳未満）・賞与なし・他の所得控除なしで計算した目安です。配偶者は収入なし、扶養は19〜22歳（大学生）と16〜18歳（高校生）で数えています。</p>
+    <div class="tablewrap">
+      <table class="gain" id="gaintable">
+        <thead>
+          <tr>
+            <th>年収</th>
+            <th>単身</th>
+            <th>夫婦</th>
+            <th>夫婦＋大学生1人</th>
+            <th>夫婦＋大学生・高校生</th>
+          </tr>
+        </thead>
+        <tbody><tr><td colspan="5" style="text-align:left;color:var(--sub)">計算中…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="mini-note">実際の上限額は、iDeCo・医療費控除・住宅ローン控除・生命保険料控除などで変わります。上のシミュレーターに条件を入れて確認してください。1,000円未満は切り捨てています。</p>
+  </section>
+
+  <section class="block">
+    <h2>控除のしくみ — なぜ「所得割の20％」なのか</h2>
+    <p>
+      ふるさと納税の控除は3つに分かれます。所得税からの控除（所得控除）、住民税の<b>基本分</b>（寄附額−2,000円の10％）、住民税の<b>特例分</b>（残り）。特例分には<b>住民税所得割額の20％</b>という上限があり、この上限に達する寄附額が「控除上限額」です。
+    </p>
+    <div class="tablewrap">
+      <table class="gain">
+        <thead><tr><th>控除の種類</th><th>計算</th><th>上限</th></tr></thead>
+        <tbody>
+          <tr><td>所得税（所得控除）</td><td>（寄附額−2,000円）×所得税率×1.021</td><td>総所得金額等の40％</td></tr>
+          <tr><td>住民税（基本分）</td><td>（寄附額−2,000円）×10％</td><td>総所得金額等の30％</td></tr>
+          <tr><td>住民税（特例分）</td><td>（寄附額−2,000円）×（90％−所得税率×1.021）</td><td>住民税所得割額の20％</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      3つを足すと（寄附額−2,000円）の100％になるので、上限の内側なら自己負担は2,000円で済みます。逆に、特例分が所得割額の20％を超えると、超えた分はどこからも引かれず、自己負担が増えます。
+    </p>
+    <h3>上限額の式と、所得税率ごとの係数</h3>
+    <p style="font-size:15px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px">
+      上限額 ＝ <b>住民税所得割額 × 20％ ÷（90％ − 所得税率 × 1.021）＋ 2,000円</b>
+    </p>
+    <p>1.021は復興特別所得税（2.1％）です。令和19年分まではこの率で、令和9年からは防衛特別所得税に一部が置き換わりますが、合計税率は変わりません。</p>
+    <p>2026年分（令和8年分）は、給与所得控除の最低額74万円と基礎控除104万円が重なるため、給与収入<b>178万円</b>まで所得税がかかりません（2026・2027年分の時限措置）。住民税の基礎控除は43万円のままなので、住民税の非課税ラインは給与収入119万円と、所得税より低いままです。</p>
+    <div class="tablewrap">
+      <table class="gain">
+        <thead><tr><th>課税所得（人的控除差調整後）</th><th>所得税率</th><th>所得割に掛ける係数</th></tr></thead>
+        <tbody>
+          <tr><td>195万円以下</td><td>5％</td><td>23.558％</td></tr>
+          <tr><td>195万〜330万円</td><td>10％</td><td>25.065％</td></tr>
+          <tr><td>330万〜695万円</td><td>20％</td><td>28.743％</td></tr>
+          <tr><td>695万〜900万円</td><td>23％</td><td>30.067％</td></tr>
+          <tr><td>900万〜1,800万円</td><td>33％</td><td>35.519％</td></tr>
+          <tr><td>1,800万〜4,000万円</td><td>40％</td><td>40.683％</td></tr>
+          <tr><td>4,000万円超</td><td>45％</td><td>45.397％</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mini-note">税率が高い人ほど係数が大きくなります。同じ所得割額でも、所得税率33％の人は5％の人より約1.5倍多く寄附できます。</p>
+  </section>
+
+  <section class="block">
+    <h2>実質いくら得か — 返礼品3割と自己負担2,000円</h2>
+    <p>
+      総務省の基準（地方税法第37条の2第2項第2号・告示第179号）で、返礼品の<b>調達費用は寄附額の30％以下</b>と決まっています。つまり上限いっぱいに寄附しても、手元に残るのは寄附額の3割相当まで。そこから自己負担2,000円を引いた額が実質のプラスです。
+    </p>
+    <ul class="plain">
+      <li>寄附額が<b>約6,667円</b>を下回ると、返礼品（3割）が自己負担2,000円を下回り、実質マイナスになります。</li>
+      <li>上限額いっぱいに寄附したときが、実質プラスがもっとも大きくなります。</li>
+      <li>上限を超えた分は税金から引かれないので、超えた額に応じてプラスが減り、やがてマイナスになります。</li>
+    </ul>
+    <p class="mini-note">
+      2026年10月1日からは、自治体の募集費用（返礼品・送料・広告・ポータル手数料）の基準も段階的に厳しくなりました。寄附金のうち使える割合（寄附金活用可能額）は2026年10月〜2027年9月が52.5％以上、2029年10月からは60％以上が必要です。同じ寄附額で返礼品の量が減る方向にありますが、<b>控除の計算方法は変わりません</b>。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>2026年12月31日までの手順</h2>
+    <ul class="timeline">
+      <li><b>12月30日まで（推奨）</b><span>クレジットカードで寄附。決済完了が12月31日23:59を過ぎると翌年分になります。年末は3Dセキュア認証などで時間がかかることがあります。</span></li>
+      <li><b>12月中旬〜27日（サイトによる）</b><span>コンビニ払い・ペイジー・銀行振込の受付が終わります。飯山市の案内では、ふるさとチョイスとさとふるは12月14日0時から、楽天ふるさと納税は12月15日0時から利用制限。三越伊勢丹ふるさと納税はコンビニ受付が12月27日18時まででした。</span></li>
+      <li><b>12月31日（木）</b><span>窓口での振込・現金書留は金融機関の休業で間に合いません。郵便振替も自治体ごとに12月中旬で申込を締め切ります。</span></li>
+      <li><b>2027年1月10日（日）必着</b><span>ワンストップ特例の申請書（自治体マイページ等でオンライン申請可）。紙で郵送する場合は、翌日が成人の日で休みのため<b>1月12日（火）必着</b>とする自治体が多いです。</span></li>
+      <li><b>2027年2月16日〜3月15日</b><span>ワンストップを使わない人・6団体以上に寄附した人・医療費控除などで確定申告をする人は、確定申告で寄附金控除を申告します。</span></li>
+    </ul>
+    <p class="mini-note">寄附金受領証明書は自治体から郵送されます。12月25日以降の入金分は年明けの発送になることがあり、確定申告に間に合うよう順次発送されます。</p>
+  </section>
+
+  <section class="block">
+    <h2>2026年と2027年の制度変更</h2>
+    <h3>2026年10月1日 — 指定基準の厳格化</h3>
+    <p>
+      返礼品の付加価値基準（地場産品基準第3号）の算出方法が明確化され、製造者の証明と自治体の公表が義務になりました。返礼品の調達価格が通常の販売価格より不合理に高い場合も認められません。募集費用の割合基準も段階的に引き上げられます。寄附する側の手続きや控除の仕組みは変わっていません。
+    </p>
+    <h3>2027年分の寄附から — 特例控除に絶対上限</h3>
+    <p>
+      令和8年度税制改正で、住民税の特例控除額に「所得割額の20％」とは別の金額上限が設けられます。道府県民税77万2,000円・市町村民税115万8,000円（指定都市は38万6,000円・154万4,000円）で、合計193万円。適用は令和10年度分の個人住民税から、つまり<b>2027年の寄附</b>からです。上限額が193万円を超える高収入の人だけが影響を受けます。
+    </p>
+    <h3>2025年10月1日から — ポータルサイトのポイント付与禁止</h3>
+    <p>
+      寄附に伴うポータルサイト独自のポイント・マイル・コインの付与は禁止されました。クレジットカードの通常のポイントは今も付きますが、ふるさと納税の決済だけを対象にした上乗せは対象外です。「ポイント還元を入れると実質もっと得」という計算はできません。
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>ふるさと納税の控除上限額はどうやって決まりますか？</summary>
+      <p>上限額＝住民税所得割額×20％÷（90％−所得税率×1.021）＋2,000円です。所得税率は課税所得できまり、5％なら23.558％、10％なら25.065％、20％なら28.743％を所得割額に掛けます。2026年分は所得税の基礎控除が104万円、令和9年度住民税の基礎控除が43万円なので、同じ年収でも所得割額は人によって変わります。</p>
+    </details>
+    <details>
+      <summary>2026年のふるさと納税はいつまでに払えばいいですか？</summary>
+      <p>2026年分として控除を受けるには、2026年12月31日（木）23時59分までに決済が完了している必要があります。クレジットカードは決済日、コンビニ払いや銀行振込は入金日が基準です。年末は混雑するうえ、コンビニ・ペイジー・銀行振込は12月中旬から利用が制限されるサイトもあるため、カード決済でも12月30日までに済ませるのが安全です。</p>
+    </details>
+    <details>
+      <summary>返礼品は寄附額の3割までと聞きましたが、本当ですか？</summary>
+      <p>本当です。地方税法第37条の2第2項第2号と総務省告示で、返礼品等の調達に要する費用は寄附額の100分の30以下と定められています。さらに2026年10月1日からは、自治体の募集費用（返礼品・送料・広告・ポータル手数料）の上限が段階的に厳しくなり、2029年10月には寄附金の40％以下になります。</p>
+    </details>
+    <details>
+      <summary>結局いくら寄附すると得ですか？</summary>
+      <p>自己負担2,000円で返礼品が3割なら、寄附額の3割から2,000円を引いた額が実質のプラスです。プラスになるのは寄附額が約6,667円以上のときで、上限額いっぱいに寄附したときがもっとも得です。上限を超えると超えた分は税金から引かれないため、超えた額に応じて損が増えます。</p>
+    </details>
+    <details>
+      <summary>ワンストップ特例は何団体まで使えますか？</summary>
+      <p>確定申告が不要な給与所得者等で、寄附先の自治体が年間5団体以内の場合に使えます。6団体以上に寄附すると、ワンストップを申請していても確定申告が必要です。申請書は2027年1月10日（日）必着で、紙で郵送する場合は翌営業日の1月12日（火）必着とする自治体もあります。</p>
+    </details>
+    <details>
+      <summary>住宅ローン控除を受けていると上限額は下がりますか？</summary>
+      <p>下がることがあります。住宅ローン控除は所得税から引き切れない分が住民税の所得割からも引かれ（上限は課税所得の7％・最大136,500円、合計所得1,000万円超は97,500円）、この分だけ住民税所得割額が小さくなるためです。また所得税が0になっていると、寄附金控除による所得税の減り分が出ず、自己負担が2,000円を超えることがあります。</p>
+    </details>
+    <details>
+      <summary>iDeCoや医療費控除があると上限額はどうなりますか？</summary>
+      <p>どちらも所得控除なので課税所得と住民税所得割額が下がり、控除上限額も下がります。iDeCoの掛金は全額が小規模企業共済等掛金控除になり、医療費控除は支払額から10万円（所得の5％が少ない場合はその額）を引いた額です。</p>
+    </details>
+    <details>
+      <summary>2027年から制度は変わりますか？</summary>
+      <p>変わる部分があります。令和8年度税制改正で、住民税の特例控除額に所得割額の20％とは別の絶対上限（道府県民税77万2,000円・市町村民税115万8,000円、指定都市は38万6,000円・154万4,000円）が設けられ、令和9年（2027年）の寄附から適用されます。ふるさと納税の上限額が高い人は影響を受けます。</p>
+    </details>
+    <details>
+      <summary>この計算はどこまで正確ですか？</summary>
+      <p>所得税は令和8年分（基礎控除104万円・給与所得控除の最低額74万円）、住民税は令和9年度（基礎控除43万円・均等割と森林環境税5,000円・調整控除）、社会保険料は令和8年度の東京都（協会けんぽ）の料率で計算しています。給与収入のみ、賞与なし、社会保険は年収を12等分した標準報酬月額で計算し、生命保険料控除などは「その他の所得控除」として入力します。自治体や勤務先で結果は変わるため、最終的な金額は住民税決定通知書と寄附先の案内で確認してください。</p>
+    </details>
+  </section>
+
+  <p class="note">
+    本ページは、国税庁「No.1155 ふるさと納税（寄附金控除）」「No.1199 基礎控除」「No.1410 給与所得控除」「No.1191 配偶者控除」「No.2260 所得税の税率」、総務省「ふるさと納税のしくみ」「ふるさと納税の指定基準の見直し等」（令和6年6月28日・令和7年6月24日）、地方税法第37条の2、令和8年度税制改正の大綱、横浜市「令和8年度地方税制改正の概要」などの公開情報（2026年12月時点）をもとにした<b>参考用シミュレーター</b>です。
+    課税所得・所得割額は、給与収入のみ・賞与なし・年収を12等分した標準報酬月額という前提の概算です。給与収入660万円未満の給与所得は、所得税法別表第五の4,000円刻みの表と数万円ずれることがあります。生命保険料控除・地震保険料控除・障害者控除・ひとり親控除などは個別に計算していないため、必要に応じて「その他の所得控除」に入力してください。税額・控除の最終判断は、お住まいの市区町村・税務署・寄附先の自治体にご確認ください。
+  </p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッターメニュー">
+      <a href="index.html">ホーム</a>
+      <a href="nenshu-no-kabe-calculator.html">年収の壁 2026 手取りシミュレーター</a>
+      <a href="mercari-profit-calculator.html">メルカリ利益・手数料 計算機</a>
+      <a href="freelance-tax-invoice-calculator.html">フリーランス報酬・消費税 計算機</a>
+      <a href="souzoku-touki-checker.html">相続登記 期限・登録免許税チェッカー</a>
+      <a href="invoice-3wari-tokurei.html">インボイス 2割→3割特例・簡易・本則比較</a>
+      <a href="https://jwrkh0943-ctrl.github.io/" target="_blank" rel="noopener">ほかの無料ツール（Tools Lab）</a>
+      <a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">スペイン語・自営業者の手取り計算機</a>
+    </nav>
+    <p>© 2026 手取り計算ラボ ／ 税制・保険料は2026年12月時点の公開情報にもとづきます。税務・社会保険の助言ではありません。</p>
+  </div>
+</footer>
+
+<script>
+/* ====== ふるさと納税 2026 計算エンジン ======
+ * 所得税: 令和8年分 / 住民税: 令和9年度 / 社会保険: 令和8年度 協会けんぽ東京・賞与なし
+ */
+(function (root) {
+  'use strict';
+
+  function floorTo(n, u) { return Math.floor(n / u) * u; }
+
+  function kyuyoShotoku(gross) {
+    var d;
+    if (gross <= 2200000) d = 740000;
+    else if (gross <= 3600000) d = gross * 0.30 + 80000;
+    else if (gross <= 6600000) d = gross * 0.20 + 440000;
+    else if (gross <= 8500000) d = gross * 0.10 + 1100000;
+    else d = 1950000;
+    return Math.max(0, gross - Math.floor(d));
+  }
+
+  function kisoShotoku(t) {
+    if (t <= 4890000) return 1040000;
+    if (t <= 6550000) return 670000;
+    if (t <= 23500000) return 620000;
+    if (t <= 24000000) return 480000;
+    if (t <= 24500000) return 320000;
+    if (t <= 25000000) return 160000;
+    return 0;
+  }
+
+  function kisoJumin(t) {
+    if (t <= 24000000) return 430000;
+    if (t <= 24500000) return 290000;
+    if (t <= 25000000) return 180000;
+    return 0;
+  }
+
+  function haigusha(my, sp, age70, jumin) {
+    if (my > 10000000 || sp > 620000) return 0;
+    if (jumin) {
+      if (my <= 9000000) return age70 ? 380000 : 330000;
+      if (my <= 9500000) return age70 ? 260000 : 220000;
+      return age70 ? 130000 : 110000;
+    }
+    if (my <= 9000000) return age70 ? 480000 : 380000;
+    if (my <= 9500000) return age70 ? 320000 : 260000;
+    return age70 ? 160000 : 130000;
+  }
+
+  var TOK_MIN = [950000, 1000000, 1050000, 1100000, 1150000, 1200000, 1250000, 1300000, 1330000];
+  var TOK_SP = [380000, 360000, 310000, 260000, 210000, 160000, 110000, 60000, 30000];
+  var TOK_JU = [330000, 330000, 310000, 260000, 210000, 160000, 110000, 60000, 30000];
+
+  function tokubetsu(my, sp, jumin) {
+    if (my > 10000000 || sp <= 620000 || sp > 1330000) return 0;
+    for (var i = 0; i < TOK_MIN.length; i++) {
+      if (sp <= TOK_MIN[i]) {
+        var v = (jumin ? TOK_JU : TOK_SP)[i];
+        if (my > 9500000) return Math.min(v, jumin ? 110000 : 130000);
+        if (my > 9000000) return Math.min(v, jumin ? 220000 : 260000);
+        return v;
+      }
+    }
+    return 0;
+  }
+
+  function fuyo(g, s, e, esame, jumin) {
+    if (jumin) return g * 330000 + s * 450000 + (e - esame) * 380000 + esame * 450000;
+    return g * 380000 + s * 630000 + (e - esame) * 480000 + esame * 580000;
+  }
+
+  function shotokuzei(t) {
+    var v;
+    if (t <= 1949000) v = t * 0.05;
+    else if (t <= 3299000) v = t * 0.10 - 97500;
+    else if (t <= 6949000) v = t * 0.20 - 427500;
+    else if (t <= 8999000) v = t * 0.23 - 636000;
+    else if (t <= 17999000) v = t * 0.33 - 1536000;
+    else if (t <= 39999000) v = t * 0.40 - 2796000;
+    else v = t * 0.45 - 4796000;
+    return Math.floor(Math.max(0, v));
+  }
+
+  function ratePct(t) {
+    if (t <= 1949000) return 5;
+    if (t <= 3299000) return 10;
+    if (t <= 6949000) return 20;
+    if (t <= 8999000) return 23;
+    if (t <= 17999000) return 33;
+    if (t <= 39999000) return 40;
+    return 45;
+  }
+
+  var HYOJUN = [58000, 68000, 78000, 88000, 98000, 104000, 110000, 118000, 126000, 134000,
+    142000, 150000, 160000, 170000, 180000, 190000, 200000, 220000, 240000, 260000,
+    280000, 300000, 320000, 340000, 360000, 380000, 410000, 440000, 470000, 500000,
+    530000, 560000, 590000, 620000, 650000, 680000, 710000, 750000, 790000, 830000,
+    880000, 930000, 980000, 1030000, 1090000, 1150000, 1210000, 1270000, 1330000, 1390000];
+  var HYOJUN_MAX = [63000, 73000, 83000, 93000, 101000, 107000, 114000, 122000, 130000, 138000,
+    146000, 155000, 165000, 175000, 185000, 195000, 210000, 230000, 250000, 270000,
+    290000, 310000, 330000, 350000, 370000, 395000, 425000, 455000, 485000, 515000,
+    545000, 575000, 605000, 635000, 665000, 695000, 730000, 770000, 810000, 855000,
+    905000, 955000, 1005000, 1055000, 1115000, 1175000, 1235000, 1295000, 1355000];
+
+  function hyojunMonth(monthly, isPension) {
+    for (var i = 0; i < HYOJUN_MAX.length; i++) {
+      if (monthly < HYOJUN_MAX[i]) return HYOJUN[i];
+    }
+    return isPension ? 650000 : 1390000;
+  }
+
+  function shakaiHoken(gross, age40) {
+    var m = gross / 12;
+    var stdH = hyojunMonth(m, false), stdP = hyojunMonth(m, true);
+    var kenko = Math.floor(stdH * 12 * (0.0985 / 2));
+    var kaigo = age40 ? Math.floor(stdH * 12 * (0.0162 / 2)) : 0;
+    var shien = Math.floor(stdH * 12 * (0.0023 / 2));
+    var kosei = Math.floor(stdP * 12 * (0.1830 / 2));
+    var koyo = Math.floor(gross * 0.005);
+    return { kenko: kenko, kaigo: kaigo, shien: shien, kosei: kosei, koyo: koyo,
+      total: kenko + kaigo + shien + kosei + koyo };
+  }
+
+  /* 所得割の非課税限度額（所得ベース・1級地の目安） */
+  function juminLine(hasSpouse, deps) {
+    return 450000 + 350000 * ((hasSpouse ? 1 : 0) + deps);
+  }
+
+  function core(o) {
+    var gross = o.gross || 0;
+    var kyuyo = kyuyoShotoku(gross);
+    var total = kyuyo;
+    var si = o.siMode === 'input' ? { total: o.siAmount || 0 } : shakaiHoken(gross, !!o.age40);
+    var hasSp = !!o.hasSpouse;
+    var spTotal = hasSp ? kyuyoShotoku(o.spouseGross || 0) : 0;
+    var sp70 = !!o.spouse70;
+    var h = hasSp ? haigusha(total, spTotal, sp70, false) : 0;
+    var hj = hasSp ? haigusha(total, spTotal, sp70, true) : 0;
+    var t = (hasSp && !h) ? tokubetsu(total, spTotal, false) : 0;
+    var tj = (hasSp && !hj) ? tokubetsu(total, spTotal, true) : 0;
+    var g = o.depG || 0, s = o.depS || 0, e = o.depE || 0, es = Math.min(o.depESame || 0, e);
+    var fh = fuyo(g, s, e, es, false);
+    var fj = fuyo(g, s, e, es, true);
+    var ideco = o.ideco || 0, other = o.other || 0;
+    var med = Math.max(0, (o.medical || 0) - Math.min(100000, total * 0.05));
+    var kiso = kisoShotoku(total);
+    var dedH = kiso + h + t + fh + si.total + ideco + med + other;
+    var taxable = floorTo(Math.max(0, kyuyo - dedH), 1000);
+    var taxRaw = Math.floor(shotokuzei(taxable) * 1.021);
+    var housing = o.housing || 0;
+    var tax = Math.max(0, taxRaw - Math.min(housing, taxRaw));
+
+    var kisoJ = kisoJumin(total);
+    var dedJ = kisoJ + hj + tj + fj + si.total + ideco + med + other;
+    var taxableJ = floorTo(Math.max(0, kyuyo - dedJ), 1000);
+
+    var diff = 50000;
+    if (hasSp && h) {
+      if (sp70) diff += total <= 9000000 ? 100000 : (total <= 9500000 ? 60000 : 30000);
+      else diff += total <= 9000000 ? 50000 : (total <= 9500000 ? 40000 : 20000);
+    }
+    diff += g * 50000 + s * 180000 + (e - es) * 100000 + es * 130000;
+    var adj = 0;
+    if (total <= 25000000) {
+      if (taxableJ <= 2000000) adj = Math.floor(Math.min(diff, taxableJ) * 0.05);
+      else adj = Math.floor(Math.max(2500, (diff - (taxableJ - 2000000)) * 0.05));
+    }
+    var housingCapJ = total > 10000000 ? 97500 : Math.min(136500, Math.floor(taxableJ * 0.07));
+    var housingJ = Math.min(Math.max(0, housing - taxRaw), housingCapJ);
+
+    var line = juminLine(hasSp, g + s + e);
+    var shotokuWari = 0, kinto = 0;
+    if (total > line) {
+      shotokuWari = Math.max(0, floorTo(taxableJ * 0.10 - adj - housingJ, 100));
+      kinto = 5000;
+    }
+
+    /* 特例控除の率は「住民税課税所得 − 人的控除差調整額」で判定（総務省の式） */
+    var kisoDiff = Math.max(0, kiso - 480000);
+    var derived = Math.max(0, taxableJ - (diff + kisoDiff));
+    var rate = ratePct(derived);
+    var coef = 0.20 / (0.90 - rate / 100 * 1.021);
+    var limit = floorTo(shotokuWari * coef + 2000, 1000);
+
+    return {
+      gross: gross, kyuyo: kyuyo, total: total, si: si, kiso: kiso, kisoJ: kisoJ,
+      haigusha: h + t, haigushaJ: hj + tj, fuyo: fh, fuyoJ: fj, medical: med,
+      taxable: taxable, taxableJ: taxableJ, taxRaw: taxRaw, tax: tax,
+      housingJ: housingJ, housingCapJ: housingCapJ, adj: adj, diff: diff,
+      derived: derived, rate: rate, coef: coef, shotokuWari: shotokuWari, kinto: kinto,
+      limit: limit, line: line, nonTaxable: total <= line
+    };
+  }
+
+  function donation(c, d, o) {
+    var base = Math.max(0, d - 2000);
+    var total = c.total;
+    var housing = (o && o.housing) || 0;
+    var bTax = Math.min(base, total * 0.40);
+    var taxable2 = floorTo(Math.max(0, c.taxable - bTax), 1000);
+    var taxRaw2 = Math.floor(shotokuzei(taxable2) * 1.021);
+    var tax2 = Math.max(0, taxRaw2 - Math.min(housing, taxRaw2));
+    var taxSaving = Math.max(0, c.tax - tax2);
+    var housingJ2 = Math.min(Math.max(0, housing - taxRaw2), c.housingCapJ);
+    var bJ = Math.min(base, total * 0.30);
+    var kihon = Math.floor(bJ * 0.10);
+    var tokurei = Math.min(Math.floor(bJ * (0.90 - c.rate / 100 * 1.021)), Math.floor(c.shotokuWari * 0.20));
+    var juminAfter = Math.max(0, floorTo(c.taxableJ * 0.10 - c.adj - housingJ2 - kihon - tokurei, 100));
+    var juminCut = Math.max(0, c.shotokuWari - juminAfter);
+    var benefit = taxSaving + juminCut;
+    var netCost = d - benefit;
+    var gift = Math.floor(d * 0.30);
+    return { d: d, base: base, taxSaving: taxSaving, kihon: kihon, tokurei: tokurei,
+      juminCut: juminCut, benefit: benefit, netCost: netCost, gift: gift, gain: gift - netCost,
+      over: d > c.limit };
+  }
+
+  root.FurusatoEngine = { core: core, donation: donation, kyuyoShotoku: kyuyoShotoku,
+    shotokuzei: shotokuzei, ratePct: ratePct, shakaiHoken: shakaiHoken, juminLine: juminLine };
+})(window);
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var E = window.FurusatoEngine;
+  var $ = function (id) { return document.getElementById(id); };
+  var resultEl = $('result'), donEl = $('donResult'), chartEl = $('chart');
+
+  function yen(n) { return Math.round(n).toLocaleString('ja-JP'); }
+  function man(n) { return (n / 10000).toLocaleString('ja-JP', { maximumFractionDigits: 1, minimumFractionDigits: 1 }); }
+  function pct(n, d) { return d > 0 ? (n / d * 100) : 0; }
+
+  function inputs() {
+    var mode = document.querySelector('input[name=mode]:checked').value;
+    var siMode = document.querySelector('input[name=si]:checked').value;
+    var hasSp = document.querySelector('input[name=sp]:checked').value === 'yes';
+    return {
+      mode: mode,
+      gross: mode === 'income' ? Math.round((+$('income').value || 0) * 10000) : 0,
+      juminWari: Math.round(+$('juminWari').value || 0),
+      juminRate: +$('juminRate').value || 10,
+      siMode: siMode,
+      siAmount: Math.round((+$('siAmount').value || 0) * 10000),
+      age40: $('age40').checked,
+      hasSpouse: hasSp,
+      spouseGross: Math.round((+$('spouseIncome').value || 0) * 10000),
+      spouse70: $('spouse70').checked,
+      depG: +$('depG').value || 0,
+      depS: +$('depS').value || 0,
+      depE: +$('depE').value || 0,
+      depESame: Math.min(+$('depE').value || 0, +$('depESame').value || 0),
+      ideco: Math.round((+$('ideco').value || 0) * 10000),
+      medical: Math.round((+$('medical').value || 0) * 10000),
+      other: Math.round((+$('other').value || 0) * 10000),
+      housing: Math.round((+$('housing').value || 0) * 10000)
+    };
+  }
+
+  /* 住民税決定通知書モード: 所得割額と税率区分から直接つくる */
+  function coreFromNotice(o) {
+    var coef = 0.20 / (0.90 - o.juminRate / 100 * 1.021);
+    var limit = Math.floor((o.juminWari * coef + 2000) / 1000) * 1000;
+    return { mode: 'notice', juminRate: o.juminRate, rate: o.juminRate, shotokuWari: o.juminWari,
+      coef: coef, limit: limit, taxable: 0, taxableJ: 0, adj: 0, housingCapJ: 0, tax: 0, kinto: 0 };
+  }
+
+  function donationNotice(c, d) {
+    var base = Math.max(0, d - 2000);
+    var kihon = Math.floor(base * 0.10);
+    var tokurei = Math.min(Math.floor(base * (0.90 - c.rate / 100 * 1.021)), Math.floor(c.shotokuWari * 0.20));
+    var juminCut = Math.min(c.shotokuWari, kihon + tokurei);
+    var taxSaving = Math.floor(base * c.rate / 100 * 1.021);
+    var benefit = taxSaving + juminCut;
+    return { d: d, base: base, taxSaving: taxSaving, kihon: kihon, tokurei: tokurei,
+      juminCut: juminCut, benefit: benefit, netCost: d - benefit, gift: Math.floor(d * 0.30),
+      gain: Math.floor(d * 0.30) - (d - benefit), over: d > c.limit };
+  }
+
+  function calcAll(o) {
+    if (o.mode === 'jumin') {
+      var c = coreFromNotice(o);
+      return { c: c, don: function (d) { return donationNotice(c, d); } };
+    }
+    var cc = E.core(o);
+    return { c: cc, don: function (d) { return E.donation(cc, d, o); } };
+  }
+
+  function renderResult(S, o) {
+    var c = S.c;
+    if (c.mode === 'notice') {
+      if (!c.shotokuWari) {
+        resultEl.innerHTML = '<p class="mini-note">所得割額を入れてください。住民税が非課税の場合は、ふるさと納税の控除は受けられません。</p>';
+        return;
+      }
+    } else if (!c.gross) {
+      resultEl.innerHTML = '<p class="mini-note">年収を入れると、控除上限額と実質お得額が表示されます。</p>';
+      return;
+    }
+    var dl = S.don(c.limit);
+    var html = '';
+    html += '<div class="rs-top"><span class="rs-big">¥' + yen(c.limit) + '</span></div>';
+    html += '<p class="rs-sub">控除上限額（自己負担2,000円で済む寄附の合計）<br>所得税率 <b>' + c.rate + '%</b> ／ 係数 <b>' + (Math.floor(c.coef * 100000) / 1000).toFixed(3) + '%</b></p>';
+
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>住民税所得割額</span><b>¥' + yen(c.shotokuWari) + '</b></div>';
+    html += '<div class="rowline"><span>特例控除の枠（所得割×20%）</span><b>¥' + yen(c.shotokuWari * 0.2) + '</b></div>';
+    if (c.mode !== 'notice') {
+      html += '<div class="rowline"><span>課税所得（所得税）</span><b>¥' + yen(c.taxable) + '</b></div>';
+      html += '<div class="rowline"><span>課税所得（住民税）</span><b>¥' + yen(c.taxableJ) + '</b></div>';
+      html += '<div class="rowline"><span>年間の所得税</span><b>¥' + yen(c.tax) + '</b></div>';
+    }
+    html += '<div class="rowline total"><span>控除上限額</span><b>¥' + yen(c.limit) + '</b></div>';
+    html += '</div>';
+
+    if (c.limit <= 0) {
+      html += '<div class="dangerbox"><h4>控除上限額は0円です</h4><p>住民税の所得割がかかっていないため、ふるさと納税の控除は受けられません。寄附はできますが、全額が自己負担になります。</p></div>';
+    } else {
+      html += '<div class="gainbox"><h4>上限いっぱい（¥' + yen(c.limit) + '）寄附したとき</h4>'
+        + '<p>返礼品 <b>¥' + yen(dl.gift) + '</b>相当（3割）− 実質負担 <b>¥' + yen(dl.netCost) + '</b> ＝ 実質プラス <b>¥' + yen(dl.gain) + '</b><br>'
+        + '還元率 <b>' + pct(dl.gift, c.limit).toFixed(1) + '%</b>（返礼品 ÷ 寄附額）／ 控除の内訳は所得税 ¥' + yen(dl.taxSaving) + '＋住民税 ¥' + yen(dl.juminCut) + '</p></div>';
+      html += '<div class="statgrid">'
+        + '<div class="stat"><span class="k">実質負担（自己負担）</span><span class="v">¥' + yen(dl.netCost) + '</span></div>'
+        + '<div class="stat"><span class="k">実質プラス</span><span class="v pos">+¥' + yen(dl.gain) + '</span></div>'
+        + '</div>';
+      html += '<p class="mini-note">損益分岐は寄附額 <b>約6,667円</b>。これを下回ると返礼品（3割）が自己負担2,000円を下回ります。上限を超えた分は税金から引かれません。</p>';
+    }
+    if (c.mode !== 'notice' && c.nonTaxable) {
+      html += '<div class="dangerbox" style="margin-top:10px"><h4>住民税が非課税の所得水準です</h4><p>合計所得が非課税限度額（約' + man(c.line) + '万円）以下のため、所得割はかかりません。控除上限額は0円になります。</p></div>';
+    }
+    resultEl.innerHTML = html;
+  }
+
+  function renderDon(S) {
+    var c = S.c;
+    var d = Math.round(+$('donation').value || 0);
+    if (c.mode === 'notice' ? !c.shotokuWari : !c.gross) {
+      donEl.innerHTML = '<p class="mini-note">STEP 1 の入力が終わると、寄附の損得が出ます。</p>';
+      return;
+    }
+    var r = S.don(d);
+    var html = '';
+    html += '<div class="rs-top"><span class="rs-big" style="font-size:34px">¥' + yen(r.netCost) + '</span><span class="rs-unit">実質負担</span></div>';
+    html += '<p class="rs-sub">寄附 ¥' + yen(d) + ' ／ 控除合計 ¥' + yen(r.benefit) + ' ／ 返礼品 ¥' + yen(r.gift) + '相当</p>';
+    html += '<div class="rows">';
+    html += '<div class="rowline"><span>所得税の還付（確定申告）</span><b>' + (r.taxSaving ? '¥' + yen(r.taxSaving) : '¥0') + '</b></div>';
+    html += '<div class="rowline"><span>住民税の減額（翌年度）</span><b>¥' + yen(r.juminCut) + '</b></div>';
+    html += '<div class="rowline"><span>うち基本分（10%）</span><b>¥' + yen(r.kihon) + '</b></div>';
+    html += '<div class="rowline"><span>うち特例分</span><b>¥' + yen(r.tokurei) + '</b></div>';
+    html += '<div class="rowline total"><span>控除合計</span><b>¥' + yen(r.benefit) + '</b></div>';
+    html += '</div>';
+    html += '<div class="statgrid">'
+      + '<div class="stat"><span class="k">実質負担</span><span class="v' + (r.netCost > 2000 ? ' neg' : '') + '">¥' + yen(r.netCost) + '</span></div>'
+      + '<div class="stat"><span class="k">実質プラス（返礼品−負担）</span><span class="v ' + (r.gain >= 0 ? 'pos' : 'neg') + '">' + (r.gain >= 0 ? '+' : '') + '¥' + yen(r.gain) + '</span></div>'
+      + '</div>';
+    if (r.over) {
+      var over = d - c.limit;
+      html += '<div class="dangerbox"><h4>上限を ¥' + yen(over) + ' 超えています</h4><p>超えた分には特例控除が付かず、実質負担が ¥' + yen(r.netCost - 2000) + ' 増えます。'
+        + '上限までなら実質負担2,000円で済み、実質プラスは ¥' + yen(S.don(c.limit).gain) + ' でした。</p></div>';
+    } else {
+      html += '<div class="okbox">上限の内側です。実質負担は2,000円前後で、差額は端数処理によるものです。</div>';
+    }
+    html += '<p class="mini-note" style="margin-top:8px">ワンストップ特例を使うと所得税の還付はなく、所得税分も含めて全額が翌年度の住民税から引かれます（控除の合計額は同じ）。医療費控除で確定申告をする人・6団体以上に寄附した人はワンストップを使えません。</p>';
+    donEl.innerHTML = html;
+
+    /* 早見テーブル */
+    var rows = [10000, 20000, 30000, 50000, c.limit, c.limit + 10000];
+    var seen = {}, body = '';
+    rows.forEach(function (x) {
+      if (x <= 0 || seen[x]) return;
+      seen[x] = 1;
+      var rr = S.don(x);
+      var label = x === c.limit ? '上限 ¥' + yen(x) : '¥' + yen(x);
+      body += '<tr><td>' + label + '</td><td>¥' + yen(rr.netCost) + '</td><td>¥' + yen(rr.gift) + '</td>'
+        + '<td class="hi">' + (rr.gain >= 0 ? '+' : '') + '¥' + yen(rr.gain) + '</td></tr>';
+    });
+    $('donTableFoot').querySelector('tbody').innerHTML = body;
+  }
+
+  function renderChart(S) {
+    var c = S.c;
+    var W = 360, H = 220, padL = 46, padR = 12, padT = 14, padB = 30;
+    if (c.limit <= 0) { chartEl.innerHTML = ''; return; }
+    var maxX = Math.max(30000, Math.round(c.limit * 1.8 / 10000) * 10000);
+    var pts = [], step = Math.max(1000, Math.round(maxX / 90 / 1000) * 1000);
+    for (var x = 0; x <= maxX + 1; x += step) pts.push({ x: x, y: S.don(x).gain });
+    var minY = 0, maxY = 0;
+    pts.forEach(function (p) { if (p.y > maxY) maxY = p.y; if (p.y < minY) minY = p.y; });
+    var top = Math.ceil((maxY + 3000) / 5000) * 5000;
+    var bottom = Math.floor((minY - 2000) / 5000) * 5000;
+    if (bottom > -3000) bottom = -3000;
+    var sx = function (v) { return padL + v / maxX * (W - padL - padR); };
+    var sy = function (v) { return H - padB - (v - bottom) / (top - bottom) * (H - padT - padB); };
+    var g = '';
+    for (var v = bottom; v <= top; v += 5000) {
+      var y = sy(v);
+      var lv = v / 10000;
+      var lbl = Math.abs(lv - Math.round(lv)) < 0.01 ? String(Math.round(lv)) : lv.toFixed(1);
+      g += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + (v === 0 ? '#c3ccdb' : '#eef1f6') + '" stroke-width="1"/>';
+      g += '<text x="' + (padL - 5) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="9" fill="#8b94a5">' + lbl + '万</text>';
+    }
+    g += '<text x="' + padL + '" y="' + (padT - 3) + '" text-anchor="start" font-size="8.5" fill="#9aa3b3">実質プラス（万円）</text>';
+    g += '<rect x="' + sx(c.limit).toFixed(1) + '" y="' + padT + '" width="' + Math.max(0, sx(maxX) - sx(c.limit)).toFixed(1) + '" height="' + (H - padT - padB) + '" fill="#f2613f" opacity="0.10"/>';
+    var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + sx(p.x).toFixed(1) + ' ' + sy(p.y).toFixed(1); }).join(' ');
+    g += '<path d="' + path + '" fill="none" stroke="#123a6b" stroke-width="2" stroke-linejoin="round"/>';
+    var peak = S.don(c.limit);
+    g += '<circle cx="' + sx(c.limit).toFixed(1) + '" cy="' + sy(peak.gain).toFixed(1) + '" r="3.8" fill="#fff" stroke="#123a6b" stroke-width="2"/>';
+    g += '<text x="' + Math.min(W - padR - 42, Math.max(padL + 42, sx(c.limit))).toFixed(1) + '" y="' + (sy(peak.gain) - 9).toFixed(1)
+      + '" text-anchor="middle" font-size="10" font-weight="700" fill="#123a6b" stroke="#fff" stroke-width="3" paint-order="stroke">上限 ' + yen(c.limit) + '円</text>';
+    g += '<text x="' + padL + '" y="' + (H - padB + 14) + '" text-anchor="start" font-size="9" fill="#8b94a5">0</text>';
+    g += '<text x="' + (W - padR) + '" y="' + (H - padB + 14) + '" text-anchor="end" font-size="9" fill="#8b94a5">寄附額 ' + (maxX / 10000) + '万円</text>';
+    chartEl.innerHTML = g;
+  }
+
+  var GAIN_ROWS = [
+    { income: 300, sp: false, g: 0, s: 0, e: 0 },
+    { income: 400, sp: true, g: 0, s: 1, e: 0 },
+    { income: 500, sp: false, g: 0, s: 0, e: 0 },
+    { income: 600, sp: true, g: 0, s: 0, e: 0 },
+    { income: 700, sp: true, g: 0, s: 0, e: 0 },
+    { income: 800, sp: false, g: 0, s: 0, e: 0 },
+    { income: 900, sp: true, g: 0, s: 0, e: 0 },
+    { income: 1000, sp: false, g: 0, s: 0, e: 0 },
+    { income: 1200, sp: true, g: 0, s: 0, e: 0 },
+    { income: 1500, sp: false, g: 0, s: 0, e: 0 },
+    { income: 2000, sp: false, g: 0, s: 0, e: 0 }
+  ];
+
+  function renderGainTable() {
+    var incomes = [300, 400, 500, 600, 700, 800, 900, 1000, 1200, 1500, 2000];
+    var cols = [
+      { sp: false, g: 0, s: 0 },
+      { sp: true, g: 0, s: 0 },
+      { sp: true, g: 0, s: 1 },
+      { sp: true, g: 1, s: 1 }
+    ];
+    var body = '';
+    incomes.forEach(function (inc) {
+      var cells = '';
+      cols.forEach(function (col) {
+        var c = E.core({ gross: inc * 10000, hasSpouse: col.sp, spouseGross: 0, depG: col.g, depS: col.s, depE: 0, depESame: 0, age40: false });
+        cells += '<td class="' + (c.limit > 0 ? 'hi' : '') + '">' + (c.limit > 0 ? '¥' + yen(c.limit) : '—') + '</td>';
+      });
+      body += '<tr><td>' + inc + '万円</td>' + cells + '</tr>';
+    });
+    var tb = $('gaintable').querySelector('tbody');
+    tb.innerHTML = body;
+  }
+
+  function update() {
+    var o = inputs();
+    var S = calcAll(o);
+    renderResult(S, o);
+    renderDon(S);
+    renderChart(S);
+    window.__lastCore = S.c;
+  }
+
+  document.querySelectorAll('input[name=mode]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var notice = document.querySelector('input[name=mode]:checked').value === 'jumin';
+      $('incomeWrap').hidden = notice;
+      $('juminWrap').hidden = !notice;
+      $('familyWrap').hidden = notice;
+      update();
+    });
+  });
+  document.querySelectorAll('input[name=sp]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      $('spWrap').hidden = document.querySelector('input[name=sp]:checked').value !== 'yes';
+      update();
+    });
+  });
+  document.querySelectorAll('input[name=si]').forEach(function (el) {
+    el.addEventListener('change', function () {
+      var manual = document.querySelector('input[name=si]:checked').value === 'input';
+      $('siWrap').hidden = !manual;
+      $('age40Wrap').hidden = manual;
+      update();
+    });
+  });
+  document.querySelectorAll('#depE, #depESame, #depG, #depS').forEach(function (el) {
+    el.addEventListener('change', function () {
+      if ($('depESame').value > $('depE').value) $('depESame').value = $('depE').value;
+      update();
+    });
+  });
+  document.querySelectorAll('.qbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = window.__lastCore;
+      if (!c) return;
+      var k = b.getAttribute('data-don');
+      var v = k === 'half' ? Math.round(c.limit / 2 / 1000) * 1000
+        : k === 'limit' ? c.limit
+          : k === 'over' ? c.limit + 10000 : +k;
+      $('donation').value = Math.max(0, v);
+      update();
+    });
+  });
+
+  ['income', 'juminWari', 'juminRate', 'siAmount', 'spouseIncome', 'ideco', 'medical',
+    'other', 'housing', 'donation', 'age40', 'spouse70'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  /* URLパラメータ */
+  var q = new URLSearchParams(location.search);
+  if (q.get('income')) $('income').value = q.get('income');
+  if (q.get('sp')) $('spouseIncome').value = q.get('sp');
+  if (q.get('deps')) $('depS').value = q.get('deps');
+  if (q.get('donation')) $('donation').value = q.get('donation');
+  if (q.get('housing')) $('housing').value = q.get('housing');
+  if (q.get('mode') === 'jumin') {
+    document.querySelector('input[name=mode][value=jumin]').checked = true;
+    $('incomeWrap').hidden = true;
+    $('juminWrap').hidden = false;
+    $('familyWrap').hidden = true;
+    if (q.get('wari')) $('juminWari').value = q.get('wari');
+    if (q.get('rate')) $('juminRate').value = q.get('rate');
+  }
+
+  renderGainTable();
+  update();
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="ja"
+        data-report-target="#result"
+        data-report-title="ふるさと納税 2026 控除上限額シミュレーター"
+        data-cta-href="https://jwrkh0943-ctrl.github.io/jp-calc/nenshu-no-kabe-calculator.html"
+        data-cta-label="年収の壁も計算する"
+        data-cta-note="無料・登録不要"></script>
+</body>
+</html>

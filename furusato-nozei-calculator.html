@@ -842,25 +842,34 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var mode = document.querySelector('input[name=mode]:checked').value;
     var siMode = document.querySelector('input[name=si]:checked').value;
     var hasSp = document.querySelector('input[name=sp]:checked').value === 'yes';
+    function num(id, max, mult) {
+      var v = parseFloat($(id).value);
+      if (!isFinite(v) || v < 0) v = 0;
+      if (v > max) v = max;
+      return Math.round(v * (mult || 1));
+    }
+    var jr = parseFloat($('juminRate').value);
+    if (!isFinite(jr) || jr < 0) jr = 10;
+    if (jr > 20) jr = 20;
     return {
       mode: mode,
-      gross: mode === 'income' ? Math.round((+$('income').value || 0) * 10000) : 0,
-      juminWari: Math.round(+$('juminWari').value || 0),
-      juminRate: +$('juminRate').value || 10,
+      gross: mode === 'income' ? num('income', 5000, 10000) : 0,
+      juminWari: num('juminWari', 5000000),
+      juminRate: jr || 10,
       siMode: siMode,
-      siAmount: Math.round((+$('siAmount').value || 0) * 10000),
+      siAmount: num('siAmount', 300, 10000),
       age40: $('age40').checked,
       hasSpouse: hasSp,
-      spouseGross: Math.round((+$('spouseIncome').value || 0) * 10000),
+      spouseGross: num('spouseIncome', 3000, 10000),
       spouse70: $('spouse70').checked,
-      depG: +$('depG').value || 0,
-      depS: +$('depS').value || 0,
-      depE: +$('depE').value || 0,
-      depESame: Math.min(+$('depE').value || 0, +$('depESame').value || 0),
-      ideco: Math.round((+$('ideco').value || 0) * 10000),
-      medical: Math.round((+$('medical').value || 0) * 10000),
-      other: Math.round((+$('other').value || 0) * 10000),
-      housing: Math.round((+$('housing').value || 0) * 10000)
+      depG: num('depG', 10),
+      depS: num('depS', 10),
+      depE: num('depE', 10),
+      depESame: Math.min(num('depE', 10), num('depESame', 10)),
+      ideco: num('ideco', 100, 10000),
+      medical: num('medical', 1000, 10000),
+      other: num('other', 300, 10000),
+      housing: num('housing', 100, 10000)
     };
   }
 
@@ -988,7 +997,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var c = S.c;
     var W = 360, H = 220, padL = 46, padR = 12, padT = 14, padB = 30;
     if (c.limit <= 0) { chartEl.innerHTML = ''; return; }
-    var maxX = Math.max(30000, Math.round(c.limit * 1.8 / 10000) * 10000);
+    var maxX = Math.min(100000000, Math.max(30000, Math.round(c.limit * 1.8 / 10000) * 10000));
     var pts = [], step = Math.max(1000, Math.round(maxX / 90 / 1000) * 1000);
     for (var x = 0; x <= maxX + 1; x += step) pts.push({ x: x, y: S.don(x).gain });
     var minY = 0, maxY = 0;
@@ -996,10 +1005,11 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var top = Math.ceil((maxY + 3000) / 5000) * 5000;
     var bottom = Math.floor((minY - 2000) / 5000) * 5000;
     if (bottom > -3000) bottom = -3000;
+    var gstep = Math.max(5000, Math.ceil((top - bottom) / 40 / 5000) * 5000);
     var sx = function (v) { return padL + v / maxX * (W - padL - padR); };
     var sy = function (v) { return H - padB - (v - bottom) / (top - bottom) * (H - padT - padB); };
     var g = '';
-    for (var v = bottom; v <= top; v += 5000) {
+    for (var v = bottom; v <= top; v += gstep) {
       var y = sy(v);
       var lv = v / 10000;
       var lbl = Math.abs(lv - Math.round(lv)) < 0.01 ? String(Math.round(lv)) : lv.toFixed(1);
